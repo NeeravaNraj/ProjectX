@@ -3,7 +3,7 @@ class_name LootCrate extends StaticBody3D
 
 @onready var animation_player: AnimationPlayer = $Model/AnimationPlayer
 
-var item_scene = preload("res://components/loot/items/item.tscn")
+var item_scene = preload("res://components/loot/items/primitives/item.tscn")
 
 var _opened := false
 
