@@ -3,19 +3,21 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://duucgfho23ric"
-path="res://.godot/imported/level1.blend-4077636f7cbfa543c3706e81caeea501.scn"
+uid="uid://dbfap1v1e8aq8"
+path="res://.godot/imported/alt_hq.blend-f8f9032b53114c4359c9c073a055de47.scn"
 
 [deps]
 
-source_file="res://levels/level_1/alt_hq/assets/level1.blend"
-dest_files=["res://.godot/imported/level1.blend-4077636f7cbfa543c3706e81caeea501.scn"]
+source_file="res://levels/level_1/alt_hq/alt_hq.blend"
+dest_files=["res://.godot/imported/alt_hq.blend-f8f9032b53114c4359c9c073a055de47.scn"]
 
 [params]
 
 nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
@@ -37,26 +39,14 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"nodes": {
-"PATH:CenterHoleCylinder": {
-"import/skip_import": true
-},
-"PATH:FloorMap": {
-"import/skip_import": true
-},
-"PATH:PlayerRef": {
-"import/skip_import": true
-}
-}
-}
+_subresources={}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true
 blender/nodes/cameras=true
 blender/nodes/custom_properties=true
 blender/nodes/modifiers=1
-blender/meshes/colors=false
+blender/meshes/vertex_colors=1
 blender/meshes/uvs=true
 blender/meshes/normals=true
 blender/meshes/export_geometry_nodes_instances=false
@@ -70,3 +60,4 @@ blender/animation/limit_playback=true
 blender/animation/always_sample=true
 blender/animation/group_tracks=true
 gltf/naming_version=2
+gltf/texture_map_mode=1
