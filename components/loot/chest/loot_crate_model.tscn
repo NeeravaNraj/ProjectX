@@ -76,33 +76,33 @@ _data = {
 
 [node name="loot_crate" unique_id=348996395 instance=ExtResource("1_kh8e8")]
 
-[node name="Body_001" parent="." index="0" unique_id=1731120558]
+[node name="Body_001" parent="." index="0" unique_id=437251066]
 material_override = ExtResource("2_lvi83")
 
-[node name="Decor_003" parent="." index="1" unique_id=931079658]
+[node name="Decor_003" parent="." index="1" unique_id=998464143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9549217, 0.37577432, -0.58486736)
 visible = false
 material_override = ExtResource("2_lvi83")
 
-[node name="Decor_004" parent="." index="2" unique_id=372502590]
+[node name="Decor_004" parent="." index="2" unique_id=862065520]
 material_override = ExtResource("2_lvi83")
 
-[node name="Decor_005" parent="." index="3" unique_id=1788267502]
+[node name="Decor_005" parent="." index="3" unique_id=1264526612]
 material_override = ExtResource("2_lvi83")
 
-[node name="Hinges_001" parent="." index="4" unique_id=1451402656]
+[node name="Hinges_001" parent="." index="4" unique_id=1689499703]
 material_override = ExtResource("2_lvi83")
 
-[node name="Inner_001" parent="." index="5" unique_id=629377488]
+[node name="Inner_001" parent="." index="5" unique_id=874639346]
 material_override = SubResource("StandardMaterial3D_v8ulu")
 
-[node name="Lid_001" parent="." index="6" unique_id=1097054572]
+[node name="Lid_001" parent="." index="6" unique_id=1117993155]
 material_override = SubResource("ShaderMaterial_2q656")
 
-[node name="PowerCell_001" parent="." index="7" unique_id=31903601]
+[node name="PowerCell_001" parent="." index="7" unique_id=919853614]
 material_override = ExtResource("2_lvi83")
 
-[node name="PowerCellHalo_001" parent="." index="8" unique_id=2093692475]
+[node name="PowerCellHalo_001" parent="." index="8" unique_id=1353083442]
 material_override = ExtResource("2_lvi83")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="9" unique_id=1863701907]
