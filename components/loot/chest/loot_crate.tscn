@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bnurs3t263lmq" path="res://components/loot/chest/loot_crate_model.tscn" id="1_k8pbl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0d0jn"]
-size = Vector3(0.5, 0.5, 1)
+size = Vector3(1, 1, 2)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0d0jn"]
 viewport_path = NodePath("SubViewport")
@@ -15,7 +15,7 @@ collision_mask = 0
 script = ExtResource("1_1t3ms")
 
 [node name="Model" parent="." unique_id=348996395 instance=ExtResource("1_k8pbl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.328182)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03730756, -0.07312822, -0.07638395)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1526008817]
 shape = SubResource("BoxShape3D_0d0jn")
