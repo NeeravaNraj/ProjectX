@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://dyfgxi6v4pa8c"]
+
+[ext_resource type="Script" uid="uid://d2lya0mtjavlw" path="res://components/loot/items/primitives/item_def.gd" id="1_vvavv"]
+[ext_resource type="Script" uid="uid://besdixdcl1biy" path="res://components/loot/loot_pool.gd" id="2_3ut5j"]
+[ext_resource type="Resource" uid="uid://b0sr2ua1co37" path="res://components/loot/items/viper_venom/viper_venom.tres" id="2_ldl3p"]
+[ext_resource type="Resource" uid="uid://dd24d82a8ndqn" path="res://components/loot/items/motor_greaves/motor_greaves.tres" id="3_uukce"]
+[ext_resource type="Resource" uid="uid://ccx8pivgmec81" path="res://components/loot/items/reserve_battery/reserve_battery.tres" id="4_vq6ca"]
+[ext_resource type="Resource" uid="uid://cw15u6qmf4174" path="res://components/loot/items/precision_optics/precision_optics.tres" id="5_vq6ca"]
+[ext_resource type="Resource" uid="uid://bx4aijrc14jgn" path="res://components/loot/items/vitality_capacitor/vitality_capacitor.tres" id="6_yqagm"]
+
+[resource]
+script = ExtResource("2_3ut5j")
+common = Array[ExtResource("1_vvavv")]([ExtResource("2_ldl3p"), ExtResource("3_uukce"), ExtResource("4_vq6ca"), ExtResource("5_vq6ca"), ExtResource("6_yqagm")])
+metadata/_custom_type_script = "uid://besdixdcl1biy"
