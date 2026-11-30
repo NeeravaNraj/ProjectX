@@ -1,29 +1,21 @@
 [gd_scene format=3 uid="uid://drn5wuhhnrnuc"]
 
 [ext_resource type="Script" uid="uid://dp0ouyp7bdf77" path="res://components/loot/items/primitives/item.gd" id="1_1iboi"]
-[ext_resource type="Shader" uid="uid://bnasdtkikk6s0" path="res://assets/Shaders/Spatial/outline.gdshader" id="2_6pdkh"]
-[ext_resource type="Shader" uid="uid://bdvd6koghuc1k" path="res://assets/Shaders/Spatial/cel-shader-base.gdshader" id="3_3cu7i"]
+[ext_resource type="Shader" uid="uid://dtsyetefqsnro" path="res://components/loot/items/primitives/item.gdshader" id="4_bgy4k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0d0jn"]
 size = Vector3(0.3, 0.3, 0.3)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b0v18"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bgy4k"]
 render_priority = 0
-shader = ExtResource("2_6pdkh")
+shader = ExtResource("4_bgy4k")
+shader_parameter/glow_color = Color(0, 0.8, 1, 1)
+shader_parameter/intensity = 1.5
+shader_parameter/falloff = 2.5
+shader_parameter/depth_offset = 0.5
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_il573"]
-render_priority = 0
-next_pass = SubResource("ShaderMaterial_b0v18")
-shader = ExtResource("3_3cu7i")
-shader_parameter/color = Color(0.24575478, 0.511348, 0.61206305, 1)
-shader_parameter/specular = Color(0.3, 0.3, 0.3, 0.5)
-shader_parameter/fresnel = Color(0.2, 0.2, 0.2, 0.3)
-shader_parameter/uv_scale = Vector2(1, 1)
-shader_parameter/uv_offset = Vector2(0, 0)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0d0jn"]
-material = SubResource("ShaderMaterial_il573")
-size = Vector3(0.3, 0.3, 0.3)
+[sub_resource type="QuadMesh" id="QuadMesh_0d0jn"]
+size = Vector2(1.5, 1.5)
 
 [node name="Item" type="RigidBody3D" unique_id=430174246]
 collision_layer = 2
@@ -35,8 +27,15 @@ script = ExtResource("1_1iboi")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=147663700]
 shape = SubResource("BoxShape3D_0d0jn")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=91285513]
-mesh = SubResource("BoxMesh_0d0jn")
-
 [node name="GroundDetector" type="RayCast3D" parent="." unique_id=2119980087]
-target_position = Vector3(0, -0.25, 0)
+target_position = Vector3(0, -0.5, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1601065734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4196911, 0)
+visible = false
+light_energy = 1.469
+omni_range = 1.9868292
+
+[node name="Halo" type="MeshInstance3D" parent="." unique_id=553772884]
+material_override = SubResource("ShaderMaterial_bgy4k")
+mesh = SubResource("QuadMesh_0d0jn")

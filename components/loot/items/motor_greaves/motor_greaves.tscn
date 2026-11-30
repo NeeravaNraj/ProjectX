@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b66l6dqafuqhj"]
+
+[ext_resource type="PackedScene" uid="uid://dv8kp2rvqal00" path="res://components/loot/items/motor_greaves/assets/blender/motor_greaves_simple.blend" id="1_oa0pb"]
+
+[node name="MotorGreaves" type="Node3D" unique_id=70872163]
+
+[node name="motor_greaves_simple" parent="." unique_id=2041400463 instance=ExtResource("1_oa0pb")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

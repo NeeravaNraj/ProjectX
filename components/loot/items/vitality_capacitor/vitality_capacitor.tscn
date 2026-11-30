@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dle0j2nqwlrkd"]
+
+[ext_resource type="PackedScene" uid="uid://cdbx2laxi474h" path="res://components/loot/items/vitality_capacitor/assets/blender/vitality_capacitor_simple.blend" id="1_2qect"]
+
+[node name="VitalityCapacitor" type="Node3D" unique_id=500868323]
+
+[node name="vitality_capacitor_simple" parent="." unique_id=1143026427 instance=ExtResource("1_2qect")]

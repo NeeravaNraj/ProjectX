@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://gy5qparnnoat"]
+
+[ext_resource type="PackedScene" uid="uid://dreeva35kb4k2" path="res://components/loot/items/viper_venom/assets/viper_venom.glb" id="1_gj6lh"]
+
+[node name="ViperVenom" type="Node3D" unique_id=362864625]
+
+[node name="viper_venom" parent="." unique_id=1640693776 instance=ExtResource("1_gj6lh")]
+transform = Transform3D(-0.9874888, -0.15769002, -8.6329e-08, -0.15769002, 0.9874888, -1.3785696e-08, 8.742278e-08, 0, -1, 0, 0, 0)

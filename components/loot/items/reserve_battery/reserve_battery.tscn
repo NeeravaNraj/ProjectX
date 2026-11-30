@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bsrwusuypwm8a"]
+
+[ext_resource type="PackedScene" uid="uid://cdlp28yjnlsc" path="res://components/loot/items/reserve_battery/assets/blender/reserve_battery_simple.blend" id="1_i7euv"]
+
+[node name="ReserveBattery" type="Node3D" unique_id=443929463]
+
+[node name="reserve_battery_simple" parent="." unique_id=1115052091 instance=ExtResource("1_i7euv")]
+transform = Transform3D(0.9871905, -0.15954615, 0, 0.15954615, 0.9871905, 0, 0, 0, 1, 0, 0, 0)

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dfshoiqes6pum"]
+
+[ext_resource type="PackedScene" uid="uid://gllhyojlle4o" path="res://components/loot/items/precision_optics/assets/blender/precision_optics_simple.blend" id="1_7yrkx"]
+
+[node name="PrecisionOptics" type="Node3D" unique_id=1312453770]
+
+[node name="precision_optics_simple" parent="." unique_id=227826805 instance=ExtResource("1_7yrkx")]

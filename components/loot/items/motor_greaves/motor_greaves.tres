@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://dd24d82a8ndqn"]
+
+[ext_resource type="Script" uid="uid://d2lya0mtjavlw" path="res://components/loot/items/primitives/item_def.gd" id="1_7kub5"]
+[ext_resource type="Script" uid="uid://gy66vix6gqct" path="res://components/loot/items/primitives/item_stat.gd" id="2_kvwqj"]
+[ext_resource type="PackedScene" uid="uid://b66l6dqafuqhj" path="res://components/loot/items/motor_greaves/motor_greaves.tscn" id="3_kvwqj"]
+
+[sub_resource type="Resource" id="Resource_v8ulu"]
+script = ExtResource("2_kvwqj")
+stat_id = 3
+operation = 1
+value = 0.05
+metadata/_custom_type_script = "uid://gy66vix6gqct"
+
+[resource]
+script = ExtResource("1_7kub5")
+name = "Motor greaves"
+stats = Array[ExtResource("2_kvwqj")]([SubResource("Resource_v8ulu")])
+view_scene = ExtResource("3_kvwqj")
+metadata/_custom_type_script = "uid://d2lya0mtjavlw"
