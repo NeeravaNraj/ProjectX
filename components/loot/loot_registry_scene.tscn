@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dww4pobxrj28h"]
+
+[ext_resource type="Script" uid="uid://buxn6v6s1hk5c" path="res://components/loot/loot_registry.gd" id="1_u1kpi"]
+[ext_resource type="Resource" uid="uid://dyfgxi6v4pa8c" path="res://components/loot/basic.tres" id="2_gsabp"]
+
+[node name="LootRegistryScene" type="Node" unique_id=431636725]
+script = ExtResource("1_u1kpi")
+pool = ExtResource("2_gsabp")
+metadata/_custom_type_script = "uid://buxn6v6s1hk5c"

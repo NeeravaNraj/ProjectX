@@ -23,6 +23,7 @@ config/icon="uid://r4hkqh4rkwd5"
 
 utils="*uid://1i680wbddw5s"
 Physics="*uid://dmji5k4v740rl"
+LootRegistryScene="*uid://dww4pobxrj28h"
 
 [display]
 
@@ -39,6 +40,7 @@ enabled=PackedStringArray("res://addons/godot_state_charts/plugin.cfg")
 enemy="any entity in the game that can be considered: smart, hostile towards the player and killable / damageable."
 player="the player group"
 loot_crate=""
+loot_registry=""
 
 [input]
 
