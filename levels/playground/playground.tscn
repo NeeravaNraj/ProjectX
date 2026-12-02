@@ -156,3 +156,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9677558, 1.499999, 9.41945
 
 [node name="LootCrate" parent="." unique_id=2090178946 instance=ExtResource("7_w4tve")]
 transform = Transform3D(-0.8729583, 0, 0.48779488, 0, 1, 0, -0.48779488, 0, -0.8729583, 4.5828733, 0.99999976, -10.553348)
+
+[node name="LootCrate2" parent="." unique_id=1328284430 instance=ExtResource("7_w4tve")]
+transform = Transform3D(-0.7328317, 0, 0.68040997, 0, 1, 0, -0.68040997, 0, -0.7328317, 4.5828733, 0.99999976, -6.6051207)
+
+[node name="LootCrate3" parent="." unique_id=880497655 instance=ExtResource("7_w4tve")]
+transform = Transform3D(0.55297714, 0, 0.83319646, 0, 1, 0, -0.83319646, 0, 0.55297714, -12.141597, 0.99999976, -6.6051207)
+
+[node name="LootCrate4" parent="." unique_id=1173751347 instance=ExtResource("7_w4tve")]
+transform = Transform3D(0.2494238, 0, 0.9683944, 0, 1, 0, -0.9683944, 0, 0.2494238, -6.4001956, 0.99999976, -4.692374)
+
+[node name="LootCrate5" parent="." unique_id=1264925900 instance=ExtResource("7_w4tve")]
+transform = Transform3D(0.015486345, 0, 0.9998802, 0, 1, 0, -0.9998802, 0, 0.015486345, -1.0105968, 0.99999976, -4.692374)

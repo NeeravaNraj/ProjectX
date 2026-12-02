@@ -146,6 +146,9 @@ func add_modifiers(modifiers: Array[StatModifier]):
 	for id in stat_set.keys():
 		stat_changed.emit(id)
 
+func get_modifiers_by_source(src: Object):
+	return _modifiers_by_source[src].map(func (e): return e.modifier)
+
 func remove_modifiers_by_source(src: Object):
 	if not _modifiers_by_source.has(src): return
 	
@@ -159,7 +162,6 @@ func remove_modifiers_by_source(src: Object):
 		stat_changed.emit(id)
 	
 	_modifiers_by_source.erase(src)
-
 
 func _build_defaults():
 	for id in StatIdent.values():

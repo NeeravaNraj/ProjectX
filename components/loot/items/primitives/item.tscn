@@ -17,7 +17,7 @@ shader_parameter/depth_offset = 0.5
 [sub_resource type="QuadMesh" id="QuadMesh_0d0jn"]
 size = Vector2(1.5, 1.5)
 
-[node name="Item" type="RigidBody3D" unique_id=430174246]
+[node name="Item" type="RigidBody3D" unique_id=430174246 groups=["item"]]
 collision_layer = 2
 axis_lock_angular_x = true
 axis_lock_angular_y = true

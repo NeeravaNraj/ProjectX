@@ -6,6 +6,7 @@ var health := max_health:
 	set(health_):
 		health = clamp(health_, 0.0, max_health)
 
+signal max_changed(max: int)
 signal changed(health: int)
 signal healed(amount: int)
 signal damaged(amount: int)

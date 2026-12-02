@@ -11,6 +11,7 @@ metadata/_custom_type_script = "uid://gy66vix6gqct"
 
 [resource]
 script = ExtResource("1_oqhym")
+id = &"vitality_capacitor"
 name = "Vitality capacitor"
 stats = Array[ExtResource("2_c212q")]([SubResource("Resource_eayho")])
 view_scene = ExtResource("3_c212q")

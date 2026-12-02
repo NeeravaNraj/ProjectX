@@ -12,6 +12,7 @@ metadata/_custom_type_script = "uid://gy66vix6gqct"
 
 [resource]
 script = ExtResource("1_c084r")
+id = &"viper_venom"
 name = "Viper venom"
 stats = Array[ExtResource("2_2br8v")]([SubResource("Resource_yrb8w")])
 view_scene = ExtResource("3_2br8v")
