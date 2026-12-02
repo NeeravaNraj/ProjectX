@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://d1gc3n43os8em" path="res://components/character/player.gd" id="1_knl4b"]
 [ext_resource type="PackedScene" uid="uid://dil3ijsq5pmlq" path="res://components/primitives/movement/velocity.tscn" id="2_b1s2y"]
 [ext_resource type="Resource" uid="uid://by477s548hrfi" path="res://resources/character/player_stats.tres" id="2_bmx6v"]
-[ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="2_mk48o"]
 [ext_resource type="Script" uid="uid://bhs7nx5n8p50x" path="res://components/character/camera_pivot.gd" id="3_4akdr"]
 [ext_resource type="PackedScene" uid="uid://by4md02ke1buj" path="res://components/primitives/health/hurt_box.tscn" id="3_bhcnq"]
 [ext_resource type="PackedScene" uid="uid://id84t5a0ya2y" path="res://components/primitives/movement/player_control.tscn" id="3_eti3u"]
@@ -17,6 +16,7 @@
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="9_mfj52"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="10_2ve8e"]
 [ext_resource type="Script" uid="uid://cis6ls0q43r00" path="res://components/primitives/stat/stats.gd" id="10_bhcnq"]
+[ext_resource type="Script" uid="uid://vmrrd0dgsp2y" path="res://components/character/inventory.gd" id="11_dcgn6"]
 [ext_resource type="Script" uid="uid://cf87v0krvbqgd" path="res://components/character/states/state_actors.gd" id="11_lxhmo"]
 [ext_resource type="Script" uid="uid://bprfdfuxsvgcf" path="res://components/character/states/idle_state.gd" id="12_qb6gd"]
 [ext_resource type="Script" uid="uid://62je6vn55ygo" path="res://components/character/states/grounded_state.gd" id="13_0v6yc"]
@@ -34,11 +34,9 @@
 [ext_resource type="Script" uid="uid://b56wb38xrpyi8" path="res://components/pool/pool.gd" id="28_ib6g5"]
 [ext_resource type="Script" uid="uid://boeog2x252egl" path="res://components/character/shuriken_ctrl.gd" id="28_jr262"]
 [ext_resource type="PackedScene" uid="uid://chf24tgxexqiw" path="res://components/shuriken/shuriken.tscn" id="28_t3sxj"]
-[ext_resource type="Script" uid="uid://7knbaw4wcwth" path="res://user_interface/reticle_draw.gd" id="33_aia5n"]
 [ext_resource type="Resource" uid="uid://bftvvrar4fg4g" path="res://components/weapons/katana/katana.tres" id="34_662td"]
-[ext_resource type="Script" uid="uid://cldxsuoxleusl" path="res://components/character/ui/debug/debug_tracker.gd" id="34_1054b"]
 [ext_resource type="PackedScene" uid="uid://dj3yekexhr2dn" path="res://components/primitives/stat/growing_stat.tscn" id="34_gof3c"]
-[ext_resource type="Script" uid="uid://pl7ifg52f63u" path="res://components/character/health_bar.gd" id="36_ipe2n"]
+[ext_resource type="PackedScene" uid="uid://vbaych3k4ljs" path="res://components/character/ui/player_hud_ui.tscn" id="37_ipe2n"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhcnq"]
 radius = 0.3
@@ -49,18 +47,6 @@ radius = 2.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bmx6v"]
 radius = 12.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_raigf"]
-bg_color = Color(0.12941177, 0.12941177, 0.12941177, 0.54901963)
-skew = Vector2(0.725, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ipe2n"]
-bg_color = Color(0.31408536, 0.6963653, 0.35775128, 1)
-skew = Vector2(0.725, 0)
-border_width_left = 4
-border_width_top = 3
-border_color = Color(0.19615254, 0.44977546, 0.22399083, 1)
-border_blend = true
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_pgqh4"]
 radius = 0.3
@@ -121,14 +107,20 @@ gravity = -35.0
 
 [node name="Health" parent="Stats" unique_id=995793758 instance=ExtResource("5_6npmc")]
 
-[node name="Energy" parent="Stats" unique_id=1517392455 instance=ExtResource("34_gof3c")]
+[node name="Energy" parent="Stats" unique_id=1517392455 node_paths=PackedStringArray("stats") instance=ExtResource("34_gof3c")]
 max_value = 2.0
+pull_max_from_stats = true
+stats = NodePath("../StatsComponent")
+stat_id = 1
 auto_grow = true
 growth_tick_delay = 0.25
 growth_rate = 0.2
 
-[node name="Momentum" parent="Stats" unique_id=2110160468 instance=ExtResource("34_gof3c")]
+[node name="Momentum" parent="Stats" unique_id=2110160468 node_paths=PackedStringArray("stats") instance=ExtResource("34_gof3c")]
 max_value = 5.0
+pull_max_from_stats = true
+stats = NodePath("../StatsComponent")
+stat_id = 2
 auto_grow = true
 growth_tick_delay = 0.15
 
@@ -136,6 +128,12 @@ growth_tick_delay = 0.15
 unique_name_in_owner = true
 script = ExtResource("10_bhcnq")
 metadata/_custom_type_script = "uid://cis6ls0q43r00"
+
+[node name="Inventory" type="Node" parent="Stats" unique_id=28946073 node_paths=PackedStringArray("player", "stats")]
+script = ExtResource("11_dcgn6")
+player = NodePath("../..")
+stats = NodePath("../StatsComponent")
+metadata/_custom_type_script = "uid://vmrrd0dgsp2y"
 
 [node name="States" type="Node" parent="." unique_id=156588293]
 
@@ -375,95 +373,6 @@ script = ExtResource("26_3lhvt")
 [node name="Parrying" type="Node" parent="States/StateActors/Combat" unique_id=1694245225]
 script = ExtResource("27_vgukn")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1160315500]
-layer = 2
-
-[node name="StateChartDebugger" parent="UI" unique_id=874067376 instance=ExtResource("2_mk48o")]
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 375.0
-offset_bottom = 330.0
-grow_horizontal = 1
-grow_vertical = 1
-size_flags_horizontal = 0
-size_flags_vertical = 0
-enabled = false
-initial_node_to_watch = NodePath("../../States/StateChart")
-
-[node name="Reticle" type="CenterContainer" parent="UI" unique_id=1038196225]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="ReticleDraw" type="Control" parent="UI/Reticle" unique_id=2086269258]
-layout_mode = 2
-script = ExtResource("33_aia5n")
-radius = 0.5
-thickness = 2.0
-
-[node name="HUD" type="Control" parent="UI" unique_id=1895161320]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="BottomHalf" type="Control" parent="UI/HUD" unique_id=1183442261]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -318.0
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_vertical = 8
-mouse_filter = 2
-
-[node name="HealthBar" type="ProgressBar" parent="UI/HUD/BottomHalf" unique_id=1703394608]
-custom_minimum_size = Vector2(400, 28)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.043
-anchor_top = 1.0
-anchor_right = 0.36800003
-anchor_bottom = 1.0
-offset_left = -0.5360031
-offset_top = -79.0
-offset_right = 0.063964844
-offset_bottom = -52.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_raigf")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ipe2n")
-step = 1.0
-value = 50.0
-script = ExtResource("36_ipe2n")
-metadata/_edit_use_anchors_ = true
-
-[node name="DebugTracker" type="PanelContainer" parent="UI" unique_id=2142135378]
-unique_name_in_owner = true
-anchors_preset = -1
-anchor_right = 0.2395
-anchor_bottom = 0.37222221
-offset_right = -0.2000122
-grow_vertical = 2
-script = ExtResource("34_1054b")
-metadata/_edit_use_anchors_ = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/DebugTracker" unique_id=1615851665]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/DebugTracker/VBoxContainer" unique_id=1800018159]
-layout_mode = 2
-
 [node name="CameraControlAnchor" type="Marker3D" parent="." unique_id=1135788692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60824907, 0.07481673)
 
@@ -514,12 +423,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, -1.5593712)
 visible = false
 mesh = SubResource("BoxMesh_gro14")
 
+[node name="PlayerHudUI" parent="." unique_id=83291293 node_paths=PackedStringArray("player") instance=ExtResource("37_ipe2n")]
+player = NodePath("..")
+
 [connection signal="body_entered" from="Areas/PickupRegion" to="Areas/PickupRegion" method="_on_body_entered"]
 [connection signal="area_entered" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="_on_area_entered"]
 [connection signal="area_exited" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="_on_area_exited"]
 [connection signal="body_entered" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="_on_body_entered"]
 [connection signal="body_exited" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="_on_body_exited"]
-[connection signal="changed" from="Stats/Health" to="UI/HUD/BottomHalf/HealthBar" method="_on_health_changed"]
 [connection signal="death" from="Stats/Health" to="." method="_on_health_death"]
 [connection signal="reached_min" from="Stats/Momentum" to="." method="_on_momentum_reached_min"]
 [connection signal="state_entered" from="States/StateChart/Root/Skills/Dashing" to="States/StateActors/MovementState/Skills/DashingState" method="_on_dashing_state_entered"]

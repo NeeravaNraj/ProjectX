@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://d17ytolkphqmo"]
+
+[ext_resource type="Script" uid="uid://ccbmi5sy80jqk" path="res://components/character/ui/hud/hud.gd" id="1_d0tp5"]
+[ext_resource type="PackedScene" uid="uid://npilamldud4h" path="res://components/character/ui/reticle.tscn" id="2_ryp1g"]
+[ext_resource type="PackedScene" uid="uid://b3su8jsmr73ae" path="res://components/character/ui/health_bar/health_bar.tscn" id="3_3nl30"]
+
+[node name="HUD" type="Control" unique_id=1308550042]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_d0tp5")
+
+[node name="Reticle" parent="." unique_id=323522998 instance=ExtResource("2_ryp1g")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="TopHalf" type="Control" parent="." unique_id=2036076502]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 450.0
+grow_horizontal = 2
+
+[node name="BottomHalf" type="Control" parent="." unique_id=1880440302]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -450.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="HealthBar" parent="BottomHalf" unique_id=2075220598 instance=ExtResource("3_3nl30")]
+layout_mode = 1
+grow_horizontal = 1
+grow_vertical = 1

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b3su8jsmr73ae"]
+
+[ext_resource type="Script" uid="uid://pl7ifg52f63u" path="res://components/character/ui/health_bar/health_bar.gd" id="1_3hmnt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_raigf"]
+bg_color = Color(0.12941177, 0.12941177, 0.12941177, 0.54901963)
+skew = Vector2(0.725, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ipe2n"]
+bg_color = Color(0.31408536, 0.6963653, 0.35775128, 1)
+skew = Vector2(0.725, 0)
+border_width_left = 4
+border_width_top = 3
+border_color = Color(0.19615254, 0.44977546, 0.22399083, 1)
+border_blend = true
+
+[node name="HealthBar" type="ProgressBar" unique_id=2075220598]
+custom_minimum_size = Vector2(400, 28)
+anchors_preset = -1
+anchor_left = 0.043
+anchor_top = 1.0
+anchor_right = 0.36800003
+anchor_bottom = 1.0
+offset_left = -0.5360031
+offset_top = -79.0
+offset_right = 0.063964844
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_raigf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ipe2n")
+step = 1.0
+value = 50.0
+script = ExtResource("1_3hmnt")
+metadata/_edit_use_anchors_ = true

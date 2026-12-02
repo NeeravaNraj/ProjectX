@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://5ts5cuovwi28"]
+
+[ext_resource type="StyleBox" uid="uid://bhcdxkls1hefq" path="res://components/character/ui/debug/tracker_entry_style.tres" id="1_isj8l"]
+[ext_resource type="Script" uid="uid://dxo2vc16yy4md" path="res://components/character/ui/debug/debug_tracker_row.gd" id="2_n0frq"]
+
+[node name="DebugTrackerRow" type="PanelContainer" unique_id=1192142120]
+custom_minimum_size = Vector2(150, 24)
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("1_isj8l")
+script = ExtResource("2_n0frq")
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=1236261524]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Key" type="Label" parent="HBox" unique_id=1578401363]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Key"
+
+[node name="Value" type="Label" parent="HBox" unique_id=1168684819]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Value"

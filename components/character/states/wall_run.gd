@@ -6,7 +6,7 @@ var wall_normal := Vector3.ZERO
 var wall_run_perpendicular = 0.0
 
 func _on_wall_running_state_entered() -> void:
-	player._velocity.set_gravity_modifier(-player._velocity.gravity)
+	player.velocity_component.set_gravity_modifier(-player.velocity_component.gravity)
 	_reset_velocity()
 	player.camera_pivot.block_movement_tilt = true
 	player.fp_rig.transition_movement(PlayerFirstPersonRig.MovementStates.Running)
@@ -14,7 +14,7 @@ func _on_wall_running_state_entered() -> void:
 	player.stat_energy.growth_rate = player.stat_energy.max_value * wall_run_energy_growth_factor
 
 func _on_wall_running_state_exited() -> void:
-	player._velocity.set_gravity_modifier(0.0)
+	player.velocity_component.set_gravity_modifier(0.0)
 	player.camera_pivot.block_movement_tilt = false
 
 func _on_wall_running_state_physics_processing(delta: float) -> void:
@@ -34,14 +34,14 @@ func _jump_from_wall_run():
 	var wall_run_jump_velocity = stats.get_computed_stat(player.stat_ident.WallRunJumpVelocity)
 	direction *= wall_run_jump_velocity
 	
-	var original_decel = player._velocity.deceleration_coef
-	player._velocity.deceleration_coef = 0.01
+	var original_decel = player.velocity_component.deceleration_coef
+	player.velocity_component.deceleration_coef = 0.01
 	
 	var wall_jump_decel_tween = create_tween()
 	var wall_jump_velocity_tween = create_tween()
 	wall_jump_decel_tween.set_ease(Tween.EASE_IN)
-	wall_jump_decel_tween.tween_property(player._velocity, "deceleration_coef", original_decel, 1.0)
-	wall_jump_velocity_tween.tween_method(player._velocity.set_velocity, player.velocity, direction, 0.075)
+	wall_jump_decel_tween.tween_property(player.velocity_component, "deceleration_coef", original_decel, 1.0)
+	wall_jump_velocity_tween.tween_method(player.velocity_component.set_velocity, player.velocity, direction, 0.075)
 	
 func _lerp_camera_tilt(delta: float):
 	var wall_tangent = Vector3(-wall_normal.z, 0.0, wall_normal.x)
@@ -71,4 +71,4 @@ func _reset_velocity():
 	if wall_normal:
 		player.velocity = player.velocity.slide(wall_normal)
 		player.velocity += -wall_normal * (move_speed / 2)
-		player._velocity.set_velocity(player.velocity)
+		player.velocity_component.set_velocity(player.velocity)

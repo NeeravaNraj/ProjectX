@@ -45,7 +45,7 @@ func _physics_process(delta: float):
 	
 func _tilt_camera_from_movement(delta: float):
 	if block_movement_tilt: return
-	var move_direction = player._velocity.raw_direction
+	var move_direction = player.velocity_component.raw_direction
 	var side = Vector3.FORWARD * (MAX_TILT_ANGLE * move_direction.x)
 	var forward = Vector3.RIGHT * ((MAX_TILT_ANGLE / 2.0) * move_direction.y)
 	var rot = forward + side

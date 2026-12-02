@@ -12,18 +12,18 @@ class_name Player extends CharacterBody3D
 @onready var camera_anchor = $CameraControlAnchor
 @onready var fp_rig = $CameraPivot/Camera/FirstPersonRig
 @onready var state_chart: StateChart = %StateChart
-@onready var debug_gui = $UI/StateChartDebugger
 @onready var shuriken_ctrl = $ShurikenCtrl
 @onready var stat_energy: GrowingStatComponent = $Stats/Energy
 @onready var stat_momentum: GrowingStatComponent = $Stats/Momentum
 @onready var hurt_box: HurtBox = $Areas/HurtBox
 @onready var weaponry = $WeaponCtrl
+@onready var inventory: Inventory = $Stats/Inventory
 
-@onready var debug_tracker := %DebugTracker
-@onready var _health: Health = $Stats/Health
-@onready var _velocity: VelocityComponent = %Velocity
+@onready var player_hud_ui := $PlayerHudUI
+
+@onready var health: Health = $Stats/Health
 @onready var stats: StatsComponent = %StatsComponent
-@onready var velocity_component: VelocityComponent = _velocity
+@onready var velocity_component: VelocityComponent = %Velocity
 
 const stat_ident = StatsComponent.StatIdent
 var INTERACTABLE_MASK = Utils.get_collition_layer_by_name("Interactable")
@@ -36,10 +36,10 @@ signal grappled()
 
 func sprint():
 	var value = stats.get_computed_stat(stat_ident.MoveSpeed)
-	_velocity.set_speed(value)
+	velocity_component.set_speed(value)
 
 func dash():
-	var raw_direction = _velocity.raw_direction
+	var raw_direction = velocity_component.raw_direction
 	var pitch = camera_pivot.current_rotation.x / 1.6
 	pitch = clamp(pitch, -0.2, 0.2)
 	var direction = transform.basis * Vector3(raw_direction.x, pitch, raw_direction.y)
@@ -49,15 +49,15 @@ func dash():
 		direction = direction.slide(floor_normal).normalized()
 	
 	var value = stats.get_computed_stat(stat_ident.DashMoveSpeed)
-	_velocity.set_velocity(direction * value)
+	velocity_component.set_velocity(direction * value)
 
 func jump():
 	var value = stats.get_computed_stat(stat_ident.JumpVelocity)
-	_velocity.add_impulse(Vector3.UP, value)
+	velocity_component.add_impulse(Vector3.UP, value)
 
 func grapple(direction: Vector3, speed: float):
 	velocity = Vector3.ZERO
-	_velocity.add_impulse(direction, speed)
+	velocity_component.add_impulse(direction, speed)
 
 func get_forward():
 	return camera.global_transform.basis.z.normalized()
@@ -73,16 +73,16 @@ func _ready() -> void:
 	assert(player_stats, "Cannot instantiate Player without PlayerStats resource.")
 	space_state = get_world_3d().direct_space_state
 	spawn_point = global_position
-	_velocity.speed = stats.get_computed_stat(stat_ident.MoveSpeed)
+	velocity_component.speed = stats.get_computed_stat(stat_ident.MoveSpeed)
 
 func _physics_process(_delta: float) -> void:
-	debug_tracker.track(&"Energy", stat_energy.value)
-	debug_tracker.track(&"Latent momentum", stat_momentum.value)
-	debug_tracker.track(&"Velocity", velocity)
-	debug_tracker.track(&"Deceleration", _velocity.deceleration_coef)
+	player_hud_ui.debug_tracker.track(&"Energy", stat_energy.value)
+	player_hud_ui.debug_tracker.track(&"Latent momentum", stat_momentum.value)
+	player_hud_ui.debug_tracker.track(&"Velocity", velocity)
+	player_hud_ui.debug_tracker.track(&"Deceleration", velocity_component.deceleration_coef)
 
-	_velocity.set_speed_modifier(stat_energy.value * 0.5)
-	_velocity.deceleration_coef = _velocity.get_speed() * 2
+	velocity_component.set_speed_modifier(stat_energy.value * 0.5)
+	velocity_component.deceleration_coef = velocity_component.get_speed() * 2
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"left_click"):
@@ -116,6 +116,11 @@ func _interact():
 	for target in targets:
 		if target.is_in_group(&"loot_crate"):
 			_open_loot_crate(target as LootCrate)
+			return
+		elif target.is_in_group(&"item"):
+			print('PICKUP TRY')
+			inventory.pickup((target as Item).item_def)
+			target.queue_free()
 			return
 	
 	_try_grapple()
@@ -170,5 +175,5 @@ func _on_momentum_reached_min(_value: float) -> void:
 
 func _on_health_death() -> void:
 	global_position = spawn_point
-	_health.reset()
+	health.reset()
 	print("YOU DIED!")

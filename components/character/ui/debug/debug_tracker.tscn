@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dkwyqrjpinwqg"]
+
+[ext_resource type="Script" uid="uid://cldxsuoxleusl" path="res://components/character/ui/debug/debug_tracker.gd" id="1_4dvil"]
+
+[node name="DebugTracker" type="PanelContainer" unique_id=2146518262]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_right = 0.2395
+anchor_bottom = 0.37222221
+offset_right = -0.2000122
+grow_vertical = 2
+script = ExtResource("1_4dvil")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=586411973]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=176438045]
+layout_mode = 2
