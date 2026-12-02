@@ -1,20 +1,20 @@
-[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://dd24d82a8ndqn"]
+[gd_resource type="Resource" format=3 uid="uid://dd24d82a8ndqn"]
 
-[ext_resource type="Script" uid="uid://d2lya0mtjavlw" path="res://components/loot/items/primitives/item_def.gd" id="1_7kub5"]
-[ext_resource type="Script" uid="uid://gy66vix6gqct" path="res://components/loot/items/primitives/item_stat.gd" id="2_kvwqj"]
+[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://components/loot/items/primitives/ItemDefinition.cs" id="1_7kub5"]
+[ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://components/loot/items/primitives/ItemStat.cs" id="2_kvwqj"]
 [ext_resource type="PackedScene" uid="uid://b66l6dqafuqhj" path="res://components/loot/items/motor_greaves/motor_greaves.tscn" id="3_kvwqj"]
 
 [sub_resource type="Resource" id="Resource_v8ulu"]
 script = ExtResource("2_kvwqj")
-stat_id = 3
-operation = 1
-value = 0.05
-metadata/_custom_type_script = "uid://gy66vix6gqct"
+StatId = 3
+Operation = 1
+Value = 0.05
+metadata/_custom_type_script = "uid://tk26tqetg4u8"
 
 [resource]
 script = ExtResource("1_7kub5")
-id = &"motor_greaves"
-name = "Motor greaves"
-stats = Array[ExtResource("2_kvwqj")]([SubResource("Resource_v8ulu")])
-view_scene = ExtResource("3_kvwqj")
-metadata/_custom_type_script = "uid://d2lya0mtjavlw"
+Id = &"motor_greaves"
+ItemName = "Motor greaves"
+Stats = Array[ExtResource("2_kvwqj")]([SubResource("Resource_v8ulu")])
+ViewScene = ExtResource("3_kvwqj")
+metadata/_custom_type_script = "uid://d4hp7fiy8f043"

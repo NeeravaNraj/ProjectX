@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://c7aau4proecem"]
 
-[ext_resource type="Script" uid="uid://csbdrlm7xxxea" path="res://components/enemies/melee/melee_enemy.gd" id="1_y6ryl"]
-[ext_resource type="Script" uid="uid://bx4tjgr464fxd" path="res://components/primitives/health/hurtbox.gd" id="2_bev4u"]
-[ext_resource type="Script" uid="uid://bxhdwvc7scbta" path="res://resources/character/enemy_stats.gd" id="2_hat2d"]
-[ext_resource type="Script" uid="uid://cmqhxkdolaasw" path="res://components/primitives/health/health.gd" id="3_dfup6"]
+[ext_resource type="Script" uid="uid://b22stslvob5ux" path="res://components/enemies/melee/MeleeEnemy.cs" id="1_y6ryl"]
+[ext_resource type="Script" uid="uid://m3fjevcknwbl" path="res://components/primitives/health/HurtBox.cs" id="2_bev4u"]
+[ext_resource type="Script" uid="uid://dvncwcaukkovx" path="res://resources/character/EnemyStats.cs" id="2_hat2d"]
+[ext_resource type="Script" uid="uid://bd3n531csy58w" path="res://components/primitives/health/HealthComponent.cs" id="3_dfup6"]
 [ext_resource type="PackedScene" uid="uid://gkw08tdyubg1" path="res://components/enemies/melee/melee_enemy_skin.tscn" id="3_xvm4v"]
-[ext_resource type="Script" uid="uid://bey1gqjrdoeo1" path="res://components/primitives/health/hitbox.gd" id="4_rrtnh"]
+[ext_resource type="Script" uid="uid://djpur5jidt3c5" path="res://components/primitives/health/HitBox.cs" id="4_rrtnh"]
 [ext_resource type="PackedScene" uid="uid://n2v3i1umc6q8" path="res://components/primitives/health/health_bar.tscn" id="5_6mpdf"]
-[ext_resource type="Script" uid="uid://ctctxwt2fa2di" path="res://components/primitives/movement/velocity.gd" id="18_xvm4v"]
+[ext_resource type="Script" uid="uid://db0olamv72272" path="res://components/primitives/movement/VelocityComponent.cs" id="18_xvm4v"]
 [ext_resource type="BehaviorTree" uid="uid://dqm151dc23ud5" path="res://ai/trees/melee_enemy.tres" id="20_v2smp"]
 
 [sub_resource type="Resource" id="Resource_goyg5"]
 script = ExtResource("2_hat2d")
-min_distance_from_target = 1.5
-metadata/_custom_type_script = "uid://bxhdwvc7scbta"
+MinDistanceFromTarget = 1.5
+metadata/_custom_type_script = "uid://dvncwcaukkovx"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y6ryl"]
 radius = 0.4
@@ -33,20 +33,21 @@ height = 1.8
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_y6ryl")
-stats = SubResource("Resource_goyg5")
+metadata/_custom_type_script = "uid://b22stslvob5ux"
+Stats = SubResource("Resource_goyg5")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1681082170]
 
 [node name="PhysicsCollider" type="CollisionShape3D" parent="." unique_id=1638057920]
 shape = SubResource("CapsuleShape3D_y6ryl")
 
-[node name="HealthBar" parent="." unique_id=1489255575 node_paths=PackedStringArray("health_component") instance=ExtResource("5_6mpdf")]
+[node name="HealthBar" parent="." unique_id=1489255575 node_paths=PackedStringArray("HealthComponent") instance=ExtResource("5_6mpdf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2782892, 0)
-health_component = NodePath("../Health")
+HealthComponent = NodePath("../Health")
 
-[node name="MeleeEnemySkin" parent="." unique_id=1257729054 node_paths=PackedStringArray("parent_hurtbox") instance=ExtResource("3_xvm4v")]
+[node name="MeleeEnemySkin" parent="." unique_id=1257729054 node_paths=PackedStringArray("ParentHurtbox") instance=ExtResource("3_xvm4v")]
 transform = Transform3D(-1.25, 0, 1.8874475e-07, 0, 1.25, 0, -1.8874475e-07, 0, -1.25, -0.04596758, -0.8924908, 0)
-parent_hurtbox = NodePath("../Areas/HurtBox")
+ParentHurtbox = NodePath("../Areas/HurtBox")
 
 [node name="Skeleton3D" parent="MeleeEnemySkin/Armature" parent_id_path=PackedInt32Array(1257729054, 978886586) index="0" unique_id=337389832]
 bones/0/position = Vector3(0.018543167, 0.7111927, -0.0113373995)
@@ -116,12 +117,12 @@ bones/62/rotation = Quaternion(0.02703863, 0.9993286, -0.021863308, -0.011540617
 [node name="BoneAttachment3D" parent="MeleeEnemySkin/Armature/Skeleton3D" index="1" unique_id=793798994]
 transform = Transform3D(-0.7282185, -0.6736392, 0.12612247, 0.49240646, -0.3862746, 0.779953, -0.4766896, 0.6300801, 0.61299694, -0.47289467, 0.7846308, -0.11211117)
 
-[node name="HitBox" type="Area3D" parent="MeleeEnemySkin/Armature/Skeleton3D/BoneAttachment3D/MeshInstance3D" parent_id_path=PackedInt32Array(1257729054, 290492897) index="0" unique_id=1974214250 node_paths=PackedStringArray("exclude")]
+[node name="HitBox" type="Area3D" parent="MeleeEnemySkin/Armature/Skeleton3D/BoneAttachment3D/MeshInstance3D" parent_id_path=PackedInt32Array(1257729054, 290492897) index="0" unique_id=1974214250 node_paths=PackedStringArray("Exclude")]
 collision_layer = 0
 collision_mask = 8
 script = ExtResource("4_rrtnh")
-exclude = [NodePath("../../../../../../Areas/HurtBox")]
-metadata/_custom_type_script = "uid://bey1gqjrdoeo1"
+Exclude = [NodePath("../../../../../../Areas/HurtBox")]
+metadata/_custom_type_script = "uid://djpur5jidt3c5"
 
 [node name="HitboxCollisionShape" type="CollisionShape3D" parent="MeleeEnemySkin/Armature/Skeleton3D/BoneAttachment3D/MeshInstance3D/HitBox" unique_id=1990281774]
 transform = Transform3D(0.7999994, -1.7881393e-07, 1.0430813e-07, 6.2584877e-07, 0.8000003, -1.0430813e-07, -9.685755e-07, -8.940697e-08, 0.79999965, -1.7881393e-07, 0.4453915, -2.3841858e-07)
@@ -130,31 +131,31 @@ shape = SubResource("CylinderShape3D_3n382")
 [node name="Areas" type="Node3D" parent="." unique_id=1538892790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 
-[node name="HurtBox" type="Area3D" parent="Areas" unique_id=1795298973 node_paths=PackedStringArray("health_component")]
+[node name="HurtBox" type="Area3D" parent="Areas" unique_id=1795298973 node_paths=PackedStringArray("HealthComponent")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("2_bev4u")
-health_component = NodePath("../../Health")
-metadata/_custom_type_script = "uid://bx4tjgr464fxd"
+HealthComponent = NodePath("../../Health")
+metadata/_custom_type_script = "uid://m3fjevcknwbl"
 
 [node name="HurtboxCollider" type="CollisionShape3D" parent="Areas/HurtBox" unique_id=47547571]
 shape = SubResource("CapsuleShape3D_bev4u")
 
 [node name="Health" type="Node" parent="." unique_id=1173554137]
 script = ExtResource("3_dfup6")
-metadata/_custom_type_script = "uid://cmqhxkdolaasw"
+metadata/_custom_type_script = "uid://bd3n531csy58w"
 
 [node name="VelocityComponent" type="Node" parent="." unique_id=1115064445]
 script = ExtResource("18_xvm4v")
-metadata/_custom_type_script = "uid://ctctxwt2fa2di"
+metadata/_custom_type_script = "uid://db0olamv72272"
 
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=545938772]
 behavior_tree = ExtResource("20_v2smp")
 blackboard_plan = SubResource("BlackboardPlan_v2smp")
 
-[connection signal="area_entered" from="MeleeEnemySkin/Armature/Skeleton3D/BoneAttachment3D/MeshInstance3D/HitBox" to="." method="_on_hit_box_area_entered"]
-[connection signal="hit" from="Areas/HurtBox" to="." method="_on_hurt_box_hit"]
-[connection signal="death" from="Health" to="." method="_on_health_death"]
+[connection signal="area_entered" from="MeleeEnemySkin/Armature/Skeleton3D/BoneAttachment3D/MeshInstance3D/HitBox" to="." method="OnHitBoxAreaEntered"]
+[connection signal="Hit" from="Areas/HurtBox" to="." method="OnHurtBoxHit"]
+[connection signal="Death" from="Health" to="." method="OnHealthDeath"]
 
 [editable path="MeleeEnemySkin"]

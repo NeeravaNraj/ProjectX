@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vbaych3k4ljs"]
 
-[ext_resource type="Script" uid="uid://cvylb756ci4ib" path="res://components/character/ui/player_hud_ui.gd" id="1_0ecj8"]
+[ext_resource type="Script" path="res://components/character/ui/PlayerUiHud.cs" id="1_0ecj8"]
 [ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="1_p74n7"]
 [ext_resource type="PackedScene" uid="uid://dkwyqrjpinwqg" path="res://components/character/ui/debug/debug_tracker.tscn" id="3_3gq5w"]
 [ext_resource type="PackedScene" uid="uid://d17ytolkphqmo" path="res://components/character/ui/hud/hud.tscn" id="3_p74n7"]

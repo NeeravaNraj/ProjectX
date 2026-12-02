@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqlqc64hfocdm"]
 
-[ext_resource type="Script" uid="uid://b2ee16gm2kmfb" path="res://levels/level_2/level_2.gd" id="1_kve4o"]
+[ext_resource type="Script" path="res://levels/level_2/Level2.cs" id="1_kve4o"]
 [ext_resource type="Texture2D" uid="uid://b65cawgg7ae2p" path="res://assets/Skyboxes/101_hdrmaps_com_free_4K.exr" id="2_8r3qo"]
 [ext_resource type="PackedScene" uid="uid://chnlwpgv4jjbn" path="res://components/character/player.tscn" id="3_xnh5l"]
 [ext_resource type="PackedScene" uid="uid://bhse3pj4mju1p" path="res://components/level/chain_link_barrier/chain_link_barrier.tscn" id="5_4nbo2"]

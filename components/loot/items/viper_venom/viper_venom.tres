@@ -1,19 +1,19 @@
-[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://b0sr2ua1co37"]
+[gd_resource type="Resource" format=3 uid="uid://b0sr2ua1co37"]
 
-[ext_resource type="Script" uid="uid://d2lya0mtjavlw" path="res://components/loot/items/primitives/item_def.gd" id="1_c084r"]
-[ext_resource type="Script" uid="uid://gy66vix6gqct" path="res://components/loot/items/primitives/item_stat.gd" id="2_2br8v"]
+[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://components/loot/items/primitives/ItemDefinition.cs" id="1_c084r"]
+[ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://components/loot/items/primitives/ItemStat.cs" id="2_2br8v"]
 [ext_resource type="PackedScene" uid="uid://gy5qparnnoat" path="res://components/loot/items/viper_venom/viper_venom.tscn" id="3_2br8v"]
 
 [sub_resource type="Resource" id="Resource_yrb8w"]
 script = ExtResource("2_2br8v")
-stat_id = 21
-value = 10.0
-metadata/_custom_type_script = "uid://gy66vix6gqct"
+StatId = 21
+Value = 10.0
+metadata/_custom_type_script = "uid://tk26tqetg4u8"
 
 [resource]
 script = ExtResource("1_c084r")
-id = &"viper_venom"
-name = "Viper venom"
-stats = Array[ExtResource("2_2br8v")]([SubResource("Resource_yrb8w")])
-view_scene = ExtResource("3_2br8v")
-metadata/_custom_type_script = "uid://d2lya0mtjavlw"
+Id = &"viper_venom"
+ItemName = "Viper venom"
+Stats = Array[ExtResource("2_2br8v")]([SubResource("Resource_yrb8w")])
+ViewScene = ExtResource("3_2br8v")
+metadata/_custom_type_script = "uid://d4hp7fiy8f043"

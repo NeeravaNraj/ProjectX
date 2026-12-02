@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5ts5cuovwi28"]
 
 [ext_resource type="StyleBox" uid="uid://bhcdxkls1hefq" path="res://components/character/ui/debug/tracker_entry_style.tres" id="1_isj8l"]
-[ext_resource type="Script" uid="uid://dxo2vc16yy4md" path="res://components/character/ui/debug/debug_tracker_row.gd" id="2_n0frq"]
+[ext_resource type="Script" path="res://components/character/ui/debug/DebugTrackerRow.cs" id="2_n0frq"]
 
 [node name="DebugTrackerRow" type="PanelContainer" unique_id=1192142120]
 custom_minimum_size = Vector2(150, 24)

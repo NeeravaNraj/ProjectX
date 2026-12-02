@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chf24tgxexqiw"]
 
-[ext_resource type="Script" uid="uid://c1ahi7ursvy26" path="res://components/shuriken/shuriken.gd" id="1_0wpa8"]
+[ext_resource type="Script" uid="uid://bdrms3ctm716q" path="res://components/shuriken/Shuriken.cs" id="1_0wpa8"]
 [ext_resource type="Texture2D" uid="uid://r1cgakugr4at" path="res://components/shuriken/assets/shuriken.png" id="2_tahbu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0wpa8"]
@@ -42,5 +42,5 @@ texture = ExtResource("2_tahbu")
 wait_time = 5.0
 one_shot = true
 
-[connection signal="body_entered" from="ShurikenBody" to="." method="_on_body_entered"]
-[connection signal="timeout" from="DespawnTimer" to="." method="_on_despawn_timer_timeout"]
+[connection signal="body_entered" from="ShurikenBody" to="." method="OnBodyEntered"]
+[connection signal="timeout" from="DespawnTimer" to="." method="OnDespawnTimerTimeout"]

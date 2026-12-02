@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drn5wuhhnrnuc"]
 
-[ext_resource type="Script" uid="uid://dp0ouyp7bdf77" path="res://components/loot/items/primitives/item.gd" id="1_1iboi"]
-[ext_resource type="Shader" uid="uid://dtsyetefqsnro" path="res://components/loot/items/primitives/item.gdshader" id="4_bgy4k"]
+[ext_resource type="Script" uid="uid://d34xbbsx5yo4m" path="res://components/loot/items/primitives/Item.cs" id="1_1iboi"]
+[ext_resource type="Shader" uid="uid://dtsyetefqsnro" path="res://components/loot/items/primitives/Item.csshader" id="4_bgy4k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0d0jn"]
 size = Vector3(0.3, 0.3, 0.3)

@@ -1,38 +1,38 @@
 [gd_scene format=3 uid="uid://chnlwpgv4jjbn"]
 
-[ext_resource type="Script" uid="uid://d1gc3n43os8em" path="res://components/character/player.gd" id="1_knl4b"]
+[ext_resource type="Script" uid="uid://c4xc40cf3uwjw" path="res://components/character/Player.cs" id="1_knl4b"]
 [ext_resource type="PackedScene" uid="uid://dil3ijsq5pmlq" path="res://components/primitives/movement/velocity.tscn" id="2_b1s2y"]
 [ext_resource type="Resource" uid="uid://by477s548hrfi" path="res://resources/character/player_stats.tres" id="2_bmx6v"]
-[ext_resource type="Script" uid="uid://bhs7nx5n8p50x" path="res://components/character/camera_pivot.gd" id="3_4akdr"]
+[ext_resource type="Script" uid="uid://cabfrn6qx0li8" path="res://components/character/CameraPivot.cs" id="3_4akdr"]
 [ext_resource type="PackedScene" uid="uid://by4md02ke1buj" path="res://components/primitives/health/hurt_box.tscn" id="3_bhcnq"]
 [ext_resource type="PackedScene" uid="uid://id84t5a0ya2y" path="res://components/primitives/movement/player_control.tscn" id="3_eti3u"]
 [ext_resource type="PackedScene" uid="uid://gbwtsbjngig6" path="res://components/character/first_person_rig.tscn" id="4_6p5bk"]
-[ext_resource type="Script" uid="uid://ctrqgap4ctxuv" path="res://components/character/weapon_ctrl.gd" id="5_2p11o"]
+[ext_resource type="Script" uid="uid://ch1hpcny0ai1r" path="res://components/character/WeaponCtrl.cs" id="5_2p11o"]
 [ext_resource type="PackedScene" uid="uid://b8xoyf57pebhr" path="res://components/primitives/health/health.tscn" id="5_6npmc"]
 [ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="6_cgsss"]
 [ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="7_qb6gd"]
 [ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="8_mk48o"]
-[ext_resource type="Script" uid="uid://bv6jsy7s0fyxv" path="res://components/character/grapple_detector.gd" id="9_jqkmc"]
+[ext_resource type="Script" uid="uid://cfjnyacs0uaia" path="res://components/character/GrappleDetector.cs" id="9_jqkmc"]
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="9_mfj52"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="10_2ve8e"]
-[ext_resource type="Script" uid="uid://cis6ls0q43r00" path="res://components/primitives/stat/stats.gd" id="10_bhcnq"]
-[ext_resource type="Script" uid="uid://vmrrd0dgsp2y" path="res://components/character/inventory.gd" id="11_dcgn6"]
-[ext_resource type="Script" uid="uid://cf87v0krvbqgd" path="res://components/character/states/state_actors.gd" id="11_lxhmo"]
-[ext_resource type="Script" uid="uid://bprfdfuxsvgcf" path="res://components/character/states/idle_state.gd" id="12_qb6gd"]
-[ext_resource type="Script" uid="uid://62je6vn55ygo" path="res://components/character/states/grounded_state.gd" id="13_0v6yc"]
-[ext_resource type="Script" uid="uid://bupolwf85pte3" path="res://components/character/states/moving_state.gd" id="14_2ve8e"]
-[ext_resource type="Script" uid="uid://bmjsknduokcs5" path="res://components/character/states/sprinting_state.gd" id="16_lxhmo"]
-[ext_resource type="Script" uid="uid://pd7klsrgk65n" path="res://components/character/states/airborne.gd" id="18_5gql3"]
-[ext_resource type="Script" uid="uid://dcyb1prd6bewd" path="res://components/character/states/dashing_state.gd" id="19_raigf"]
-[ext_resource type="Script" uid="uid://64433uu4jg86" path="res://components/character/states/jumping.gd" id="20_mq1ei"]
-[ext_resource type="Script" uid="uid://drj4fdryh4j1l" path="res://components/character/states/falling.gd" id="21_ukpso"]
-[ext_resource type="Script" uid="uid://mjyk1l66mn35" path="res://components/character/states/grappling.gd" id="23_lbmrp"]
-[ext_resource type="Script" uid="uid://c2gow5ht5uaxh" path="res://components/character/states/wall_run.gd" id="25_gof3c"]
-[ext_resource type="Script" uid="uid://72nbdu28o8fj" path="res://components/character/states/combat.gd" id="26_3lhvt"]
-[ext_resource type="Script" uid="uid://62pxrj7wpjoa" path="res://components/character/pickup_region.gd" id="26_qrg3i"]
-[ext_resource type="Script" uid="uid://c5f0q202nfv3f" path="res://components/character/states/parrying.gd" id="27_vgukn"]
-[ext_resource type="Script" uid="uid://b56wb38xrpyi8" path="res://components/pool/pool.gd" id="28_ib6g5"]
-[ext_resource type="Script" uid="uid://boeog2x252egl" path="res://components/character/shuriken_ctrl.gd" id="28_jr262"]
+[ext_resource type="Script" uid="uid://tpuu8gep1wbv" path="res://components/primitives/stat/StatsComponent.cs" id="10_bhcnq"]
+[ext_resource type="Script" uid="uid://uph4gk3tm5th" path="res://components/character/Inventory.cs" id="11_dcgn6"]
+[ext_resource type="Script" uid="uid://binywu0ofbl3d" path="res://components/character/states/PlayerStateActor.cs" id="11_lxhmo"]
+[ext_resource type="Script" uid="uid://bep5t57dh2pdi" path="res://components/character/states/IdleState.cs" id="12_qb6gd"]
+[ext_resource type="Script" uid="uid://bgsx3ker6en0c" path="res://components/character/states/GroundedState.cs" id="13_0v6yc"]
+[ext_resource type="Script" uid="uid://bueyh0j474ums" path="res://components/character/states/MovingState.cs" id="14_2ve8e"]
+[ext_resource type="Script" uid="uid://d3h3b580ks635" path="res://components/character/states/SprintingState.cs" id="16_lxhmo"]
+[ext_resource type="Script" uid="uid://dwjkm014c13sp" path="res://components/character/states/AirborneState.cs" id="18_5gql3"]
+[ext_resource type="Script" uid="uid://ldox5q5ep121" path="res://components/character/states/DashingState.cs" id="19_raigf"]
+[ext_resource type="Script" uid="uid://7pc2den8ji36" path="res://components/character/states/JumpingState.cs" id="20_mq1ei"]
+[ext_resource type="Script" uid="uid://b1otnmst3o6ld" path="res://components/character/states/FallingState.cs" id="21_ukpso"]
+[ext_resource type="Script" uid="uid://blkhi2hi3xcky" path="res://components/character/states/GrapplingState.cs" id="23_lbmrp"]
+[ext_resource type="Script" uid="uid://xm32brdfyr0h" path="res://components/character/states/WallRunState.cs" id="25_gof3c"]
+[ext_resource type="Script" uid="uid://dnehb247w3wt7" path="res://components/character/states/CombatState.cs" id="26_3lhvt"]
+[ext_resource type="Script" uid="uid://crn0uid5juvtd" path="res://components/character/PickupRegion.cs" id="26_qrg3i"]
+[ext_resource type="Script" uid="uid://bvyyuunaug2no" path="res://components/character/states/ParryingState.cs" id="27_vgukn"]
+[ext_resource type="Script" uid="uid://bs6guog0uw6rk" path="res://components/character/ShurikenPool.cs" id="28_ib6g5"]
+[ext_resource type="Script" uid="uid://c5xeurkk3jqul" path="res://components/character/ShurikenCtrl.cs" id="28_jr262"]
 [ext_resource type="PackedScene" uid="uid://chf24tgxexqiw" path="res://components/shuriken/shuriken.tscn" id="28_t3sxj"]
 [ext_resource type="Resource" uid="uid://bftvvrar4fg4g" path="res://components/weapons/katana/katana.tres" id="34_662td"]
 [ext_resource type="PackedScene" uid="uid://dj3yekexhr2dn" path="res://components/primitives/stat/growing_stat.tscn" id="34_gof3c"]
@@ -64,14 +64,14 @@ collision_layer = 20
 collision_mask = 5
 floor_stop_on_slope = false
 script = ExtResource("1_knl4b")
-player_stats = ExtResource("2_bmx6v")
+PlayerStats = ExtResource("2_bmx6v")
 
 [node name="Areas" type="Node3D" parent="." unique_id=1172554725]
 
-[node name="HurtBox" parent="Areas" unique_id=1716786986 node_paths=PackedStringArray("health_component") instance=ExtResource("3_bhcnq")]
+[node name="HurtBox" parent="Areas" unique_id=1716786986 node_paths=PackedStringArray("HealthComponent") instance=ExtResource("3_bhcnq")]
 collision_layer = 8
 collision_mask = 0
-health_component = NodePath("../../Stats/Health")
+HealthComponent = NodePath("../../Stats/Health")
 
 [node name="HurtBoxShape" type="CollisionShape3D" parent="Areas/HurtBox" unique_id=1618941092]
 shape = SubResource("CapsuleShape3D_bhcnq")
@@ -98,8 +98,8 @@ debug_fill = false
 
 [node name="Velocity" parent="." unique_id=1034921754 instance=ExtResource("2_b1s2y")]
 unique_name_in_owner = true
-acceleration_coef = 10.0
-gravity = -35.0
+AccelerationCoef = 10.0
+Gravity = -35.0
 
 [node name="PlayerControl" parent="Velocity" unique_id=514334726 instance=ExtResource("3_eti3u")]
 
@@ -107,33 +107,33 @@ gravity = -35.0
 
 [node name="Health" parent="Stats" unique_id=995793758 instance=ExtResource("5_6npmc")]
 
-[node name="Energy" parent="Stats" unique_id=1517392455 node_paths=PackedStringArray("stats") instance=ExtResource("34_gof3c")]
-max_value = 2.0
-pull_max_from_stats = true
-stats = NodePath("../StatsComponent")
-stat_id = 1
-auto_grow = true
-growth_tick_delay = 0.25
-growth_rate = 0.2
+[node name="Energy" parent="Stats" unique_id=1517392455 node_paths=PackedStringArray("Stats") instance=ExtResource("34_gof3c")]
+MaxValue = 2.0
+PullMaxFromStats = true
+Stats = NodePath("../StatsComponent")
+StatId = 1
+AutoGrow = true
+GrowthTickDelay = 0.25
+GrowthRate = 0.2
 
-[node name="Momentum" parent="Stats" unique_id=2110160468 node_paths=PackedStringArray("stats") instance=ExtResource("34_gof3c")]
-max_value = 5.0
-pull_max_from_stats = true
-stats = NodePath("../StatsComponent")
-stat_id = 2
-auto_grow = true
-growth_tick_delay = 0.15
+[node name="Momentum" parent="Stats" unique_id=2110160468 node_paths=PackedStringArray("Stats") instance=ExtResource("34_gof3c")]
+MaxValue = 5.0
+PullMaxFromStats = true
+Stats = NodePath("../StatsComponent")
+StatId = 2
+AutoGrow = true
+GrowthTickDelay = 0.15
 
 [node name="StatsComponent" type="Node" parent="Stats" unique_id=431960314]
 unique_name_in_owner = true
 script = ExtResource("10_bhcnq")
-metadata/_custom_type_script = "uid://cis6ls0q43r00"
+metadata/_custom_type_script = "uid://tpuu8gep1wbv"
 
-[node name="Inventory" type="Node" parent="Stats" unique_id=28946073 node_paths=PackedStringArray("player", "stats")]
+[node name="Inventory" type="Node" parent="Stats" unique_id=28946073 node_paths=PackedStringArray("Player", "Stats")]
 script = ExtResource("11_dcgn6")
-player = NodePath("../..")
-stats = NodePath("../StatsComponent")
-metadata/_custom_type_script = "uid://vmrrd0dgsp2y"
+Player = NodePath("../..")
+Stats = NodePath("../StatsComponent")
+metadata/_custom_type_script = "uid://uph4gk3tm5th"
 
 [node name="States" type="Node" parent="." unique_id=156588293]
 
@@ -318,11 +318,11 @@ metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 script = ExtResource("9_mfj52")
 metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 
-[node name="StateActors" type="Node" parent="States" unique_id=1782869980 node_paths=PackedStringArray("player", "stats")]
+[node name="StateActors" type="Node" parent="States" unique_id=1782869980 node_paths=PackedStringArray("Player", "Stats")]
 unique_name_in_owner = true
 script = ExtResource("11_lxhmo")
-player = NodePath("../..")
-stats = NodePath("../../Stats/StatsComponent")
+Player = NodePath("../..")
+Stats = NodePath("../../Stats/StatsComponent")
 
 [node name="MovementState" type="Node" parent="States/StateActors" unique_id=1411103208]
 
@@ -378,7 +378,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60824907, 0.07481673)
 
 [node name="WeaponCtrl" type="Node3D" parent="." unique_id=1708920944]
 script = ExtResource("5_2p11o")
-weapon = ExtResource("34_662td")
+Weapon = ExtResource("34_662td")
 
 [node name="ShurikenCtrl" type="Node3D" parent="." unique_id=818070391]
 script = ExtResource("28_jr262")
@@ -388,9 +388,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.5)
 
 [node name="ShurikenPool" type="Node" parent="ShurikenCtrl" unique_id=823822369]
 script = ExtResource("28_ib6g5")
-scene = ExtResource("28_t3sxj")
-capacity = 1
-metadata/_custom_type_script = "uid://b56wb38xrpyi8"
+Scene = ExtResource("28_t3sxj")
+Capacity = 1
+metadata/_custom_type_script = "uid://bs6guog0uw6rk"
 
 [node name="ShurikenTimer" type="Timer" parent="ShurikenCtrl" unique_id=877231574]
 wait_time = 5.0
@@ -405,9 +405,9 @@ script = ExtResource("3_4akdr")
 unique_name_in_owner = true
 current = true
 
-[node name="FirstPersonRig" parent="CameraPivot/Camera" unique_id=85344706 node_paths=PackedStringArray("player") instance=ExtResource("4_6p5bk")]
+[node name="FirstPersonRig" parent="CameraPivot/Camera" unique_id=85344706 node_paths=PackedStringArray("Player") instance=ExtResource("4_6p5bk")]
 transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 0, -0.045000017, 0.05)
-player = NodePath("../../..")
+Player = NodePath("../../..")
 
 [node name="Model" type="Node3D" parent="." unique_id=247778809]
 visible = false
@@ -423,43 +423,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, -1.5593712)
 visible = false
 mesh = SubResource("BoxMesh_gro14")
 
-[node name="PlayerHudUI" parent="." unique_id=83291293 node_paths=PackedStringArray("player") instance=ExtResource("37_ipe2n")]
-player = NodePath("..")
+[node name="PlayerHudUI" parent="." unique_id=83291293 node_paths=PackedStringArray("Player") instance=ExtResource("37_ipe2n")]
+Player = NodePath("..")
 
-[connection signal="body_entered" from="Areas/PickupRegion" to="Areas/PickupRegion" method="_on_body_entered"]
-[connection signal="area_entered" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="_on_area_entered"]
-[connection signal="area_exited" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="_on_area_exited"]
-[connection signal="body_entered" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="_on_body_entered"]
-[connection signal="body_exited" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="_on_body_exited"]
-[connection signal="death" from="Stats/Health" to="." method="_on_health_death"]
-[connection signal="reached_min" from="Stats/Momentum" to="." method="_on_momentum_reached_min"]
-[connection signal="state_entered" from="States/StateChart/Root/Skills/Dashing" to="States/StateActors/MovementState/Skills/DashingState" method="_on_dashing_state_entered"]
-[connection signal="state_exited" from="States/StateChart/Root/Skills/Dashing" to="States/StateActors/MovementState/Skills/DashingState" method="_on_dashing_state_exited"]
-[connection signal="state_physics_processing" from="States/StateChart/Root/Skills/Dashing" to="States/StateActors/MovementState/Skills/DashingState" method="_on_dashing_state_physics_processing"]
-[connection signal="state_entered" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="_on_wall_running_state_entered"]
-[connection signal="state_exited" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="_on_wall_running_state_exited"]
-[connection signal="state_physics_processing" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="_on_wall_running_state_physics_processing"]
-[connection signal="state_unhandled_input" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="_on_wall_running_state_unhandled_input"]
-[connection signal="child_state_entered" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="_on_grounded_child_state_entered"]
-[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="_on_grounded_state_physics_processing"]
-[connection signal="state_unhandled_input" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="_on_grounded_state_unhandled_input"]
-[connection signal="state_entered" from="States/StateChart/Root/Movement/Grounded/Idle" to="States/StateActors/MovementState/GroundedState/IdleState" method="_on_idle_state_entered"]
-[connection signal="state_exited" from="States/StateChart/Root/Movement/Grounded/Idle" to="States/StateActors/MovementState/GroundedState/IdleState" method="_on_idle_state_exited"]
-[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Idle" to="States/StateActors/MovementState/GroundedState/IdleState" method="_on_idle_state_physics_processing"]
-[connection signal="state_entered" from="States/StateChart/Root/Movement/Grounded/Moving" to="States/StateActors/MovementState/GroundedState/MovingState" method="_on_moving_state_entered"]
-[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Moving" to="States/StateActors/MovementState/GroundedState/MovingState" method="_on_moving_state_physics_processing"]
-[connection signal="state_unhandled_input" from="States/StateChart/Root/Movement/Grounded/Moving" to="States/StateActors/MovementState/GroundedState/MovingState" method="_on_moving_state_unhandled_input"]
-[connection signal="state_entered" from="States/StateChart/Root/Movement/Grounded/Moving/Sprinting" to="States/StateActors/MovementState/GroundedState/MovingState/SprintingState" method="_on_sprinting_state_entered"]
-[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Moving/Sprinting" to="States/StateActors/MovementState/GroundedState/MovingState/SprintingState" method="_on_sprinting_state_physics_processing"]
-[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Airborne" to="States/StateActors/MovementState/AirborneState" method="_on_airborne_state_physics_processing"]
-[connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Falling" to="States/StateActors/MovementState/AirborneState/Falling" method="_on_falling_state_entered"]
-[connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Jumping" to="States/StateActors/MovementState/AirborneState/Jumping" method="_on_jumping_state_entered"]
-[connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Jumping" to="States/StateActors/MovementState/AirborneState/Jumping" method="_on_jumping_state_exited"]
-[connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Grappling" to="States/StateActors/MovementState/AirborneState/Grappling" method="_on_grappling_state_entered"]
-[connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Grappling" to="States/StateActors/MovementState/AirborneState/Grappling" method="_on_grappling_state_exited"]
-[connection signal="state_unhandled_input" from="States/StateChart/Root/Combat" to="States/StateActors/Combat" method="_on_combat_state_unhandled_input"]
-[connection signal="state_entered" from="States/StateChart/Root/Combat/Parrying" to="States/StateActors/Combat/Parrying" method="_on_parrying_state_entered"]
-[connection signal="state_exited" from="States/StateChart/Root/Combat/Parrying" to="States/StateActors/Combat/Parrying" method="_on_parrying_state_exited"]
-[connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Jumping/JumpTimer" to="States/StateActors/MovementState/AirborneState/Jumping" method="_on_jump_timer_timeout"]
-[connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Grappling/GrappleTimer" to="States/StateActors/MovementState/AirborneState/Grappling" method="_on_grapple_timer_timeout"]
-[connection signal="timeout" from="States/StateActors/MovementState/Skills/DashingState/DashTimer" to="States/StateActors/MovementState/Skills/DashingState" method="_on_dash_timer_timeout"]
+[connection signal="body_entered" from="Areas/PickupRegion" to="Areas/PickupRegion" method="OnBodyEntered"]
+[connection signal="area_entered" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="OnAreaEntered"]
+[connection signal="area_exited" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="OnAreaExited"]
+[connection signal="state_entered" from="States/StateChart/Root/Skills/Dashing" to="States/StateActors/MovementState/Skills/DashingState" method="OnDashingStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Skills/Dashing" to="States/StateActors/MovementState/Skills/DashingState" method="OnDashingStateExited"]
+[connection signal="state_entered" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="OnWallRunningStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="OnWallRunningStateExited"]
+[connection signal="state_physics_processing" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="OnWallRunningStatePhysicsProcessing"]
+[connection signal="state_unhandled_input" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="OnWallRunningStateUnhandledInput"]
+[connection signal="child_state_entered" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="OnGroundedChildStateEntered"]
+[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="OnGroundedStatePhysicsProcessing"]
+[connection signal="state_unhandled_input" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="OnGroundedStateUnhandledInput"]
+[connection signal="state_entered" from="States/StateChart/Root/Movement/Grounded/Idle" to="States/StateActors/MovementState/GroundedState/IdleState" method="OnIdleStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Movement/Grounded/Idle" to="States/StateActors/MovementState/GroundedState/IdleState" method="OnIdleStateExited"]
+[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Idle" to="States/StateActors/MovementState/GroundedState/IdleState" method="OnIdleStatePhysicsProcessing"]
+[connection signal="state_entered" from="States/StateChart/Root/Movement/Grounded/Moving" to="States/StateActors/MovementState/GroundedState/MovingState" method="OnMovingStateEntered"]
+[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Moving" to="States/StateActors/MovementState/GroundedState/MovingState" method="OnMovingStatePhysicsProcessing"]
+[connection signal="state_entered" from="States/StateChart/Root/Movement/Grounded/Moving/Sprinting" to="States/StateActors/MovementState/GroundedState/MovingState/SprintingState" method="OnSprintingStateEntered"]
+[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Moving/Sprinting" to="States/StateActors/MovementState/GroundedState/MovingState/SprintingState" method="OnSprintingStatePhysicsProcessing"]
+[connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Airborne" to="States/StateActors/MovementState/AirborneState" method="OnAirborneStatePhysicsProcessing"]
+[connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Falling" to="States/StateActors/MovementState/AirborneState/Falling" method="OnFallingStateEntered"]
+[connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Jumping" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpingStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Jumping" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpingStateExited"]
+[connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Grappling" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrapplingStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Grappling" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrapplingStateExited"]
+[connection signal="state_unhandled_input" from="States/StateChart/Root/Combat" to="States/StateActors/Combat" method="OnCombatStateUnhandledInput"]
+[connection signal="state_entered" from="States/StateChart/Root/Combat/Parrying" to="States/StateActors/Combat/Parrying" method="OnParryingStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Combat/Parrying" to="States/StateActors/Combat/Parrying" method="OnParryingStateExited"]
+[connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Jumping/JumpTimer" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpTimerTimeout"]
+[connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Grappling/GrappleTimer" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrappleTimerTimeout"]
+[connection signal="timeout" from="States/StateActors/MovementState/Skills/DashingState/DashTimer" to="States/StateActors/MovementState/Skills/DashingState" method="OnDashTimerTimeout"]

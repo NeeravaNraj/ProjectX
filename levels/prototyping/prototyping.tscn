@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqkdv40k1wg62"]
 
-[ext_resource type="Script" uid="uid://bipvsvl5mnuqm" path="res://levels/prototyping/prototyping.gd" id="1_82110"]
+[ext_resource type="Script" path="res://levels/prototyping/Prototyping.cs" id="1_82110"]
 [ext_resource type="Texture2D" uid="uid://r2tuqss83luh" path="res://assets/Skyboxes/kloppenheim_02_puresky_2k.hdr" id="2_rm5dk"]
 [ext_resource type="Texture2D" uid="uid://dqvbwrlhcyx4m" path="res://assets/kenney_prototype-textures/PNG/Purple/texture_09.png" id="3_0qmt2"]
 [ext_resource type="PackedScene" uid="uid://c7aau4proecem" path="res://components/enemies/melee/melee_enemy.tscn" id="4_82110"]

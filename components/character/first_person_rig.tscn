@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gbwtsbjngig6"]
 
 [ext_resource type="PackedScene" uid="uid://bpjdibtofcn4h" path="res://components/character/assets/blender/fp_rig.blend" id="1_7voo0"]
-[ext_resource type="Script" uid="uid://bpmbt4bis7gno" path="res://components/character/first_person_rig.gd" id="2_8lle2"]
+[ext_resource type="Script" uid="uid://btqeolued8c7i" path="res://components/character/PlayerFirstPersonRig.cs" id="2_8lle2"]
 [ext_resource type="Shader" uid="uid://bnasdtkikk6s0" path="res://assets/Shaders/Spatial/outline.gdshader" id="3_biiua"]
 [ext_resource type="Shader" uid="uid://bdvd6koghuc1k" path="res://assets/Shaders/Spatial/cel-shader-base.gdshader" id="4_px1gt"]
 
@@ -302,4 +302,4 @@ parameters/finger_twidle_oneshot/request = 0
 [node name="FingerTwidleTimer" type="Timer" parent="." index="3" unique_id=1490275272]
 one_shot = true
 
-[connection signal="timeout" from="FingerTwidleTimer" to="." method="_on_finger_twidle_timer_timeout"]
+[connection signal="timeout" from="FingerTwidleTimer" to="." method="OnFingerTwidleTimerTimeout"]

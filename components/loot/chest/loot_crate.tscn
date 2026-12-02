@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://di3ugt2wmnqlq"]
 
-[ext_resource type="Script" uid="uid://6ijfajt3ko3d" path="res://components/loot/chest/loot_crate.gd" id="1_1t3ms"]
+[ext_resource type="Script" uid="uid://cb3q7amg74xxl" path="res://components/loot/chest/LootCrate.cs" id="1_1t3ms"]
 [ext_resource type="PackedScene" uid="uid://bnurs3t263lmq" path="res://components/loot/chest/loot_crate_model.tscn" id="1_k8pbl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0d0jn"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dgw5i3i0pcdim"]
 
-[ext_resource type="Script" uid="uid://dpvrsja3eqblt" path="res://levels/sniper_haven/sniper_haven.gd" id="1_pvqpj"]
+[ext_resource type="Script" path="res://levels/sniper_haven/SniperHaven.cs" id="1_pvqpj"]
 [ext_resource type="Texture2D" uid="uid://r2tuqss83luh" path="res://assets/Skyboxes/kloppenheim_02_puresky_2k.hdr" id="2_cml7v"]
 [ext_resource type="PackedScene" uid="uid://chnlwpgv4jjbn" path="res://components/character/player.tscn" id="3_wpirl"]
 [ext_resource type="PackedScene" uid="uid://2u2nxx2wm0wj" path="res://components/enemies/sniper/sniper_enemy.tscn" id="5_xcj5c"]

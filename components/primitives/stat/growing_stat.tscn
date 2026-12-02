@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dj3yekexhr2dn"]
 
-[ext_resource type="Script" uid="uid://oog2sgexer0e" path="res://components/primitives/stat/growing_stat.gd" id="1_dci8v"]
+[ext_resource type="Script" uid="uid://brcu8vc56dcs0" path="res://components/primitives/stat/GrowingStatComponent.cs" id="1_dci8v"]
 
 [node name="GrowingStatComponent" type="Node" unique_id=1517392455]
 script = ExtResource("1_dci8v")

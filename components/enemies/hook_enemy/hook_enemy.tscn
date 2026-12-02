@@ -1,25 +1,25 @@
 [gd_scene format=3 uid="uid://cvfqnmwehnbkc"]
 
-[ext_resource type="Script" uid="uid://whsuw2u4ckot" path="res://components/enemies/hook_enemy/hook_enemy.gd" id="1_smjpl"]
-[ext_resource type="Script" uid="uid://bxhdwvc7scbta" path="res://resources/character/enemy_stats.gd" id="2_6xumf"]
-[ext_resource type="Script" uid="uid://ei7yo3drbbg4" path="res://components/enemies/hook_enemy/hook_launcher.gd" id="3_2lajf"]
-[ext_resource type="Script" uid="uid://cmqhxkdolaasw" path="res://components/primitives/health/health.gd" id="3_8bca8"]
-[ext_resource type="Script" uid="uid://bx4tjgr464fxd" path="res://components/primitives/health/hurtbox.gd" id="4_mtsly"]
+[ext_resource type="Script" uid="uid://dq6wkffafoo2v" path="res://components/enemies/hook_enemy/HookEnemy.cs" id="1_smjpl"]
+[ext_resource type="Script" uid="uid://dvncwcaukkovx" path="res://resources/character/EnemyStats.cs" id="2_6xumf"]
+[ext_resource type="Script" uid="uid://dpvlckcjc7thw" path="res://components/enemies/hook_enemy/HookLauncher.cs" id="3_2lajf"]
+[ext_resource type="Script" uid="uid://bd3n531csy58w" path="res://components/primitives/health/HealthComponent.cs" id="3_8bca8"]
+[ext_resource type="Script" uid="uid://m3fjevcknwbl" path="res://components/primitives/health/HurtBox.cs" id="4_mtsly"]
 [ext_resource type="PackedScene" uid="uid://n2v3i1umc6q8" path="res://components/primitives/health/health_bar.tscn" id="4_ux2h8"]
-[ext_resource type="Script" uid="uid://ctctxwt2fa2di" path="res://components/primitives/movement/velocity.gd" id="4_vmeb8"]
+[ext_resource type="Script" uid="uid://db0olamv72272" path="res://components/primitives/movement/VelocityComponent.cs" id="4_vmeb8"]
 [ext_resource type="PackedScene" uid="uid://cckq32da5c2j5" path="res://utils/line/line_3d.tscn" id="5_igq8d"]
 [ext_resource type="PackedScene" uid="uid://dyipyekr4q3yf" path="res://components/enemies/hook_enemy/hook.tscn" id="7_mtsly"]
 [ext_resource type="BehaviorTree" uid="uid://ce4e11d1rbrvo" path="res://ai/trees/hook_enemy.tres" id="8_ux2h8"]
 
 [sub_resource type="Resource" id="Resource_6yp78"]
 script = ExtResource("2_6xumf")
-attack_range = 20.0
-attack_speed = 2.0
-move_speed = 10.0
-aim_prediction_time = 0.4
-min_distance_from_target = 3.0
-preferred_ally_distance = 25.0
-metadata/_custom_type_script = "uid://bxhdwvc7scbta"
+AttackRange = 20.0
+AttackSpeed = 2.0
+MoveSpeed = 10.0
+AimPredictionTime = 0.4
+MinDistanceFromTarget = 3.0
+PreferredAllyDistance = 25.0
+metadata/_custom_type_script = "uid://dvncwcaukkovx"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b43uq"]
 albedo_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
@@ -76,8 +76,9 @@ size = Vector3(0.595, 0.18, 0.06)
 
 [node name="HookEnemy" type="CharacterBody3D" unique_id=1248221304 groups=["enemy"]]
 script = ExtResource("1_smjpl")
-stats = SubResource("Resource_6yp78")
-avoidance = true
+metadata/_custom_type_script = "uid://dq6wkffafoo2v"
+Stats = SubResource("Resource_6yp78")
+Avoidance = true
 
 [node name="HookLauncher" type="Node3D" parent="." unique_id=748166952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63051206, 0, 0)
@@ -123,31 +124,30 @@ mesh = SubResource("CapsuleMesh_8bca8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38487944, -0.37697542)
 mesh = SubResource("BoxMesh_b43uq")
 
-[node name="HurtBox" type="Area3D" parent="." unique_id=1404324468 node_paths=PackedStringArray("health_component")]
+[node name="HurtBox" type="Area3D" parent="." unique_id=1404324468 node_paths=PackedStringArray("HealthComponent")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("4_mtsly")
-health_component = NodePath("../Health")
-metadata/_custom_type_script = "uid://bx4tjgr464fxd"
+HealthComponent = NodePath("../Health")
+metadata/_custom_type_script = "uid://m3fjevcknwbl"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=659528751]
 shape = SubResource("CapsuleShape3D_ux2h8")
 
-[node name="HealthBar" parent="." unique_id=1489255575 node_paths=PackedStringArray("health_component") instance=ExtResource("4_ux2h8")]
+[node name="HealthBar" parent="." unique_id=1489255575 node_paths=PackedStringArray("HealthComponent") instance=ExtResource("4_ux2h8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3575401, 0)
-health_component = NodePath("../Health")
+HealthComponent = NodePath("../Health")
 
 [node name="Health" type="Node" parent="." unique_id=170933526]
 script = ExtResource("3_8bca8")
-metadata/_custom_type_script = "uid://cmqhxkdolaasw"
+metadata/_custom_type_script = "uid://bd3n531csy58w"
 
 [node name="VelocityComponent" type="Node" parent="." unique_id=895622708]
 script = ExtResource("4_vmeb8")
-metadata/_custom_type_script = "uid://ctctxwt2fa2di"
+metadata/_custom_type_script = "uid://db0olamv72272"
 
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=1476363840]
 behavior_tree = ExtResource("8_ux2h8")
 blackboard_plan = SubResource("BlackboardPlan_2lajf")
 
-[connection signal="timeout" from="HookLauncher/ReelInTimer" to="HookLauncher" method="_on_reel_in_timer_timeout"]
-[connection signal="death" from="Health" to="." method="_on_health_death"]
+[connection signal="timeout" from="HookLauncher/ReelInTimer" to="HookLauncher" method="OnReelInTimerTimeout"]

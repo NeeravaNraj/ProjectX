@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://w0be2idl6aum"]
 
-[ext_resource type="Script" uid="uid://cf20aff2hxeyw" path="res://components/enemies/sniper/bullet_trail.gd" id="1_i482l"]
+[ext_resource type="Script" uid="uid://dr3ud0edir2uw" path="res://components/enemies/sniper/BulletTrail.cs" id="1_i482l"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nya0"]
 resource_local_to_scene = true

@@ -1,0 +1,58 @@
+using Godot;
+
+public partial class DashingState : PlayerState {
+	private Timer _dashTimer;
+	private float _acceleration;
+
+	public override void _Ready() {
+		base._Ready();
+		_dashTimer = GetNode<Timer>("DashTimer");
+	}
+
+	public void OnDashingStateEntered() {
+		float movementEnergyGrowthFactor = Stats
+			.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor)
+			.AsSingle();
+		Player.VelocityComponent.DisableInterpolation = true;
+		_acceleration = Player.VelocityComponent.AccelerationCoef;
+		Player.VelocityComponent.AccelerationModifer = -_acceleration * 0.7f;
+		Player.VelocityComponent.GravityModifier = -Player.VelocityComponent.Gravity;
+		Player.VelocityComponent.AirborneAccelerationFactorModifier =
+			1f - Player.VelocityComponent.AirborneAccelerationFactor;
+		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * movementEnergyGrowthFactor;
+		_dashTimer.Start();
+	}
+
+	public void OnDashingStateExited() {
+		Player.VelocityComponent.DisableInterpolation = false;
+		Player.VelocityComponent.GravityModifier = 0f;
+		Player.VelocityComponent.AccelerationModifer = 0f;
+		Player.VelocityComponent.AirborneAccelerationFactorModifier = 0f;
+
+		var horizontal = new Vector2(Player.Velocity.X, Player.Velocity.Z);
+		if (horizontal.LengthSquared() < 0.01f) {
+			return;
+		}
+
+		float moveSpeed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed).AsSingle();
+		var brakeTarget = new Vector3(
+			horizontal.Normalized().X * moveSpeed,
+			Player.Velocity.Y,
+			horizontal.Normalized().Y * moveSpeed
+		);
+
+		Tween brakeTween = CreateTween();
+		brakeTween.SetEase(Tween.EaseType.Out);
+		brakeTween.SetTrans(Tween.TransitionType.Quad);
+		brakeTween.TweenMethod(
+			Callable.From((Vector3 velocity) => Player.VelocityComponent.SetVelocity(velocity)),
+			Player.Velocity,
+			brakeTarget,
+			0.1
+		);
+	}
+
+	public void OnDashTimerTimeout() {
+		Player.StateChart.SendEvent("onNormal");
+	}
+}

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkwyqrjpinwqg"]
 
-[ext_resource type="Script" uid="uid://cldxsuoxleusl" path="res://components/character/ui/debug/debug_tracker.gd" id="1_4dvil"]
+[ext_resource type="Script" path="res://components/character/ui/debug/DebugTracker.cs" id="1_4dvil"]
 
 [node name="DebugTracker" type="PanelContainer" unique_id=2146518262]
 unique_name_in_owner = true

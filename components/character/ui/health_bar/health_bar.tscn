@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3su8jsmr73ae"]
 
-[ext_resource type="Script" uid="uid://pl7ifg52f63u" path="res://components/character/ui/health_bar/health_bar.gd" id="1_3hmnt"]
+[ext_resource type="Script" path="res://components/character/ui/health_bar/PlayerHudHealthBar.cs" id="1_3hmnt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_raigf"]
 bg_color = Color(0.12941177, 0.12941177, 0.12941177, 0.54901963)

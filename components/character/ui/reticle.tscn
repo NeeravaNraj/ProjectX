@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://npilamldud4h"]
 
-[ext_resource type="Script" uid="uid://7knbaw4wcwth" path="res://components/character/ui/reticle_draw.gd" id="1_8onyc"]
+[ext_resource type="Script" path="res://components/character/ui/ReticleDraw.cs" id="1_8onyc"]
 
 [node name="Reticle" type="CenterContainer" unique_id=323522998]
 anchors_preset = 15

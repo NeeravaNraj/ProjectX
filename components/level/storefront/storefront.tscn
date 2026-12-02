@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dq7onm5wd6l3j"]
 
-[ext_resource type="Script" uid="uid://cesgyi5g4yq52" path="res://components/level/storefront/storefront.gd" id="1_anv0i"]
+[ext_resource type="Script" uid="uid://cfflw1aj2g847" path="res://components/level/storefront/Storefront.cs" id="1_anv0i"]
 [ext_resource type="Texture2D" uid="uid://606t6srr32pb" path="res://assets/textures/storefront/albedo.png" id="2_uvdjr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eebw1"]

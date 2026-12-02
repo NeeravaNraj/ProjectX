@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byhfikvved7cc"]
 
-[ext_resource type="Script" uid="uid://c78x54gvyy2is" path="res://levels/level_utils/jump_pad/jump_pad.gd" id="1_2g7e4"]
+[ext_resource type="Script" path="res://levels/level_utils/jump_pad/JumpPad.cs" id="1_2g7e4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fcirr"]
 albedo_color = Color(0.9647059, 0.8862745, 0.10980392, 1)
@@ -33,4 +33,4 @@ mesh = SubResource("CylinderMesh_0d0jn")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EntityDetector" unique_id=1684322109]
 shape = SubResource("CylinderShape3D_0d0jn")
 
-[connection signal="body_entered" from="EntityDetector" to="." method="_on_entity_detector_body_entered"]
+[connection signal="body_entered" from="EntityDetector" to="." method="OnEntityDetectorBodyEntered"]

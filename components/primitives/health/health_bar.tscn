@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://n2v3i1umc6q8"]
 
 [ext_resource type="Texture2D" uid="uid://b0e3am6822ahk" path="res://components/primitives/health/assets/healthbar_under.png" id="1_1h2ck"]
-[ext_resource type="Script" uid="uid://bc53wmbd2qbj0" path="res://components/primitives/health/health_bar.gd" id="1_vlxne"]
+[ext_resource type="Script" uid="uid://iy8n4jwldchr" path="res://components/primitives/health/HealthBar.cs" id="1_vlxne"]
 [ext_resource type="Texture2D" uid="uid://4dyjsvbv4v0t" path="res://components/primitives/health/assets/healthbar_over.png" id="2_vlxne"]
 [ext_resource type="Texture2D" uid="uid://fr7t1cmgap6n" path="res://components/primitives/health/assets/healthbar_progress.png" id="3_xq704"]
 

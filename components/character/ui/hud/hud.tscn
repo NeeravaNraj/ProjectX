@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d17ytolkphqmo"]
 
-[ext_resource type="Script" uid="uid://ccbmi5sy80jqk" path="res://components/character/ui/hud/hud.gd" id="1_d0tp5"]
+[ext_resource type="Script" path="res://components/character/ui/hud/Hud.cs" id="1_d0tp5"]
 [ext_resource type="PackedScene" uid="uid://npilamldud4h" path="res://components/character/ui/reticle.tscn" id="2_ryp1g"]
 [ext_resource type="PackedScene" uid="uid://b3su8jsmr73ae" path="res://components/character/ui/health_bar/health_bar.tscn" id="3_3nl30"]
 

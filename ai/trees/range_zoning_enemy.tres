@@ -1,13 +1,13 @@
 [gd_resource type="BehaviorTree" format=3 uid="uid://i213qwegw3os"]
 
-[ext_resource type="Script" uid="uid://2elfftqoyiv5" path="res://ai/tasks/enemy/player_visible.gd" id="1_h4kwc"]
-[ext_resource type="Script" uid="uid://cb7p0ll2vs4wy" path="res://ai/tasks/utils/load_from_agent.gd" id="2_hni77"]
-[ext_resource type="Script" uid="uid://clxne7nqjnhw4" path="res://ai/tasks/enemy/face_target.gd" id="2_yiqr6"]
-[ext_resource type="Script" uid="uid://dbes8u32sy5l3" path="res://ai/tasks/enemy/can_attack_player.gd" id="3_invhn"]
-[ext_resource type="Script" uid="uid://c168sueve0lho" path="res://ai/tasks/enemy/perform_attack.gd" id="5_0tvct"]
-[ext_resource type="Script" uid="uid://isx8qm6jjo5h" path="res://ai/tasks/enemy/move_towards.gd" id="6_xyemg"]
-[ext_resource type="Script" uid="uid://dqa0s4rtbtdh1" path="res://ai/tasks/utils/cooldown_var.gd" id="7_husr8"]
-[ext_resource type="Script" uid="uid://qrnlt6pu6rip" path="res://ai/tasks/enemy/face_movement_direction.gd" id="7_m5d3e"]
+[ext_resource type="Script" uid="uid://b71df37wsa83q" path="res://ai/tasks/enemy/PlayerVisible.cs" id="1_h4kwc"]
+[ext_resource type="Script" uid="uid://bbdhcdos41wma" path="res://ai/tasks/utils/LoadFromAgent.cs" id="2_hni77"]
+[ext_resource type="Script" uid="uid://cks7o82h6gnda" path="res://ai/tasks/enemy/FaceTarget.cs" id="2_yiqr6"]
+[ext_resource type="Script" uid="uid://b21qnrov3376j" path="res://ai/tasks/enemy/CanAttackPlayer.cs" id="3_invhn"]
+[ext_resource type="Script" uid="uid://d2kum2pxllpoc" path="res://ai/tasks/enemy/PerformAttack.cs" id="5_0tvct"]
+[ext_resource type="Script" uid="uid://670s4u4oj354" path="res://ai/tasks/enemy/MoveTowards.cs" id="6_xyemg"]
+[ext_resource type="Script" uid="uid://cyg7xsstusuv6" path="res://ai/tasks/utils/CooldownVar.cs" id="7_husr8"]
+[ext_resource type="Script" uid="uid://ckonspyqghkmu" path="res://ai/tasks/enemy/FaceMovementDirection.cs" id="7_m5d3e"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_yloe6"]
 var/move_speed/name = &"move_speed"
@@ -33,18 +33,18 @@ var/min_distance_from_target/hint_string = ""
 
 [sub_resource type="BTAction" id="BTAction_4vkph"]
 script = ExtResource("2_hni77")
-property_path = "stats:move_speed"
-target_var_name = &"move_speed"
+PropertyPath = "Stats:MoveSpeed"
+TargetVarName = &"move_speed"
 
 [sub_resource type="BTAction" id="BTAction_husr8"]
 script = ExtResource("2_hni77")
-property_path = "stats:attack_speed"
-target_var_name = &"attack_speed"
+PropertyPath = "Stats:AttackSpeed"
+TargetVarName = &"attack_speed"
 
 [sub_resource type="BTAction" id="BTAction_xyemg"]
 script = ExtResource("2_hni77")
-property_path = "stats:min_distance_from_target"
-target_var_name = &"min_distance_from_target"
+PropertyPath = "Stats:MinDistanceFromTarget"
+TargetVarName = &"min_distance_from_target"
 
 [sub_resource type="BTSequence" id="BTSequence_4vkph"]
 children = [SubResource("BTAction_4vkph"), SubResource("BTAction_husr8"), SubResource("BTAction_xyemg")]
@@ -62,9 +62,9 @@ script = ExtResource("1_h4kwc")
 
 [sub_resource type="BTAction" id="BTAction_invhn"]
 script = ExtResource("2_hni77")
-property_path = "player:global_position"
-target_var_name = &"target_position"
-load_on_tick = true
+PropertyPath = "Player:global_position"
+TargetVarName = &"target_position"
+LoadOnTick = true
 
 [sub_resource type="BBNode" id="BBNode_m5d3e"]
 saved_value = NodePath(".")
@@ -72,7 +72,7 @@ resource_name = "."
 
 [sub_resource type="BTCallMethod" id="BTCallMethod_4vkph"]
 node = SubResource("BBNode_m5d3e")
-method = &"get_player_distance"
+method = &"GetPlayerDistance"
 result_var = &"player_distance"
 
 [sub_resource type="BBNode" id="BBNode_0tvct"]
@@ -81,7 +81,7 @@ resource_name = "."
 
 [sub_resource type="BTCallMethod" id="BTCallMethod_husr8"]
 node = SubResource("BBNode_0tvct")
-method = &"aim"
+method = &"Aim"
 
 [sub_resource type="BTSequence" id="BTSequence_5q1o7"]
 children = [SubResource("BTCallMethod_husr8")]
@@ -102,7 +102,7 @@ value = SubResource("BBVariant_m5d3e")
 
 [sub_resource type="BTCondition" id="BTCondition_m5d3e"]
 script = ExtResource("3_invhn")
-invert = true
+Invert = true
 
 [sub_resource type="BTAction" id="BTAction_4g488"]
 script = ExtResource("6_xyemg")
@@ -128,7 +128,7 @@ script = ExtResource("5_0tvct")
 [sub_resource type="BTDecorator" id="BTDecorator_m5d3e"]
 children = [SubResource("BTAction_5q1o7")]
 script = ExtResource("7_husr8")
-duration_var = &"attack_speed"
+DurationVar = &"attack_speed"
 
 [sub_resource type="BTSequence" id="BTSequence_4g488"]
 custom_name = "Attack"

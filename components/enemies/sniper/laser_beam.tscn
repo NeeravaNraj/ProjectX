@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ca4b6im7akco5"]
 
-[ext_resource type="Script" uid="uid://cpp12f2lefx4i" path="res://components/enemies/sniper/laser_beam.gd" id="1_hhchb"]
+[ext_resource type="Script" uid="uid://njxuelvvt60u" path="res://components/enemies/sniper/LaserBeam.cs" id="1_hhchb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c4pje"]
 transparency = 1
