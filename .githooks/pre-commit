@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Strips (or rejects) Godot C# assembly-reload corruption of the form:
+#   SomeExport = null
+# in staged .tscn / .tres files.
+#
+# Set GODOT_NULL_OVERRIDE_MODE=error to fail the commit instead of stripping.
+
+set -euo pipefail
+
+mode="${GODOT_NULL_OVERRIDE_MODE:-strip}"
+pattern='^[A-Za-z_][A-Za-z0-9_]* = null$'
+
+mapfile -t files < <(
+	git diff --cached --name-only --diff-filter=ACM |
+		grep -E '\.(tscn|tres)$' || true
+)
+
+if [[ ${#files[@]} -eq 0 ]]; then
+	exit 0
+fi
+
+dirty=0
+for file in "${files[@]}"; do
+	[[ -f "$file" ]] || continue
+	if ! grep -Eq "$pattern" "$file"; then
+		continue
+	fi
+
+	matches="$(grep -nE "$pattern" "$file" || true)"
+	echo "Godot null override junk in $file:" >&2
+	echo "$matches" >&2
+
+	if [[ "$mode" == "error" ]]; then
+		dirty=1
+		continue
+	fi
+
+	# portable in-place strip (no GNU sed -i dependency quirks)
+	tmp="$(mktemp)"
+	grep -Ev "$pattern" "$file" >"$tmp"
+	mv "$tmp" "$file"
+	git add -- "$file"
+	echo "  -> stripped and re-staged $file" >&2
+done
+
+if [[ "$dirty" -ne 0 ]]; then
+	echo >&2
+	echo "Commit blocked: remove these lines or re-run with GODOT_NULL_OVERRIDE_MODE=strip" >&2
+	exit 1
+fi
+
+exit 0
