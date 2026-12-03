@@ -32,6 +32,7 @@ public partial class LootCrate : StaticBody3D {
 
 	private ItemDefinition GetItem() {
 		var registry = GetNode<LootRegistry>("/root/LootRegistryScene");
+		return registry.Pool.Common[4];
 		return registry.RollItem(LootRegistry.Rarity.Common);
 	}
 

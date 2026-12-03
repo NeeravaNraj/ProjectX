@@ -12,12 +12,8 @@ public partial class IdleState : PlayerState {
 			return;
 		}
 
-		float idleEnergyGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.IdleEnergyGrowthFactor)
-			.AsSingle();
-		float idleMomentumGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.IdleMomentumGrowthFactor)
-			.AsSingle();
+		float idleEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.IdleEnergyGrowthFactor);
+		float idleMomentumGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.IdleMomentumGrowthFactor);
 
 		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * idleEnergyGrowthFactor;
 		Player.StatMomentum.GrowthRate = Player.StatMomentum.MaxValue * idleMomentumGrowthFactor;
@@ -30,9 +26,7 @@ public partial class IdleState : PlayerState {
 			return;
 		}
 
-		float idleEnergyGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.IdleEnergyGrowthFactor)
-			.AsSingle();
+		float idleEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.IdleEnergyGrowthFactor);
 
 		Player.StatMomentum.GrowthRate = Player.StatMomentum.MaxValue * idleEnergyGrowthFactor;
 		Player.StatMomentum.AllowGrowth = false;

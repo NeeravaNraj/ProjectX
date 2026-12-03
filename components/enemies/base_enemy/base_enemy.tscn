@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dy47uc7ya4s5g" path="res://components/enemies/base_enemy/BaseEnemy.cs" id="1_kla3a"]
 [ext_resource type="Script" uid="uid://db0olamv72272" path="res://components/primitives/movement/VelocityComponent.cs" id="2_uvf2w"]
+[ext_resource type="Script" uid="uid://tpuu8gep1wbv" path="res://components/primitives/stat/StatsComponent.cs" id="3_uvf2w"]
 
 [node name="BaseEnemy" type="CharacterBody3D" unique_id=967130570]
 script = ExtResource("1_kla3a")
@@ -12,3 +13,7 @@ metadata/_custom_type_script = "uid://dy47uc7ya4s5g"
 [node name="VelocityComponent" type="Node" parent="." unique_id=744736568]
 script = ExtResource("2_uvf2w")
 metadata/_custom_type_script = "uid://db0olamv72272"
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1573385631]
+script = ExtResource("3_uvf2w")
+metadata/_custom_type_script = "uid://tpuu8gep1wbv"

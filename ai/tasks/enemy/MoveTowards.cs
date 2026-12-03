@@ -1,4 +1,5 @@
 using Godot;
+using StatIdent = StatsComponent.StatIdent;
 
 [Tool]
 public partial class MoveTowards : BTAction {
@@ -16,7 +17,7 @@ public partial class MoveTowards : BTAction {
 
 		Vector3 target = Blackboard.GetVar("target_position").AsVector3();
 		enemy.SetNavigationTargetPosition(target);
-		enemy.Speed = _speed;
+		enemy.Stats.SetBaseStatValue(StatIdent.MoveSpeed, _speed);
 		bool moved = enemy.MoveTowardsTarget();
 
 		return moved ? Status.Running : Status.Success;

@@ -55,7 +55,7 @@ public partial class Inventory : Node {
 		if (_inventory.TryGetValue(id, out ItemSlot existing)) {
 			if (existing.Quantity < short.MaxValue) {
 				existing.Quantity += 1;
-				UpdateStacks(existing.Item.AsGodotObject() as ItemDefinition);
+				Stats.UpdateStacksBySource(existing.Item.AsGodotObject() as ItemDefinition);
 			} else {
 				added = false;
 			}
@@ -78,7 +78,7 @@ public partial class Inventory : Node {
 			Stats.RemoveModifiersBySource(slot.Item.AsGodotObject());
 		} else {
 			slot.Quantity -= quantity;
-			UpdateStacks(slot.Item.AsGodotObject() as ItemDefinition, -1);
+			Stats.UpdateStacksBySource(slot.Item.AsGodotObject() as ItemDefinition, -1);
 		}
 	}
 
@@ -96,17 +96,5 @@ public partial class Inventory : Node {
 		}
 
 		Stats.AddModifiers(modifiers);
-	}
-
-	private void UpdateStacks(ItemDefinition itemDef, int value = 1) {
-		if (itemDef == null) {
-			return;
-		}
-
-		Array<StatModifier> mods = Stats.GetModifiersBySource(itemDef);
-
-		foreach (StatModifier mod in mods) {
-			mod.Stacks += value;
-		}
 	}
 }

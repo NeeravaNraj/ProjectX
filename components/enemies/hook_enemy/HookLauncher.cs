@@ -1,4 +1,5 @@
 using Godot;
+using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class HookLauncher : Node3D {
@@ -23,7 +24,6 @@ public partial class HookLauncher : Node3D {
 	public bool CanReset = true;
 
 	private float _t;
-	private float _hookRange;
 	private Vector3 _originalRotation;
 	private Vector3 _lookAtDirection;
 
@@ -36,10 +36,13 @@ public partial class HookLauncher : Node3D {
 
 		TargetLocation = GlobalPosition;
 		_originalRotation = _hook.Rotation;
-		_hookRange = _hookEnemy.Stats.AttackRange;
 
 		_hook.HitBox.Exclude.Add(_hurtBox);
-		_hook.SetupHitbox(_hookEnemy.Stats.AttackDamage);
+		CallDeferred(MethodName.SetupFromStats);
+	}
+
+	private void SetupFromStats() {
+		_hook.SetupHitbox(_hookEnemy.Stats.GetBaseValue(StatIdent.AttackDamage));
 	}
 
 	public void Shoot(Vector3 target) {
@@ -69,7 +72,7 @@ public partial class HookLauncher : Node3D {
 	private float GetDistanceToTarget() {
 		return Mathf.Min(
 			(GlobalPosition - TargetLocation).Length(),
-			_hookEnemy.Stats.AttackRange
+			_hookEnemy.Stats.GetBaseValue(StatIdent.AttackRange)
 		);
 	}
 
@@ -103,7 +106,7 @@ public partial class HookLauncher : Node3D {
 	}
 
 	private void Release() {
-		if (DistanceToTarget < _hookEnemy.Stats.MinDistanceFromTarget) {
+		if (DistanceToTarget < _hookEnemy.Stats.GetBaseValue(StatIdent.MinDistanceFromTarget)) {
 			_hook.Release();
 		}
 	}

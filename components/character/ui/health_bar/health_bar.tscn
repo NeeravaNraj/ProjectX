@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3su8jsmr73ae"]
 
-[ext_resource type="Script" path="res://components/character/ui/health_bar/PlayerHudHealthBar.cs" id="1_3hmnt"]
+[ext_resource type="Script" uid="uid://xoeprrg0ybes" path="res://components/character/ui/health_bar/PlayerHudHealthBar.cs" id="1_3hmnt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_raigf"]
 bg_color = Color(0.12941177, 0.12941177, 0.12941177, 0.54901963)
@@ -32,5 +32,21 @@ theme_override_styles/background = SubResource("StyleBoxFlat_raigf")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ipe2n")
 step = 1.0
 value = 50.0
+show_percentage = false
 script = ExtResource("1_3hmnt")
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=85151380]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "50/100"

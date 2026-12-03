@@ -1,5 +1,6 @@
 using Godot;
 using Godot.Collections;
+using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class WeaponCtrl : Node3D {
@@ -38,11 +39,9 @@ public partial class WeaponCtrl : Node3D {
 	}
 
 	public void Attack() {
-		if (!_canAttack) {
-			return;
-		}
+		if (!_canAttack) return;
 
-		float damage = _stats.GetComputedStat(StatsComponent.StatIdent.AttackDamage).AsSingle();
+		float damage = _stats.GetComputedStat(StatsComponent.StatIdent.AttackDamage);
 		var packet = new DamagePacket(damage, 0.0f, -_player.GetForward());
 
 		var center = new Vector3(
@@ -74,8 +73,8 @@ public partial class WeaponCtrl : Node3D {
 
 		var mods = new Array<StatModifier> {
 			_energyDamageMultiplier,
-			StatModifier.Flat(this, StatsComponent.StatIdent.AttackDamage, Weapon.AttackDamage),
-			StatModifier.Flat(this, StatsComponent.StatIdent.AttackSpeed, Weapon.AttackSpeed),
+			StatModifier.Flat(this, StatIdent.AttackDamage, Weapon.AttackDamage),
+			StatModifier.Flat(this, StatIdent.AttackSpeed, Weapon.AttackSpeed),
 		};
 		_stats.AddModifiers(mods);
 
@@ -85,26 +84,11 @@ public partial class WeaponCtrl : Node3D {
 
 	private void OnHit(HurtBox _hurtbox, DamagePacket _packet) {
 		_player.StatEnergy.UpdateValue(-AttackCost);
-		BuildMomentum();
-	}
-
-	private async void BuildMomentum() {
-		float attackMomentumGrowthFactor = _stats
-			.GetComputedStat(StatsComponent.StatIdent.AttackMomentumGrowthFactor)
-			.AsSingle();
-		GrowingStatComponent statMomentum = _player.StatMomentum;
-		if (statMomentum == null) {
-			return;
-		}
-
-		statMomentum.GrowthRate = attackMomentumGrowthFactor;
-		statMomentum.AllowGrowth = true;
-		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
-		statMomentum.AllowGrowth = false;
+		_player.BuildMomentum();
 	}
 
 	private async void StartTimer() {
-		float attackSpeed = _stats.GetComputedStat(StatsComponent.StatIdent.AttackSpeed).AsSingle();
+		float attackSpeed = _stats.GetComputedStat(StatIdent.AttackSpeed);
 		_canAttack = false;
 		await ToSignal(GetTree().CreateTimer(attackSpeed), SceneTreeTimer.SignalName.Timeout);
 		_canAttack = true;

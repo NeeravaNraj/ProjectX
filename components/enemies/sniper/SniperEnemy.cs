@@ -1,4 +1,5 @@
 using Godot;
+using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class SniperEnemy : BaseEnemy {
@@ -32,7 +33,8 @@ public partial class SniperEnemy : BaseEnemy {
 			return;
 		}
 
-		Vector3 target = PredictNextPlayerPosition(Stats.AimPredictionTime);
+		var aimTime = Stats.GetBaseValue(StatIdent.AimPredictionTime);
+		Vector3 target = PredictNextPlayerPosition(aimTime);
 		Vector3 oldRot = _aimPointer.Rotation;
 		_aimPointer.LookAt(target);
 		Vector3 newRot = _aimPointer.Rotation;
@@ -46,7 +48,8 @@ public partial class SniperEnemy : BaseEnemy {
 		}
 
 		HurtBox collider = _sniper.Shoot();
-		collider?.Damage(Packet);
+		var packet = GetPacket();
+		collider?.Damage(packet);
 	}
 
 	public void OnHealthDeath() {

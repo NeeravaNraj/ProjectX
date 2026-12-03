@@ -17,9 +17,7 @@ public partial class MovingState : PlayerState {
 	}
 
 	public void OnMovingStateEntered() {
-		float movementEnergyGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor)
-			.AsSingle();
+		float movementEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor);
 		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * movementEnergyGrowthFactor;
 	}
 }

@@ -7,8 +7,10 @@ using System.Collections.Generic;
 public partial class StatsComponent : Node {
 	public enum StatIdent {
 		MaxHealth,
+		HealthRegeneration,
 		MaxEnergy,
 		MaxMomentum,
+		MomentumGrowthTime,
 
 		MoveSpeed,
 		DashMoveSpeed,
@@ -64,8 +66,10 @@ public partial class StatsComponent : Node {
 
 	public static readonly System.Collections.Generic.Dictionary<StatIdent, float> DefaultValues = new() {
 		[StatIdent.MaxHealth] = 100.0f,
+		[StatIdent.HealthRegeneration] = 1.0f,
 		[StatIdent.MaxEnergy] = 2.0f,
 		[StatIdent.MaxMomentum] = 5.0f,
+		[StatIdent.MomentumGrowthTime] = 0.2f,
 		[StatIdent.MoveSpeed] = 10.0f,
 		[StatIdent.DashMoveSpeed] = 35.0f,
 
@@ -110,7 +114,8 @@ public partial class StatsComponent : Node {
 		public StatModifier Modifier;
 	}
 
-	public override void _Ready() {
+	public override void _EnterTree() {
+		// Build before sibling _Ready (e.g. Health runs before this node's _Ready).
 		BuildDefaults();
 	}
 
@@ -123,7 +128,7 @@ public partial class StatsComponent : Node {
 		EmitSignal(SignalName.StatChanged, (int)statId);
 	}
 
-	public Variant GetComputedStat(StatIdent statId) {
+	public float GetComputedStat(StatIdent statId) {
 		if (!Stats.TryGetValue(statId, out Stat stat)) {
 			return default;
 		}
@@ -196,6 +201,15 @@ public partial class StatsComponent : Node {
 		}
 
 		return result;
+	}
+	
+	public void UpdateStacksBySource(GodotObject src, int by = 1) {
+		if (!_modifiersBySource.TryGetValue(src, out List<ModifierEntry> entries)) return;
+
+		foreach (ModifierEntry entry in entries) {
+			entry.Modifier.Stacks += by;
+			EmitSignal(SignalName.StatChanged, (int)entry.StatId);
+		}
 	}
 
 	public void RemoveModifiersBySource(GodotObject src) {

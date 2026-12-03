@@ -81,6 +81,7 @@ blend = 0.3
 
 [sub_resource type="BTAction" id="BTAction_6mf22"]
 script = ExtResource("4_pitpp")
+_speed = 1.0
 
 [sub_resource type="BTDecorator" id="BTDecorator_msyu5"]
 children = [SubResource("BTAction_6mf22")]
@@ -149,6 +150,7 @@ variable = &"was_in_combat"
 
 [sub_resource type="BTAction" id="BTAction_g0v2d"]
 script = ExtResource("4_pitpp")
+_speed = 1.0
 
 [sub_resource type="BTDecorator" id="BTDecorator_6mf22"]
 children = [SubResource("BTAction_g0v2d")]
@@ -232,6 +234,7 @@ blend = 0.3
 
 [sub_resource type="BTAction" id="BTAction_3ke87"]
 script = ExtResource("4_pitpp")
+_speed = 1.0
 
 [sub_resource type="BTDecorator" id="BTDecorator_g0v2d"]
 children = [SubResource("BTAction_3ke87")]

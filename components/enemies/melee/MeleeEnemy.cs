@@ -35,7 +35,7 @@ public partial class MeleeEnemy : BaseEnemy {
 	}
 
 	public bool Running() {
-		Speed = Stats.MoveSpeed;
+		SetSpeed(StatOverrides.MoveSpeed);
 		Lookat(GetMovementDirection());
 		return MoveTowardsTarget();
 	}
@@ -55,7 +55,8 @@ public partial class MeleeEnemy : BaseEnemy {
 			return;
 		}
 
-		_hitBox.Attack(Packet);
+		var packet = GetPacket();
+		_hitBox.Attack(packet);
 		CanAttack = false;
 	}
 

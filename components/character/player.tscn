@@ -105,7 +105,8 @@ Gravity = -35.0
 
 [node name="Stats" type="Node" parent="." unique_id=1898973766]
 
-[node name="Health" parent="Stats" unique_id=995793758 instance=ExtResource("5_6npmc")]
+[node name="Health" parent="Stats" unique_id=995793758 node_paths=PackedStringArray("Stats") instance=ExtResource("5_6npmc")]
+Stats = NodePath("../StatsComponent")
 
 [node name="Energy" parent="Stats" unique_id=1517392455 node_paths=PackedStringArray("Stats") instance=ExtResource("34_gof3c")]
 MaxValue = 2.0

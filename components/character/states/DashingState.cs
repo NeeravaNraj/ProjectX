@@ -10,15 +10,12 @@ public partial class DashingState : PlayerState {
 	}
 
 	public void OnDashingStateEntered() {
-		float movementEnergyGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor)
-			.AsSingle();
+		float movementEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor);
 		Player.VelocityComponent.DisableInterpolation = true;
 		_acceleration = Player.VelocityComponent.AccelerationCoef;
 		Player.VelocityComponent.AccelerationModifer = -_acceleration * 0.7f;
 		Player.VelocityComponent.GravityModifier = -Player.VelocityComponent.Gravity;
-		Player.VelocityComponent.AirborneAccelerationFactorModifier =
-			1f - Player.VelocityComponent.AirborneAccelerationFactor;
+		Player.VelocityComponent.AirborneAccelerationFactorModifier = 1f - Player.VelocityComponent.AirborneAccelerationFactor;
 		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * movementEnergyGrowthFactor;
 		_dashTimer.Start();
 	}
@@ -34,7 +31,7 @@ public partial class DashingState : PlayerState {
 			return;
 		}
 
-		float moveSpeed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed).AsSingle();
+		float moveSpeed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
 		var brakeTarget = new Vector3(
 			horizontal.Normalized().X * moveSpeed,
 			Player.Velocity.Y,

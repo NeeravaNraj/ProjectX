@@ -19,9 +19,7 @@ public partial class GrapplingState : PlayerState {
 		_grappleTimer.Start();
 		Player.FpRig.TransitionMovement(PlayerFirstPersonRig.MovementStates.Falling);
 		Player.VelocityComponent.GravityModifier = 0.0f;
-		float grappleEnergyGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.GrappleEnergyGrowthFactor)
-			.AsSingle();
+		float grappleEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.GrappleEnergyGrowthFactor);
 		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * grappleEnergyGrowthFactor;
 	}
 

@@ -48,13 +48,14 @@ public partial class GrowingStatComponent : Node {
 	public delegate void ReachedMinEventHandler(float value);
 
 	private Timer _growthTimer;
+	private SceneTreeTimer _autoGrowTimer;
 
 	public void UpdateValue(float delta) {
 		float previous = Value;
 
 		float maxValue = MaxValue;
 		if (PullMaxFromStats) {
-			maxValue = Stats.GetComputedStat(StatId).AsSingle();
+			maxValue = Stats.GetComputedStat(StatId);
 		}
 
 		Value = Mathf.Clamp(Value + delta, MinValue, maxValue);
@@ -68,10 +69,18 @@ public partial class GrowingStatComponent : Node {
 			EmitSignal(SignalName.ReachedMin, Value);
 		}
 	}
+	
+	public void EnableGrowthForDuration(float duration) {
+		AllowGrowth = true;
+		_autoGrowTimer?.Dispose();
+		_autoGrowTimer = GetTree().CreateTimer(duration);
+		_autoGrowTimer.Timeout += () => AllowGrowth = false;
+	}
 
 	public override void _Ready() {
 		_growthTimer = GetNode<Timer>("GrowthDelay");
 		ProcessMode = AutoGrow ? ProcessModeEnum.Inherit : ProcessModeEnum.Disabled;
+
 		_growthTimer.WaitTime = GrowthTickDelay;
 		_growthTimer.Timeout += OnGrowth;
 
@@ -81,16 +90,11 @@ public partial class GrowingStatComponent : Node {
 	}
 
 	public override void _Process(double delta) {
-		if (_growthTimer.IsStopped()) {
-			_growthTimer.Start();
-		}
+		if (_growthTimer.IsStopped()) _growthTimer.Start();
 	}
 
 	private void OnGrowth() {
-		if (!AllowGrowth) {
-			return;
-		}
-
+		if (!AllowGrowth) return;
 		UpdateValue(GrowthRate + GrowthRateModifier);
 	}
 }

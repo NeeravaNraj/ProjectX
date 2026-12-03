@@ -1,4 +1,5 @@
 using Godot;
+using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class HookEnemy : BaseEnemy {
@@ -13,7 +14,8 @@ public partial class HookEnemy : BaseEnemy {
 	}
 
 	public void Attack() {
-		Vector3 target = PredictNextPlayerPosition(Stats.AimPredictionTime);
+		var aimPredictionTime = Stats.GetBaseValue(StatIdent.AimPredictionTime);
+		Vector3 target = PredictNextPlayerPosition(aimPredictionTime);
 		_hookLauncher.Shoot(target);
 	}
 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyStatOverrides" format=3 uid="uid://b1cyfh62dy0v5"]
+
+[ext_resource type="Script" uid="uid://turv0gaqssb" path="res://resources/character/EnemyStatOverrides.cs" id="1_wdybi"]
+
+[resource]
+script = ExtResource("1_wdybi")
+AttackDamage = 15.0
+AttackRange = 40.0
+AttackSpeed = 2.5
+VisionDistance = 75.0
+MoveSpeed = 10.0
+AvoidanceSpeed = 16.0
+AimPredictionTime = 0.75
+MinDistanceFromTarget = 10.0

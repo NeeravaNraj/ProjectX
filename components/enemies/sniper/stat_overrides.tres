@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyStatOverrides" format=3 uid="uid://b0v7eo5xlw4r4"]
+
+[ext_resource type="Script" uid="uid://turv0gaqssb" path="res://resources/character/EnemyStatOverrides.cs" id="1_2rpqn"]
+
+[resource]
+script = ExtResource("1_2rpqn")
+AttackDamage = 15.0
+AttackRange = 75.0
+AttackSpeed = 2.5
+VisionDistance = 75.0
+MoveSpeed = 10.0
+AvoidanceSpeed = 16.0
+AimPredictionTime = 0.25
+MinDistanceFromTarget = 10.0

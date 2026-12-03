@@ -118,6 +118,7 @@ script = ExtResource("5_aq7pw")
 
 [sub_resource type="BTAction" id="BTAction_pyq1p"]
 script = ExtResource("5_q2uvi")
+_speed = 1.0
 
 [sub_resource type="BTTimeLimit" id="BTTimeLimit_q2uvi"]
 time_limit = 2.0
@@ -139,6 +140,7 @@ LoadOnTick = true
 
 [sub_resource type="BTAction" id="BTAction_03kng"]
 script = ExtResource("5_q2uvi")
+_speed = 1.0
 
 [sub_resource type="BTTimeLimit" id="BTTimeLimit_yvwfd"]
 time_limit = 1.0
@@ -173,6 +175,8 @@ children = [SubResource("BTAction_4qrh5")]
 children = [SubResource("BTSequence_pyq1p")]
 script = ExtResource("8_kx5fn")
 DurationVar = &"attack_speed"
+_duration = 0.0
+_running = false
 
 [sub_resource type="BTDecorator" id="BTDecorator_aq7pw"]
 children = [SubResource("BTDecorator_vh06a")]

@@ -1,5 +1,6 @@
 using Godot;
 using Godot.Collections;
+using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class EnemyAvoidance : Resource {
@@ -19,7 +20,7 @@ public partial class EnemyAvoidance : Resource {
 	}
 
 	public void PerformAvoidance() {
-		float minDistance = _enemy.Stats.MinDistanceFromTarget;
+		float minDistance = _enemy.Stats.GetBaseValue(StatIdent.MinDistanceFromTarget);
 		Array<Node> neighbours = GetDefaultNeighbours();
 		Array<Vector3> neighbourPositions = BuildNeighbours(neighbours);
 		Vector3 separation = Utils.GetSeparationDirection(
@@ -59,18 +60,19 @@ public partial class EnemyAvoidance : Resource {
 	}
 
 	private bool Move() {
+		var avoidanceSpeed = _enemy.Stats.GetBaseValue(StatIdent.AvoidanceSpeed);
 		_enemy.NavigationAgent.TargetDesiredDistance = 0.5f;
-		_enemy.Speed = _enemy.Stats.AvoidanceSpeed;
+		_enemy.Stats.SetBaseStatValue(StatIdent.AvoidanceSpeed, avoidanceSpeed);
 		bool retVal = _enemy.MoveTowardsTarget();
 		_enemy.NavigationAgent.TargetDesiredDistance = _originalTargetDesiredDistance;
 		return retVal;
 	}
 
 	private Array<Node> GetDefaultNeighbours() {
-		float minDistance = _enemy.Stats.MinDistanceFromTarget;
+		float minDistance = _enemy.Stats.GetBaseValue(StatIdent.MinDistanceFromTarget);
 		Array<Node> neighbours = Utils.GetInRangeFromGroup(_enemy, "enemy", minDistance);
 
-		if (_enemy.GetPlayerDistance() < _enemy.Stats.MinDistanceFromTarget) {
+		if (_enemy.GetPlayerDistance() < minDistance) {
 			neighbours.Add(_enemy.Player);
 		}
 

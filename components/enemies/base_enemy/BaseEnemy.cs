@@ -1,11 +1,13 @@
-using System;
-using System.Collections.Generic;
 using Godot;
+using System;
 using Godot.Collections;
+using System.Collections.Generic;
+
+using StatIdent = StatsComponent.StatIdent;
 
 public partial class BaseEnemy : CharacterBody3D {
 	[Export]
-	public EnemyStats Stats { get; set; }
+	public EnemyStatOverrides StatOverrides { get; set; }
 
 	[Export]
 	public bool Enabled { get; set; } = true;
@@ -16,29 +18,40 @@ public partial class BaseEnemy : CharacterBody3D {
 	[Signal]
 	public delegate void AlertEventHandler(Vector3 currentPosition, Vector3 playerPosition);
 
-	public NavigationAgent3D NavigationAgent;
-	public VelocityComponent VelocityComponent;
-	public Player Player;
-	public DamagePacket Packet;
 	public Transform3D SpawnTransform;
-	public float Speed;
-	public Vector3? LastPlayerPosition;
+
+	public Player Player;
 	public Vector3? LastTargetPosition;
+	public Vector3? LastPlayerPosition;
+
+	public CollisionShape3D Collider;
+	public StatsComponent Stats;
+	public VelocityComponent VelocityComponent;
+
 	public PhysicsDirectSpaceState3D SpaceState;
+
 	public Rid NavMap;
 	public bool NavMapReady;
-	public CollisionShape3D Collider;
+	public NavigationAgent3D NavigationAgent;
+
 	public EnemyAvoidance AvoidanceComponent;
 	public List<Type> PreferredAllies = [];
 
-	public float GetVistionRadius() {
-		return Stats.VisionDistance;
+	public float GetVisionRadius() {
+		return Stats.GetBaseValue(StatIdent.VisionDistance);
+	}
+
+	public bool CanAttackPlayer() {
+		return GetPlayerDistance() < Stats.GetBaseValue(StatIdent.AttackRange);
+	}
+	
+	public DamagePacket GetPacket() {
+		var damage = Stats.GetComputedStat(StatIdent.AttackDamage);
+		return new DamagePacket(damage);
 	}
 
 	public float GetPlayerDistance() {
-		if (Player == null) {
-			return float.PositiveInfinity;
-		}
+		if (Player == null) return float.PositiveInfinity;
 
 		return GlobalPosition.DistanceTo(Player.GlobalPosition);
 	}
@@ -54,8 +67,9 @@ public partial class BaseEnemy : CharacterBody3D {
 	public Variant GetPositionNearAlly() {
 		Vector3? best = null;
 		float score = float.NegativeInfinity;
+		float preferredAllyDistance = Stats.GetBaseValue(StatIdent.PreferredAllyDistance);
 
-		foreach (Node allyNode in Utils.GetInRangeFromGroup(this, "enemy", Stats.PreferredAllyDistance)) {
+		foreach (Node allyNode in Utils.GetInRangeFromGroup(this, "enemy", preferredAllyDistance)) {
 			if (allyNode is not Node3D ally || !IsPreferredAlly(ally)) {
 				continue;
 			}
@@ -67,23 +81,24 @@ public partial class BaseEnemy : CharacterBody3D {
 			if (allyScore > score) {
 				score = allyScore;
 				Vector3 direction = GlobalPosition.DirectionTo(ally.GlobalPosition);
-				best = direction * Mathf.Max(distance - Stats.MinDistanceFromTarget, 0.0f);
+				float minDistanceFromTarget = Stats.GetBaseValue(StatIdent.MinDistanceFromTarget);
+				best = direction * Mathf.Max(distance - minDistanceFromTarget, 0.0f);
 			}
 		}
 
 		return best ?? default;
+	}
+	
+	public void SetSpeed(float value) {
+		Stats.SetBaseStatValue(StatIdent.MoveSpeed, value);
 	}
 
 	public Vector3 PredictNextPlayerPosition(float t) {
 		return Player.GlobalPosition + (Player.Velocity * t);
 	}
 
-	public bool CanAttackPlayer() {
-		return GetPlayerDistance() < Stats.AttackRange;
-	}
-
 	public Player CanSeePlayer() {
-		if (Player == null || GetPlayerDistance() > GetVistionRadius()) {
+		if (Player == null || GetPlayerDistance() > GetVisionRadius()) {
 			return null;
 		}
 
@@ -119,7 +134,8 @@ public partial class BaseEnemy : CharacterBody3D {
 		Vector3 direction = GlobalPosition.DirectionTo(nextPathPosition);
 		direction.Y = 0.0f;
 
-		VelocityComponent.SetVelocity(direction * Speed);
+		var speed = Stats.GetComputedStat(StatIdent.MoveSpeed);
+		VelocityComponent.SetVelocity(direction * speed);
 		return true;
 	}
 
@@ -159,18 +175,21 @@ public partial class BaseEnemy : CharacterBody3D {
 			AvoidanceComponent.PerformAvoidance();
 		}
 	}
-
+	
 	public void Init() {
-		SpawnTransform = Transform;
-		SpaceState = GetWorld3D().DirectSpaceState;
-		Packet = new DamagePacket(Stats.AttackDamage);
+		Stats = GetNode<StatsComponent>("StatsComponent");
 		NavigationAgent = GetNode<NavigationAgent3D>("NavigationAgent3D");
 		VelocityComponent = GetNode<VelocityComponent>("VelocityComponent");
-		NavigationAgent.TargetDesiredDistance = Stats.MinDistanceFromTarget;
-		Player = GetTree().GetFirstNodeInGroup("player") as Player;
-		AvoidanceComponent = new EnemyAvoidance(this);
 
+		OverrideStats();
+		SpawnTransform = Transform;
 		NavMap = GetWorld3D().NavigationMap;
+		SpaceState = GetWorld3D().DirectSpaceState;
+		Player = GetTree().GetFirstNodeInGroup("player") as Player;
+
+		AvoidanceComponent = new EnemyAvoidance(this);
+		NavigationAgent.TargetDesiredDistance = Stats.GetBaseValue(StatIdent.MinDistanceFromTarget);
+
 		NavigationServer3D.MapChanged += OnNavReady;
 
 		if (Avoidance) {
@@ -182,6 +201,17 @@ public partial class BaseEnemy : CharacterBody3D {
 		}
 
 		System.Diagnostics.Debug.Assert(Player != null, "Expected player to be in 'player' group.");
+	}
+	
+	private void OverrideStats() {
+		Stats.SetBaseStatValue(StatIdent.AttackDamage, StatOverrides.AttackDamage);
+		Stats.SetBaseStatValue(StatIdent.AttackRange, StatOverrides.AttackRange);
+		Stats.SetBaseStatValue(StatIdent.AttackSpeed, StatOverrides.AttackSpeed);
+		Stats.SetBaseStatValue(StatIdent.VisionDistance, StatOverrides.VisionDistance);
+		Stats.SetBaseStatValue(StatIdent.MoveSpeed, StatOverrides.MoveSpeed);
+		Stats.SetBaseStatValue(StatIdent.AimPredictionTime, StatOverrides.AimPredictionTime);
+		Stats.SetBaseStatValue(StatIdent.MinDistanceFromTarget, StatOverrides.MinDistanceFromTarget);
+		Stats.SetBaseStatValue(StatIdent.PreferredAllyDistance, StatOverrides.PreferredAllyDistance);
 	}
 
 	private void OnNavReady(Rid mapRid) {

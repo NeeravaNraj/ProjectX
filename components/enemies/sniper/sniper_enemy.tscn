@@ -1,25 +1,14 @@
 [gd_scene format=3 uid="uid://2u2nxx2wm0wj"]
 
 [ext_resource type="Script" uid="uid://ehqbhhcny1lv" path="res://components/enemies/sniper/SniperEnemy.cs" id="1_o4u82"]
-[ext_resource type="Script" uid="uid://dvncwcaukkovx" path="res://resources/character/EnemyStats.cs" id="2_ppbfi"]
+[ext_resource type="Resource" uid="uid://b0v7eo5xlw4r4" path="res://components/enemies/sniper/stat_overrides.tres" id="2_ppbfi"]
 [ext_resource type="Script" uid="uid://m3fjevcknwbl" path="res://components/primitives/health/HurtBox.cs" id="3_cto5j"]
 [ext_resource type="PackedScene" uid="uid://c4fl231cx3wi0" path="res://components/enemies/sniper/sniper.tscn" id="4_ppbfi"]
 [ext_resource type="Script" uid="uid://bd3n531csy58w" path="res://components/primitives/health/HealthComponent.cs" id="4_sqjrg"]
 [ext_resource type="PackedScene" uid="uid://n2v3i1umc6q8" path="res://components/primitives/health/health_bar.tscn" id="6_3dtiq"]
 [ext_resource type="BehaviorTree" uid="uid://u1ubgm1fhu0k" path="res://ai/trees/sniper_enemy.tres" id="7_cybu1"]
 [ext_resource type="Script" uid="uid://db0olamv72272" path="res://components/primitives/movement/VelocityComponent.cs" id="7_ppbfi"]
-
-[sub_resource type="Resource" id="Resource_ppbfi"]
-script = ExtResource("2_ppbfi")
-AttackDamage = 15.0
-AttackRange = 75.0
-AttackSpeed = 2.5
-VisionDistance = 75.0
-MoveSpeed = 10.0
-AvoidanceSpeed = 16.0
-AimPredictionTime = 0.25
-MinDistanceFromTarget = 10.0
-metadata/_custom_type_script = "uid://dvncwcaukkovx"
+[ext_resource type="Script" uid="uid://tpuu8gep1wbv" path="res://components/primitives/stat/StatsComponent.cs" id="8_jokim"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y6ryl"]
 radius = 0.4
@@ -43,9 +32,9 @@ height = 1.8
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_o4u82")
-metadata/_custom_type_script = "uid://ehqbhhcny1lv"
-Stats = SubResource("Resource_ppbfi")
+StatOverrides = ExtResource("2_ppbfi")
 Avoidance = true
+metadata/_custom_type_script = "uid://ehqbhhcny1lv"
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1057573504]
 
@@ -75,13 +64,18 @@ metadata/_custom_type_script = "uid://m3fjevcknwbl"
 [node name="HurtboxCollider" type="CollisionShape3D" parent="HurtBox" unique_id=47547571]
 shape = SubResource("CapsuleShape3D_bev4u")
 
-[node name="Health" type="Node" parent="." unique_id=1173554137]
+[node name="Health" type="Node" parent="." unique_id=1173554137 node_paths=PackedStringArray("Stats")]
 script = ExtResource("4_sqjrg")
+Stats = NodePath("../StatsComponent")
 metadata/_custom_type_script = "uid://bd3n531csy58w"
 
 [node name="VelocityComponent" type="Node" parent="." unique_id=965592164]
 script = ExtResource("7_ppbfi")
 metadata/_custom_type_script = "uid://db0olamv72272"
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1272823133]
+script = ExtResource("8_jokim")
+metadata/_custom_type_script = "uid://tpuu8gep1wbv"
 
 [node name="BTPlayer" type="BTPlayer" parent="." unique_id=994532320]
 behavior_tree = ExtResource("7_cybu1")

@@ -11,9 +11,7 @@ public partial class WallRunState : PlayerState {
 		ResetVelocity();
 		Player.CameraPivot.BlockMovementTilt = true;
 		Player.FpRig.TransitionMovement(PlayerFirstPersonRig.MovementStates.Running);
-		float wallRunEnergyGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.WallRunEnergyGrowthFactor)
-			.AsSingle();
+		float wallRunEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.WallRunEnergyGrowthFactor);
 		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * wallRunEnergyGrowthFactor;
 	}
 
@@ -39,9 +37,7 @@ public partial class WallRunState : PlayerState {
 		Vector3 direction = -Player.GetForward();
 		direction += Player.GetWallNormal();
 		direction.Y = Mathf.Clamp(Player.CameraPivot.GetPitch() * 0.2f, 0.25f, 0.8f);
-		float wallRunJumpVelocity = Stats
-			.GetComputedStat(StatsComponent.StatIdent.WallRunJumpVelocity)
-			.AsSingle();
+		float wallRunJumpVelocity = Stats.GetComputedStat(StatsComponent.StatIdent.WallRunJumpVelocity);
 		direction *= wallRunJumpVelocity;
 
 		float originalDecel = Player.VelocityComponent.DecelerationCoef;
@@ -90,7 +86,7 @@ public partial class WallRunState : PlayerState {
 	}
 
 	private void ResetVelocity() {
-		float moveSpeed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed).AsSingle();
+		float moveSpeed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
 		_wallNormal = Player.GetWallNormal();
 		Player.Velocity = new Vector3(Player.Velocity.X, 0.0f, Player.Velocity.Z);
 		Player.Velocity = Player.Transform.Basis.Z * -moveSpeed * 2f;

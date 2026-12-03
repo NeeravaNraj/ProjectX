@@ -1,4 +1,5 @@
 using Godot;
+using StatIdent = StatsComponent.StatIdent;
 
 [Tool]
 public partial class GetAllyPosition : BTAction {
@@ -21,7 +22,7 @@ public partial class GetAllyPosition : BTAction {
 
 		Vector3 position = _position.AsVector3();
 		Vector3 player = enemy.Player.GlobalPosition;
-		if (position.DistanceTo(player) > enemy.Stats.AttackRange) {
+		if (position.DistanceTo(player) > enemy.Stats.GetBaseValue(StatIdent.AttackRange)) {
 			_position = default;
 		}
 	}

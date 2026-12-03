@@ -22,7 +22,7 @@ public partial class PlayerUiHud : CanvasLayer {
 	}
 
 	public override void _UnhandledInput(InputEvent @event) {
-		if (@event.IsAction("dev_console")) {
+		if (@event.IsActionPressed("dev_console")) {
 			_debugTracker.Visible = !_debugTracker.Visible;
 		}
 	}

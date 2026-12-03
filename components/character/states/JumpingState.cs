@@ -13,9 +13,7 @@ public partial class JumpingState : PlayerState {
 			_jumpTimer.Stop();
 		}
 
-		float jumpEnergyGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.JumpEnergyGrowthFactor)
-			.AsSingle();
+		float jumpEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.JumpEnergyGrowthFactor);
 
 		_jumpTimer.Start();
 		Player.VelocityComponent.GravityModifier = 0.0f;

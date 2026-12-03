@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EnemyStatOverrides" format=3 uid="uid://dcoa0tavkqaem"]
+
+[ext_resource type="Script" uid="uid://turv0gaqssb" path="res://resources/character/EnemyStatOverrides.cs" id="1_bcbaf"]
+
+[resource]
+script = ExtResource("1_bcbaf")
+MinDistanceFromTarget = 1.5

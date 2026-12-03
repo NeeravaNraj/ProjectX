@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using Godot.Collections;
+using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class Player : CharacterBody3D {
@@ -21,7 +22,7 @@ public partial class Player : CharacterBody3D {
 	public GrowingStatComponent StatEnergy;
 	public GrowingStatComponent StatMomentum;
 	public HurtBox HurtBox;
-	public WeaponCtrl Weaponry;
+	public WeaponCtrl WeaponCtrl;
 	public Inventory Inventory;
 	public PlayerUiHud PlayerHudUi;
 	public HealthComponent Health;
@@ -37,12 +38,8 @@ public partial class Player : CharacterBody3D {
 	public delegate void GrappledEventHandler();
 
 	public void Sprint() {
-		float value = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed).AsSingle();
+		float value = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
 		VelocityComponent.SetSpeed(value);
-	}
-
-	public void Walk() {
-		Sprint();
 	}
 
 	public void Dash() {
@@ -56,12 +53,12 @@ public partial class Player : CharacterBody3D {
 			direction = direction.Slide(floorNormal).Normalized();
 		}
 
-		float value = Stats.GetComputedStat(StatsComponent.StatIdent.DashMoveSpeed).AsSingle();
+		float value = Stats.GetComputedStat(StatsComponent.StatIdent.DashMoveSpeed);
 		VelocityComponent.SetVelocity(direction * value);
 	}
 
 	public void Jump() {
-		float value = Stats.GetComputedStat(StatsComponent.StatIdent.JumpVelocity).AsSingle();
+		float value = Stats.GetComputedStat(StatsComponent.StatIdent.JumpVelocity);
 		VelocityComponent.AddImpulse(Vector3.Up, value);
 	}
 
@@ -90,25 +87,31 @@ public partial class Player : CharacterBody3D {
 
 		Camera = GetNode<Camera3D>("%Camera");
 		CameraPivot = GetNode<CameraPivot>("%CameraPivot");
-		GrappleDetector = GetNode<GrappleDetector>("%GrappleDetector");
 		CameraAnchor = GetNode<Node3D>("CameraControlAnchor");
 		FpRig = GetNode<PlayerFirstPersonRig>("CameraPivot/Camera/FirstPersonRig");
+
 		StateChart = GodotStateCharts.StateChart.Of(GetNode("%StateChart"));
+
 		ShurikenCtrl = GetNode<ShurikenCtrl>("ShurikenCtrl");
+		GrappleDetector = GetNode<GrappleDetector>("%GrappleDetector");
+
 		StatEnergy = GetNode<GrowingStatComponent>("Stats/Energy");
 		StatMomentum = GetNode<GrowingStatComponent>("Stats/Momentum");
+
 		HurtBox = GetNode<HurtBox>("Areas/HurtBox");
-		Weaponry = GetNode<WeaponCtrl>("WeaponCtrl");
-		Inventory = GetNode<Inventory>("Stats/Inventory");
-		PlayerHudUi = GetNode<PlayerUiHud>("PlayerHudUI");
 		Health = GetNode<HealthComponent>("Stats/Health");
+		Inventory = GetNode<Inventory>("Stats/Inventory");
 		Stats = GetNode<StatsComponent>("%StatsComponent");
 		VelocityComponent = GetNode<VelocityComponent>("%Velocity");
 
+		WeaponCtrl = GetNode<WeaponCtrl>("WeaponCtrl");
+		PlayerHudUi = GetNode<PlayerUiHud>("PlayerHudUI");
+
 		_interactableMask = (uint)Utils.GetCollitionLayerByName("Interactable").AsInt64();
+
 		SpaceState = GetWorld3D().DirectSpaceState;
 		SpawnPoint = GlobalPosition;
-		VelocityComponent.Speed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed).AsSingle();
+		VelocityComponent.Speed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
 
 		Health.Death += OnHealthDeath;
 		StatMomentum.ReachedMin += OnMomentumReachedMin;
@@ -147,7 +150,7 @@ public partial class Player : CharacterBody3D {
 		}
 
 		if (@event.IsActionPressed("left_click")) {
-			Weaponry.Attack();
+			WeaponCtrl.Attack();
 		}
 
 		if (@event.IsActionPressed("dash")) {
@@ -222,13 +225,17 @@ public partial class Player : CharacterBody3D {
 		}
 	}
 
+	public void BuildMomentum(Nullable<float> duration = null) {
+		var growthFactor = Stats.GetComputedStat(StatIdent.AttackMomentumGrowthFactor);
+		var growthDuration = duration ?? Stats.GetComputedStat(StatIdent.MomentumGrowthTime);
+
+		StatMomentum.GrowthRate = growthFactor;
+		StatMomentum.EnableGrowthForDuration(growthDuration);
+	}
+
 	public void EnterBoost() {
-		float boostEnergyGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.BoostEnergyGrowthFactor)
-			.AsSingle();
-		float boostMomentumGrowthFactor = Stats
-			.GetComputedStat(StatsComponent.StatIdent.BoostMomentumGrowthFactor)
-			.AsSingle();
+		float boostEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.BoostEnergyGrowthFactor);
+		float boostMomentumGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.BoostMomentumGrowthFactor);
 
 		StatEnergy.GrowthRateModifier = StatEnergy.MaxValue * boostEnergyGrowthFactor;
 		StatMomentum.GrowthRate = StatMomentum.MaxValue * boostMomentumGrowthFactor;

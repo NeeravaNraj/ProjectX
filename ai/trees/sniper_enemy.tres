@@ -98,6 +98,7 @@ Invert = true
 
 [sub_resource type="BTAction" id="BTAction_4g488"]
 script = ExtResource("5_td158")
+_speed = 1.0
 
 [sub_resource type="BTTimeLimit" id="BTTimeLimit_4vkph"]
 time_limit = 2.0
@@ -148,6 +149,8 @@ children = [SubResource("BTCallMethod_183e1"), SubResource("BTDelay_gro14"), Sub
 children = [SubResource("BTSequence_gro14")]
 script = ExtResource("8_pydk1")
 DurationVar = &"attack_speed"
+_duration = 0.0
+_running = false
 
 [sub_resource type="BTSequence" id="BTSequence_4g488"]
 custom_name = "Attack"

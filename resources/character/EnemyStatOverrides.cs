@@ -1,7 +1,7 @@
 using Godot;
 
 [GlobalClass]
-public partial class EnemyStats : Resource {
+public partial class EnemyStatOverrides : Resource {
 	[Export]
 	public float AttackDamage = 10f;
 
