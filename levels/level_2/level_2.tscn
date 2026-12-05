@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bqlqc64hfocdm"]
 
-[ext_resource type="Script" path="res://levels/level_2/Level2.cs" id="1_kve4o"]
-[ext_resource type="Texture2D" uid="uid://b65cawgg7ae2p" path="res://assets/Skyboxes/101_hdrmaps_com_free_4K.exr" id="2_8r3qo"]
+[ext_resource type="Script" uid="uid://ckujnuxdqmww3" path="res://levels/level_2/Level2.cs" id="1_kve4o"]
+[ext_resource type="Texture2D" uid="uid://b65cawgg7ae2p" path="res://assets/skyboxes/101_hdrmaps_com_free_4K.exr" id="2_8r3qo"]
 [ext_resource type="PackedScene" uid="uid://chnlwpgv4jjbn" path="res://components/character/player.tscn" id="3_xnh5l"]
 [ext_resource type="PackedScene" uid="uid://bhse3pj4mju1p" path="res://components/level/chain_link_barrier/chain_link_barrier.tscn" id="5_4nbo2"]
-[ext_resource type="PackedScene" uid="uid://b5bofk651r337" path="res://assets/models/50x80x40_generic_building/50x80x40_generic_building.blend" id="7_0butd"]
+[ext_resource type="PackedScene" uid="uid://b5bofk651r337" path="res://levels/level_2/assets/models/50x80x40_generic_building/50x80x40_generic_building.blend" id="7_0butd"]
 [ext_resource type="PackedScene" uid="uid://bom6bb2bhqel5" path="res://creative/building_models/rectangle_housing_building.tscn" id="7_8y2in"]
 [ext_resource type="PackedScene" uid="uid://c0dyphuwsa4mg" path="res://creative/building_models/rounded_rectangle_housing_building.tscn" id="8_ubkp0"]
 [ext_resource type="PackedScene" uid="uid://c6hvakn1n8cak" path="res://components/level/concrete_surface/concrete_surface.tscn" id="9_j7rr8"]
@@ -85,15 +85,12 @@ light_energy = 0.75
 
 [node name="Ground" parent="." unique_id=1427391974 instance=ExtResource("9_j7rr8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
-size = Vector2(150, 150)
 
 [node name="ChainLinkBarrier" parent="." unique_id=1693209547 instance=ExtResource("5_4nbo2")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.5050001, -7)
-size = Vector2(8, 3)
 
 [node name="ChainLinkBarrier2" parent="." unique_id=1077677865 instance=ExtResource("5_4nbo2")]
 transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 0, 1.5050001, 32)
-size = Vector2(8, 3)
 
 [node name="Buildings" type="Node3D" parent="." unique_id=1707709168]
 

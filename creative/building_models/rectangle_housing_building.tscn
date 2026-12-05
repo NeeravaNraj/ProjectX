@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bom6bb2bhqel5"]
 
 [ext_resource type="PackedScene" uid="uid://1o74ohavdton" path="res://creative/building_models/rectangle_housing_building.blend" id="1_jctf1"]
-[ext_resource type="Texture2D" uid="uid://buf0ow7d7m028" path="res://assets/models/50x80x40_generic_building/brick_albedo.png" id="2_o0g65"]
+[ext_resource type="Texture2D" uid="uid://buf0ow7d7m028" path="res://levels/level_2/assets/models/50x80x40_generic_building/brick_albedo.png" id="2_o0g65"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o0g65"]
 albedo_texture = ExtResource("2_o0g65")

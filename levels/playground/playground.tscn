@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3w3op1ca8scm"]
 
-[ext_resource type="Texture2D" uid="uid://r2tuqss83luh" path="res://assets/Skyboxes/kloppenheim_02_puresky_2k.hdr" id="1_peklk"]
+[ext_resource type="Texture2D" uid="uid://r2tuqss83luh" path="res://assets/skyboxes/kloppenheim_02_puresky_2k.hdr" id="1_peklk"]
 [ext_resource type="PackedScene" uid="uid://chnlwpgv4jjbn" path="res://components/character/player.tscn" id="2_6txw3"]
 [ext_resource type="PackedScene" uid="uid://cvfqnmwehnbkc" path="res://components/enemies/hook_enemy/hook_enemy.tscn" id="2_43xo0"]
 [ext_resource type="PackedScene" uid="uid://c7aau4proecem" path="res://components/enemies/melee/melee_enemy.tscn" id="3_k01ge"]

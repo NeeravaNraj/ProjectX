@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3yspxrkmod5x"]
 
-[ext_resource type="Texture2D" uid="uid://r2tuqss83luh" path="res://assets/Skyboxes/kloppenheim_02_puresky_2k.hdr" id="1_7068t"]
+[ext_resource type="Texture2D" uid="uid://r2tuqss83luh" path="res://assets/skyboxes/kloppenheim_02_puresky_2k.hdr" id="1_7068t"]
 [ext_resource type="PackedScene" uid="uid://chnlwpgv4jjbn" path="res://components/character/player.tscn" id="3_5kpj0"]
 [ext_resource type="PackedScene" uid="uid://d2d56jlo050gs" path="res://levels/level_1/alt_hq/alt_hq_model.tscn" id="3_e4p7v"]
 

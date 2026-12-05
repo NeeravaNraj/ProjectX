@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6hvakn1n8cak"]
 
 [ext_resource type="Script" uid="uid://p6i32s7o5h5g" path="res://components/level/concrete_surface/ConcreteSurface.cs" id="1_refvk"]
-[ext_resource type="Texture2D" uid="uid://3hiu3pa1d2b7" path="res://assets/textures/concrete/albedo.png" id="2_refvk"]
+[ext_resource type="Texture2D" uid="uid://3hiu3pa1d2b7" path="res://levels/level_2/assets/textures/concrete/albedo.png" id="2_refvk"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_eebw1"]
 noise_type = 2

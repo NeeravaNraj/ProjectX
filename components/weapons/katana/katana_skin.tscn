@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://07msekimmsd7"]
 
-[ext_resource type="Shader" uid="uid://bnasdtkikk6s0" path="res://assets/Shaders/Spatial/outline.gdshader" id="1_wa5wk"]
-[ext_resource type="Shader" uid="uid://dgc1gsd4y014p" path="res://assets/Shaders/Spatial/cel-shader-katana.gdshader" id="2_xv31u"]
+[ext_resource type="Shader" uid="uid://bnasdtkikk6s0" path="res://assets/shaders/spatial/outline.gdshader" id="1_wa5wk"]
+[ext_resource type="Shader" uid="uid://dgc1gsd4y014p" path="res://assets/shaders/spatial/cel-shader-cull-disabled.gdshader" id="2_xv31u"]
 [ext_resource type="Texture2D" uid="uid://cwp6r4y4lsqyo" path="res://components/weapons/katana/assets/cyberpunk_enigma_-_katana_1.png" id="3_7siop"]
 [ext_resource type="Texture2D" uid="uid://c2g2ut0tpmqts" path="res://components/weapons/katana/assets/cyberpunk_enigma_-_katana_0.jpg" id="4_k05ci"]
 [ext_resource type="Texture2D" uid="uid://1eh6e7apdjgv" path="res://components/weapons/katana/assets/cyberpunk_enigma_-_katana_2.jpg" id="5_hoap3"]

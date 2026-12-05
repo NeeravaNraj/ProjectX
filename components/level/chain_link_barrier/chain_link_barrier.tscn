@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhse3pj4mju1p"]
 
 [ext_resource type="Script" uid="uid://tna8dfas0sp4" path="res://components/level/chain_link_barrier/ChainLinkBarrier.cs" id="1_0qrs8"]
-[ext_resource type="Texture2D" uid="uid://dguph2jla3wpf" path="res://assets/textures/chain_link/albedo.png" id="2_g3xo5"]
+[ext_resource type="Texture2D" uid="uid://dguph2jla3wpf" path="res://levels/level_2/assets/textures/chain_link/albedo.png" id="2_g3xo5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eebw1"]
 transparency = 1
