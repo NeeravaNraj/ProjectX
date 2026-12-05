@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://bjnh2cfuqwx2s"]
+
+[ext_resource type="FontFile" uid="uid://ha0gtlagt00a" path="res://assets/fonts/Xolonium-Regular.ttf" id="1_nhnir"]
+
+[resource]
+default_font = ExtResource("1_nhnir")
+default_font_size = 16
