@@ -51,6 +51,7 @@ item=""
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true
+theme/custom="uid://bjnh2cfuqwx2s"
 
 [input]
 
