@@ -8,7 +8,7 @@ public partial class LootCrate : StaticBody3D {
 
 	public override void _Ready() {
 		_animationPlayer = GetNode<AnimationPlayer>("Model/AnimationPlayer");
-		_itemScene = GD.Load<PackedScene>("res://components/loot/items/primitives/item.tscn");
+		_itemScene = GD.Load<PackedScene>("res://components/loot/items/item.tscn");
 	}
 
 	public void Open() {
@@ -32,7 +32,6 @@ public partial class LootCrate : StaticBody3D {
 
 	private ItemDefinition GetItem() {
 		var registry = GetNode<LootRegistry>("/root/LootRegistryScene");
-		return registry.Pool.Common[4];
 		return registry.RollItem(LootRegistry.Rarity.Common);
 	}
 

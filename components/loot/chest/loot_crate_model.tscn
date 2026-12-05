@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://8ijmnpkx6f1w" path="res://components/loot/chest/assets/loot_crate.glb" id="1_kh8e8"]
 [ext_resource type="Material" uid="uid://crg2hjh6xb1dp" path="res://components/loot/chest/assets/loot_crate_cel.tres" id="2_lvi83"]
-[ext_resource type="Shader" uid="uid://bnasdtkikk6s0" path="res://assets/Shaders/Spatial/outline.gdshader" id="2_p06mi"]
-[ext_resource type="Shader" uid="uid://dgc1gsd4y014p" path="res://assets/Shaders/Spatial/cel-shader-katana.gdshader" id="2_tykfy"]
+[ext_resource type="Shader" uid="uid://bnasdtkikk6s0" path="res://assets/shaders/spatial/outline.gdshader" id="2_p06mi"]
+[ext_resource type="Shader" uid="uid://dgc1gsd4y014p" path="res://assets/shaders/spatial/cel-shader-cull-disabled.gdshader" id="2_tykfy"]
 [ext_resource type="Texture2D" uid="uid://vwlkb8gwiyd4" path="res://components/loot/chest/assets/loot_crate_Color.jpg" id="3_dwvyb"]
 [ext_resource type="Texture2D" uid="uid://ck61cja8h5cki" path="res://components/loot/chest/assets/loot_crate_Emissions.jpg" id="4_qhc3d"]
 [ext_resource type="Texture2D" uid="uid://ctb6yh77h3dee" path="res://components/loot/chest/assets/loot_crate_Metallic-Roughness.png" id="5_mtgp6"]

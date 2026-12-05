@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://ccx8pivgmec81"]
 
-[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://components/loot/items/primitives/ItemDefinition.cs" id="1_mlnsv"]
-[ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://components/loot/items/primitives/ItemStat.cs" id="2_u174c"]
+[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://resources/loot/ItemDefinition.cs" id="1_mlnsv"]
+[ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://resources/loot/ItemStat.cs" id="2_u174c"]
 [ext_resource type="PackedScene" uid="uid://bsrwusuypwm8a" path="res://components/loot/items/reserve_battery/reserve_battery.tscn" id="3_lj7r2"]
 
 [sub_resource type="Resource" id="Resource_h8y3l"]

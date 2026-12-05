@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://crg2hjh6xb1dp"]
 
-[ext_resource type="Shader" uid="uid://bnasdtkikk6s0" path="res://assets/Shaders/Spatial/outline.gdshader" id="1_pnq85"]
-[ext_resource type="Shader" uid="uid://dgc1gsd4y014p" path="res://assets/Shaders/Spatial/cel-shader-katana.gdshader" id="2_0rbd8"]
+[ext_resource type="Shader" uid="uid://bnasdtkikk6s0" path="res://assets/shaders/spatial/outline.gdshader" id="1_pnq85"]
+[ext_resource type="Shader" uid="uid://dgc1gsd4y014p" path="res://assets/shaders/spatial/cel-shader-cull-disabled.gdshader" id="1_qb1wr"]
 [ext_resource type="Texture2D" uid="uid://ckoeom1mfyes4" path="res://components/loot/chest/assets/loot_crate_Metal009_1K-JPG_Color.jpg" id="3_asdly"]
 [ext_resource type="Texture2D" uid="uid://vwlkb8gwiyd4" path="res://components/loot/chest/assets/loot_crate_Color.jpg" id="4_5b5e5"]
 [ext_resource type="Texture2D" uid="uid://ck61cja8h5cki" path="res://components/loot/chest/assets/loot_crate_Emissions.jpg" id="5_vrgo5"]
@@ -15,7 +15,7 @@ shader = ExtResource("1_pnq85")
 [resource]
 render_priority = 0
 next_pass = SubResource("ShaderMaterial_iyjjl")
-shader = ExtResource("2_0rbd8")
+shader = ExtResource("1_qb1wr")
 shader_parameter/emission = Color(0, 0, 0, 1)
 shader_parameter/emission_energy = 1.0
 shader_parameter/emission_texture = ExtResource("5_vrgo5")

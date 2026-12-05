@@ -39,8 +39,11 @@ public partial class Item : RigidBody3D {
 		_groundDetector.AddExceptionRid(CrateId);
 		var material = (ShaderMaterial)_halo.MaterialOverride.Duplicate();
 		_halo.MaterialOverride = material;
-		material.SetShaderParameter("intensity", 2.0f);
-		material.SetShaderParameter("glow_color", RarityColor[ItemDef.Rarity]);
+		var color = RarityColor[ItemDef.Rarity];
+		color.A = 0.5f;
+
+		material.SetShaderParameter("intensity", 1.0f);
+		material.SetShaderParameter("glow_color", color);
 
 		Node scene = ItemDef.ViewScene.Instantiate();
 		AddChild(scene);

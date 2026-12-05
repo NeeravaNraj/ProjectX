@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://b0sr2ua1co37"]
 
-[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://components/loot/items/primitives/ItemDefinition.cs" id="1_c084r"]
-[ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://components/loot/items/primitives/ItemStat.cs" id="2_2br8v"]
+[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://resources/loot/ItemDefinition.cs" id="1_c084r"]
+[ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://resources/loot/ItemStat.cs" id="2_2br8v"]
 [ext_resource type="PackedScene" uid="uid://gy5qparnnoat" path="res://components/loot/items/viper_venom/viper_venom.tscn" id="3_2br8v"]
 
 [sub_resource type="Resource" id="Resource_yrb8w"]

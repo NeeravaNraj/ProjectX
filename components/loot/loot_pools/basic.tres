@@ -1,7 +1,7 @@
 [gd_resource type="Resource" format=3 uid="uid://dyfgxi6v4pa8c"]
 
-[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://components/loot/items/primitives/ItemDefinition.cs" id="1_vvavv"]
-[ext_resource type="Script" uid="uid://cvso06tssmate" path="res://components/loot/LootPool.cs" id="2_3ut5j"]
+[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://resources/loot/ItemDefinition.cs" id="1_vvavv"]
+[ext_resource type="Script" uid="uid://cvso06tssmate" path="res://resources/loot/LootPool.cs" id="2_3ut5j"]
 [ext_resource type="Resource" uid="uid://b0sr2ua1co37" path="res://components/loot/items/viper_venom/viper_venom.tres" id="2_ldl3p"]
 [ext_resource type="Resource" uid="uid://dd24d82a8ndqn" path="res://components/loot/items/motor_greaves/motor_greaves.tres" id="3_uukce"]
 [ext_resource type="Resource" uid="uid://ccx8pivgmec81" path="res://components/loot/items/reserve_battery/reserve_battery.tres" id="4_vq6ca"]

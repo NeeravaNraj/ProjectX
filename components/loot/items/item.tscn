@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://drn5wuhhnrnuc"]
+
+[ext_resource type="Script" uid="uid://d34xbbsx5yo4m" path="res://components/loot/items/Item.cs" id="1_1iboi"]
+[ext_resource type="Shader" uid="uid://dtsyetefqsnro" path="res://components/loot/items/item.gdshader" id="4_bgy4k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bgy4k"]
+render_priority = 0
+shader = ExtResource("4_bgy4k")
+shader_parameter/glow_color = Color(0, 0.8, 1, 0.47058824)
+shader_parameter/intensity = 0.5
+shader_parameter/falloff = 1.5
+shader_parameter/depth_offset = 0.2
+
+[sub_resource type="QuadMesh" id="QuadMesh_0d0jn"]
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0d0jn"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="Item" type="RigidBody3D" unique_id=430174246 groups=["item"]]
+collision_layer = 2
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_1iboi")
+
+[node name="Halo" type="MeshInstance3D" parent="." unique_id=553772884]
+material_override = SubResource("ShaderMaterial_bgy4k")
+mesh = SubResource("QuadMesh_0d0jn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=147663700]
+shape = SubResource("BoxShape3D_0d0jn")
+
+[node name="GroundDetector" type="RayCast3D" parent="." unique_id=2119980087]
+target_position = Vector3(0, -0.5, 0)

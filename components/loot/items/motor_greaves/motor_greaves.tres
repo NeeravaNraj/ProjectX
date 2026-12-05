@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://dd24d82a8ndqn"]
 
-[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://components/loot/items/primitives/ItemDefinition.cs" id="1_7kub5"]
-[ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://components/loot/items/primitives/ItemStat.cs" id="2_kvwqj"]
+[ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://resources/loot/ItemDefinition.cs" id="1_7kub5"]
+[ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://resources/loot/ItemStat.cs" id="2_kvwqj"]
 [ext_resource type="PackedScene" uid="uid://b66l6dqafuqhj" path="res://components/loot/items/motor_greaves/motor_greaves.tscn" id="3_kvwqj"]
 
 [sub_resource type="Resource" id="Resource_v8ulu"]
