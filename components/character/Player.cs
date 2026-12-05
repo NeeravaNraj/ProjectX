@@ -169,7 +169,6 @@ public partial class Player : CharacterBody3D {
 			lootCrate.Open();
 			return;
 		} else if (target is Item item) {
-			GD.Print("PICKUP TRY");
 			Inventory.Pickup(item.ItemDef);
 			item.QueueFree();
 			return;

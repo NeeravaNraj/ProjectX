@@ -10,7 +10,7 @@ public partial class LootCrate : StaticBody3D {
 		_animationPlayer = GetNode<AnimationPlayer>("Model/AnimationPlayer");
 		_itemScene = GD.Load<PackedScene>("res://components/loot/items/item.tscn");
 	}
-
+	
 	public void Open() {
 		if (_opened) {
 			return;
@@ -19,6 +19,10 @@ public partial class LootCrate : StaticBody3D {
 		_opened = true;
 		LaunchItem();
 		_animationPlayer.Play("OpenChest");
+	}
+
+	public bool IsOpen() {
+		return _opened;
 	}
 
 	private void LaunchItem() {

@@ -6,8 +6,15 @@ public partial class InteractionDetector : Area3D {
 
 	[Signal]
 	public delegate void CanInteractEventHandler(Node3D body);
-	
-	public override void _Ready() {
+
+	private Node3D _body;
+	public Node3D Body {
+		get => _body;
+		set {
+			if (_body != null) _body.TreeExited -= OnBodyTreeExit;
+			_body = value;
+			if (_body != null) _body.TreeExited += OnBodyTreeExit;
+		}
 	}
 	
 	public Node3D GetNearestInteractable() {
@@ -23,8 +30,8 @@ public partial class InteractionDetector : Area3D {
 				nearestBody = body;
 			}
 		}
-		
-		return nearestBody;	
+		Body = nearestBody;
+		return nearestBody;
 	}
 	
 	public void OnBodyEntered(Node3D _)	{
@@ -35,5 +42,10 @@ public partial class InteractionDetector : Area3D {
 	public void OnBodyLeave(Node3D _) {
 		var body = GetNearestInteractable();
 		EmitSignal(SignalName.CanInteract, body);
+	}
+	
+	private void OnBodyTreeExit() {
+		Body = null;
+		EmitSignal(SignalName.CanInteract, Body);
 	}
 }

@@ -39,7 +39,11 @@ public partial class InteractPrompt : Panel {
 		} 
 		
 		if (node.IsInGroup("loot_crate")) {
-			RenderWithMessage(Message.InteractChest);
+			if (((LootCrate)node).IsOpen()) {
+				HideMessage();
+			} else {
+				RenderWithMessage(Message.InteractChest);
+			}
 		} else if (node.IsInGroup("item")) {
 			RenderWithMessage(Message.InteractItem);
 		} else {
