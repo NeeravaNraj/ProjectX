@@ -7,11 +7,15 @@ public partial class ReactiveValue<T> : Reactive {
 		get => _value;
 		set {
 			_value = value;
-			EmitSignal(SignalName.ReactiveChanged, this);
+			EmitSignal(SignalName.Changed, this);
 		}
 	}
 
 	public ReactiveValue() {
+	}
+
+	public ReactiveValue(Reactive owner) {
+		Owner = owner;
 	}
 
 	public ReactiveValue(T initialValue, Reactive initialOwner = null) : base(initialOwner) {

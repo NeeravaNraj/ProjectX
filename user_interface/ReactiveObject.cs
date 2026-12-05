@@ -8,13 +8,13 @@ public partial class ReactiveObject : Reactive {
 		get => _value;
 		set {
 			if (_value is Reactive oldReactive) {
-				oldReactive.ReactiveChanged -= Propagate;
+				oldReactive.Changed -= Propagate;
 			}
 			_value = value;
 			if (_value is Reactive newReactive) {
-				newReactive.ReactiveChanged += Propagate;
+				newReactive.Changed += Propagate;
 			}
-			EmitSignal(SignalName.ReactiveChanged, this);
+			EmitSignal(SignalName.Changed, this);
 		}
 	}
 

@@ -3,7 +3,7 @@ using Godot;
 [GlobalClass]
 public partial class Reactive : Resource {
 	[Signal]
-	public delegate void ReactiveChangedEventHandler(Reactive reactive);
+	public delegate void ChangedEventHandler(Reactive reactive);
 
 	private Reactive _owner;
 
@@ -11,11 +11,11 @@ public partial class Reactive : Resource {
 		get => _owner;
 		set {
 			if (_owner != null) {
-				ReactiveChanged -= _owner.Propagate;
+				Changed -= _owner.Propagate;
 			}
 			_owner = value;
 			if (_owner != null) {
-				ReactiveChanged += _owner.Propagate;
+				Changed += _owner.Propagate;
 			}
 		}
 	}
@@ -28,10 +28,10 @@ public partial class Reactive : Resource {
 	}
 
 	public void Propagate(Reactive _reactive = null) {
-		EmitSignal(SignalName.ReactiveChanged, this);
+		EmitSignal(SignalName.Changed, this);
 	}
 
 	public void ManuallyEmit() {
-		EmitSignal(SignalName.ReactiveChanged, this);
+		EmitSignal(SignalName.Changed, this);
 	}
 }
