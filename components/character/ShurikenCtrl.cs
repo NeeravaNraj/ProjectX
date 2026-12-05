@@ -64,6 +64,7 @@ public partial class ShurikenCtrl : Node3D {
 			return;
 		}
 
+		_currentShuriken = null;
 		_shurikenTimer.Stop();
 		shuriken.QueueFree();
 	}
