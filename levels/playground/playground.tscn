@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://byhfikvved7cc" path="res://levels/level_utils/jump_pad/jump_pad.tscn" id="5_1fyqe"]
 [ext_resource type="PackedScene" uid="uid://fc3g1j3u18fd" path="res://components/enemies/target_dummy/target_dummy.tscn" id="6_1fhyh"]
 [ext_resource type="PackedScene" uid="uid://di3ugt2wmnqlq" path="res://components/loot/chest/loot_crate.tscn" id="7_w4tve"]
+[ext_resource type="PackedScene" uid="uid://cjk8sauqxur5r" path="res://components/grapplepoint/grapple_point.tscn" id="8_8v5es"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_6txw3"]
 panorama = ExtResource("1_peklk")
@@ -168,3 +169,6 @@ transform = Transform3D(0.2494238, 0, 0.9683944, 0, 1, 0, -0.9683944, 0, 0.24942
 
 [node name="LootCrate5" parent="." unique_id=1264925900 instance=ExtResource("7_w4tve")]
 transform = Transform3D(0.015486345, 0, 0.9998802, 0, 1, 0, -0.9998802, 0, 0.015486345, -1.0105968, 0.99999976, -4.692374)
+
+[node name="GrapplePoint" parent="." unique_id=1641084151 instance=ExtResource("8_8v5es")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 17.704678, 10, 0)

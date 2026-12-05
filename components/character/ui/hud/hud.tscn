@@ -16,12 +16,12 @@ mouse_filter = 2
 script = ExtResource("1_d0tp5")
 
 [node name="Reticle" parent="." unique_id=323522998 instance=ExtResource("2_ryp1g")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 
 [node name="TopHalf" type="Control" parent="." unique_id=2036076502]
 layout_mode = 1
