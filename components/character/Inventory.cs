@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using Godot.Collections;
+using System.Collections.Generic;
 
 [GlobalClass]
 public partial class Inventory : Node {
@@ -83,7 +84,7 @@ public partial class Inventory : Node {
 	}
 
 	private void AddModifiers(ItemDefinition itemDef) {
-		var modifiers = new Array<StatModifier>();
+		List<StatModifier> modifiers = [];
 
 		foreach (ItemStat stat in itemDef.Stats) {
 			var mod = new StatModifier(
