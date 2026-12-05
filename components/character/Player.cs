@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using Godot.Collections;
+using Microsoft.VisualBasic;
 using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
@@ -29,7 +30,7 @@ public partial class Player : CharacterBody3D {
 	public HealthComponent Health;
 	public StatsComponent Stats;
 	public VelocityComponent VelocityComponent;
-	public Area3D InteractionDetector;
+	public InteractionDetector InteractionDetector;
 
 	public Vector3 SpawnPoint = Vector3.Zero;
 	public PhysicsDirectSpaceState3D SpaceState;
@@ -109,7 +110,7 @@ public partial class Player : CharacterBody3D {
 		WeaponCtrl = GetNode<WeaponCtrl>("WeaponCtrl");
 		PlayerHudUi = GetNode<PlayerUiHud>("PlayerHudUI");
 
-		InteractionDetector = GetNode<Area3D>("%InteractionDetector");
+		InteractionDetector = GetNode<InteractionDetector>("%InteractionDetector");
 
 		SpaceState = GetWorld3D().DirectSpaceState;
 		SpawnPoint = GlobalPosition;
@@ -162,19 +163,16 @@ public partial class Player : CharacterBody3D {
 	}
 
 	private void Interact() {
-		var targets = new List<Node3D>();
-		foreach (Node3D target in targets) {
-			if (target is LootCrate lootCrate) {
-				lootCrate.Open();
-				return;
-			}
+		Node3D target = InteractionDetector.GetNearestInteractable();
 
-			if (target is Item item) {
-				GD.Print("PICKUP TRY");
-				Inventory.Pickup(item.ItemDef);
-				item.QueueFree();
-				return;
-			}
+		if (target is LootCrate lootCrate) {
+			lootCrate.Open();
+			return;
+		} else if (target is Item item) {
+			GD.Print("PICKUP TRY");
+			Inventory.Pickup(item.ItemDef);
+			item.QueueFree();
+			return;
 		}
 
 		TryGrapple();

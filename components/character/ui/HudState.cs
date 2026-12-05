@@ -11,7 +11,7 @@ public partial class HudState : Reactive {
  	public ReactiveValue<float> Momentum;
  	public ReactiveValue<float> MaxMomentum;
 
-    public ReactiveValue<string> LookingAt;	
+    public ReactiveValue<Node3D> Interactable;	
 	
 	public HudState() {
 		Health = new ReactiveValue<float>(this);
@@ -23,6 +23,6 @@ public partial class HudState : Reactive {
 		Momentum = new ReactiveValue<float>(this);
 		MaxMomentum = new ReactiveValue<float>(this);
 		
-		LookingAt = new ReactiveValue<string>(this);
+		Interactable = new ReactiveValue<Node3D>(this);
 	}
 }

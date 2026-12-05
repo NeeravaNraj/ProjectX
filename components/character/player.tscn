@@ -67,7 +67,7 @@ shader_parameter/depth_cutoff_radius = 0.1
 size = Vector2(2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0d0jn"]
-size = Vector3(2, 1, 2)
+size = Vector3(2, 1.5, 2)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_pgqh4"]
 radius = 0.3
@@ -445,7 +445,7 @@ script = ExtResource("38_662td")
 Player = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CameraPivot/InteractionDetector" unique_id=125362518]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14199913, -0.29491806)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24188876, -0.29491806)
 shape = SubResource("BoxShape3D_0d0jn")
 
 [node name="Model" type="Node3D" parent="." unique_id=247778809]
@@ -497,3 +497,4 @@ Player = NodePath("..")
 [connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Grappling/GrappleTimer" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrappleTimerTimeout"]
 [connection signal="timeout" from="States/StateActors/MovementState/Skills/DashingState/DashTimer" to="States/StateActors/MovementState/Skills/DashingState" method="OnDashTimerTimeout"]
 [connection signal="body_entered" from="CameraPivot/InteractionDetector" to="CameraPivot/InteractionDetector" method="OnBodyEntered"]
+[connection signal="body_exited" from="CameraPivot/InteractionDetector" to="CameraPivot/InteractionDetector" method="OnBodyLeave"]

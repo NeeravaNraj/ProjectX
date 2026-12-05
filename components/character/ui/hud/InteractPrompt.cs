@@ -18,11 +18,33 @@ public partial class InteractPrompt : Panel {
 		""",
 	};
 	
+	public HudState State;
+	
 	public RichTextLabel Label;
 	
 	public override void _Ready() {
 		Label = GetNode<RichTextLabel>("MarginContainer/RichTextLabel");
+		State = GetNode<Hud>("../../").State;
+		
+		State.Interactable.Changed += OnInteractableChange;
 		HideMessage();
+	}
+	
+	public void OnInteractableChange(Reactive r) {
+		Node3D node = ((ReactiveValue<Node3D>)r).Value;
+
+		if (node == null) {
+			HideMessage();
+			return;
+		} 
+		
+		if (node.IsInGroup("loot_crate")) {
+			RenderWithMessage(Message.InteractChest);
+		} else if (node.IsInGroup("item")) {
+			RenderWithMessage(Message.InteractItem);
+		} else {
+			HideMessage();
+		}
 	}
 	
 	public void RenderWithMessage(Message message) {

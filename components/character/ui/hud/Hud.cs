@@ -21,6 +21,7 @@ public partial class Hud : Control {
 		var health = Player.GetNode<HealthComponent>("Stats/Health");
 		var energy = Player.GetNode<GrowingStatComponent>("Stats/Energy");
 		var momentum = Player.GetNode<GrowingStatComponent>("Stats/Momentum");
+		var interactionDetector = Player.GetNode<InteractionDetector>("%InteractionDetector");
 		
 		State.Health.Value = health.Health;
 		State.MaxHealth.Value = health.MaxHealth;
@@ -31,7 +32,7 @@ public partial class Hud : Control {
 		State.Momentum.Value = momentum.Value;
 		State.MaxMomentum.Value = momentum.MaxValue;
 		
-		State.LookingAt = null;
+		State.Interactable.Value = null;
 		
 		health.Changed += (v) => State.Health.Value = v;
 		health.MaxChanged += (v) => State.MaxHealth.Value = v;
@@ -41,5 +42,6 @@ public partial class Hud : Control {
 
 		momentum.Changed += (v, _) => State.Momentum.Value = v;
 		momentum.MaxChanged += (v, _) => State.MaxMomentum.Value = v;
+		interactionDetector.CanInteract += (v) => State.Interactable.Value = v;
 	}
 }
