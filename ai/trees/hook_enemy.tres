@@ -1,14 +1,14 @@
 [gd_resource type="BehaviorTree" format=3 uid="uid://ce4e11d1rbrvo"]
 
-[ext_resource type="Script" uid="uid://bbdhcdos41wma" path="res://ai/tasks/utils/LoadFromAgent.cs" id="1_x723u"]
-[ext_resource type="Script" uid="uid://b71df37wsa83q" path="res://ai/tasks/enemy/PlayerVisible.cs" id="2_aq7pw"]
-[ext_resource type="Script" uid="uid://cks7o82h6gnda" path="res://ai/tasks/enemy/FaceTarget.cs" id="3_4dcra"]
-[ext_resource type="Script" uid="uid://b21qnrov3376j" path="res://ai/tasks/enemy/CanAttackPlayer.cs" id="4_pyq1p"]
-[ext_resource type="Script" uid="uid://cxv6jh4w867tb" path="res://ai/tasks/enemy/GetAllyPosition.cs" id="5_aq7pw"]
-[ext_resource type="Script" uid="uid://670s4u4oj354" path="res://ai/tasks/enemy/MoveTowards.cs" id="5_q2uvi"]
-[ext_resource type="Script" uid="uid://ckonspyqghkmu" path="res://ai/tasks/enemy/FaceMovementDirection.cs" id="6_a45mi"]
-[ext_resource type="Script" uid="uid://d2kum2pxllpoc" path="res://ai/tasks/enemy/PerformAttack.cs" id="7_03kng"]
-[ext_resource type="Script" uid="uid://cyg7xsstusuv6" path="res://ai/tasks/utils/CooldownVar.cs" id="8_kx5fn"]
+[ext_resource type="Script" uid="uid://co5ocnmgtb4v4" path="res://ai/tasks/utils/load_from_agent.gd" id="1_x723u"]
+[ext_resource type="Script" uid="uid://capgrsyoir8q" path="res://ai/tasks/enemy/player_visible.gd" id="2_aq7pw"]
+[ext_resource type="Script" uid="uid://biwxtdllai18s" path="res://ai/tasks/enemy/face_target.gd" id="3_4dcra"]
+[ext_resource type="Script" uid="uid://llhrdjaemfus" path="res://ai/tasks/enemy/can_attack_player.gd" id="4_pyq1p"]
+[ext_resource type="Script" uid="uid://dp65jff822fph" path="res://ai/tasks/enemy/get_ally_position.gd" id="5_aq7pw"]
+[ext_resource type="Script" uid="uid://brkfwj1wsvrlj" path="res://ai/tasks/enemy/move_towards.gd" id="5_q2uvi"]
+[ext_resource type="Script" uid="uid://bqrw5173gxuib" path="res://ai/tasks/enemy/face_movement_direction.gd" id="6_a45mi"]
+[ext_resource type="Script" uid="uid://budwdut64vocb" path="res://ai/tasks/enemy/perform_attack.gd" id="7_03kng"]
+[ext_resource type="Script" uid="uid://csoxeuhv4wdwp" path="res://ai/tasks/utils/cooldown_var.gd" id="8_kx5fn"]
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_mtsly"]
 var/min_distance_from_target/name = &"min_distance_from_target"
@@ -29,23 +29,23 @@ var/attack_speed/hint_string = ""
 
 [sub_resource type="BTAction" id="BTAction_a45mi"]
 script = ExtResource("1_x723u")
-PropertyPath = "CanMove"
-TargetVarName = &"can_move"
+property_path = "CanMove"
+target_var_name = &"can_move"
 
 [sub_resource type="BTAction" id="BTAction_p37va"]
 script = ExtResource("1_x723u")
-PropertyPath = "Stats:MoveSpeed"
-TargetVarName = &"move_speed"
+property_path = "Stats:MoveSpeed"
+target_var_name = &"move_speed"
 
 [sub_resource type="BTAction" id="BTAction_3wja6"]
 script = ExtResource("1_x723u")
-PropertyPath = "Stats:AttackSpeed"
-TargetVarName = &"attack_speed"
+property_path = "Stats:AttackSpeed"
+target_var_name = &"attack_speed"
 
 [sub_resource type="BTAction" id="BTAction_uf583"]
 script = ExtResource("1_x723u")
-PropertyPath = "Stats:MinDistanceFromTarget"
-TargetVarName = &"min_distance_from_target"
+property_path = "Stats:MinDistanceFromTarget"
+target_var_name = &"min_distance_from_target"
 
 [sub_resource type="BTSequence" id="BTSequence_x723u"]
 children = [SubResource("BTAction_a45mi"), SubResource("BTAction_p37va"), SubResource("BTAction_3wja6"), SubResource("BTAction_uf583")]
@@ -72,14 +72,14 @@ result_var = &"player_distance"
 
 [sub_resource type="BTAction" id="BTAction_aq7pw"]
 script = ExtResource("1_x723u")
-PropertyPath = "Player:global_position"
-TargetVarName = &"target_position"
-LoadOnTick = true
+property_path = "Player:global_position"
+target_var_name = &"target_position"
+load_on_tick = true
 
 [sub_resource type="BTAction" id="BTAction_q2uvi"]
 script = ExtResource("1_x723u")
-PropertyPath = "CanMove"
-TargetVarName = &"can_move"
+property_path = "CanMove"
+target_var_name = &"can_move"
 
 [sub_resource type="BBVariant" id="BBVariant_aq7pw"]
 type = 1
@@ -102,7 +102,7 @@ value = SubResource("BBVariant_sedhh")
 
 [sub_resource type="BTCondition" id="BTCondition_ak7hp"]
 script = ExtResource("4_pyq1p")
-Invert = true
+invert = true
 
 [sub_resource type="BTFail" id="BTFail_aq7pw"]
 
@@ -118,7 +118,6 @@ script = ExtResource("5_aq7pw")
 
 [sub_resource type="BTAction" id="BTAction_pyq1p"]
 script = ExtResource("5_q2uvi")
-_speed = 1.0
 
 [sub_resource type="BTTimeLimit" id="BTTimeLimit_q2uvi"]
 time_limit = 2.0
@@ -134,13 +133,12 @@ children = [SubResource("BTAction_4dcra"), SubResource("BTDecorator_a45mi")]
 
 [sub_resource type="BTAction" id="BTAction_kx5fn"]
 script = ExtResource("1_x723u")
-PropertyPath = "Player:global_position"
-TargetVarName = &"target_position"
-LoadOnTick = true
+property_path = "Player:global_position"
+target_var_name = &"target_position"
+load_on_tick = true
 
 [sub_resource type="BTAction" id="BTAction_03kng"]
 script = ExtResource("5_q2uvi")
-_speed = 1.0
 
 [sub_resource type="BTTimeLimit" id="BTTimeLimit_yvwfd"]
 time_limit = 1.0
@@ -174,9 +172,7 @@ children = [SubResource("BTAction_4qrh5")]
 [sub_resource type="BTDecorator" id="BTDecorator_vh06a"]
 children = [SubResource("BTSequence_pyq1p")]
 script = ExtResource("8_kx5fn")
-DurationVar = &"attack_speed"
-_duration = 0.0
-_running = false
+duration_var = &"attack_speed"
 
 [sub_resource type="BTDecorator" id="BTDecorator_aq7pw"]
 children = [SubResource("BTDecorator_vh06a")]
