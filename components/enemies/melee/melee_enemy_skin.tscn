@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gkw08tdyubg1"]
 
-[ext_resource type="PackedScene" uid="uid://da6gxvi40ueab" path="res://assets/mannequin.glb" id="1_tbua7"]
+[ext_resource type="PackedScene" uid="uid://da6gxvi40ueab" path="res://components/enemies/melee/assets/mannequin.glb" id="1_tbua7"]
 [ext_resource type="Script" uid="uid://cbixm3btrhmv6" path="res://components/enemies/melee/MeleeEnemySkin.cs" id="2_6wubo"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_6wubo"]

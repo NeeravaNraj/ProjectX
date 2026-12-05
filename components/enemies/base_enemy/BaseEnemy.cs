@@ -42,7 +42,11 @@ public partial class BaseEnemy : CharacterBody3D {
 	}
 
 	public bool CanAttackPlayer() {
-		return GetPlayerDistance() < Stats.GetBaseValue(StatIdent.AttackRange);
+		return GetPlayerDistance() < GetAttackRange();
+	}
+
+	public float GetAttackRange() {
+		return Stats.GetBaseValue(StatIdent.AttackRange);
 	}
 	
 	public DamagePacket GetPacket() {
