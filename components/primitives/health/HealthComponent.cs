@@ -17,16 +17,16 @@ public partial class HealthComponent : Node {
 	private float _healTick = 0.35f;
 
 	[Signal]
-	public delegate void MaxChangedEventHandler(int max);
+	public delegate void MaxChangedEventHandler(float max);
 
 	[Signal]
-	public delegate void ChangedEventHandler(int health);
+	public delegate void ChangedEventHandler(float health);
 
 	[Signal]
-	public delegate void HealedEventHandler(int amount);
+	public delegate void HealedEventHandler(float amount);
 
 	[Signal]
-	public delegate void DamagedEventHandler(int amount);
+	public delegate void DamagedEventHandler(float amount);
 
 	[Signal]
 	public delegate void DeathEventHandler();

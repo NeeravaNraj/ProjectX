@@ -1,5 +1,7 @@
-using System;
 using Godot;
+using System;
+
+using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class GrowingStatComponent : Node {
@@ -20,7 +22,7 @@ public partial class GrowingStatComponent : Node {
 	public StatsComponent Stats;
 
 	[Export]
-	public StatsComponent.StatIdent StatId;
+	public StatIdent MaxStatId;
 
 	[ExportCategory("Auto growth")]
 	[Export]
@@ -39,7 +41,10 @@ public partial class GrowingStatComponent : Node {
 	public bool AllowGrowth = true;
 
 	[Signal]
-	public delegate void StatValueChangedEventHandler(float delta);
+	public delegate void ChangedEventHandler(float current, float delta);
+
+	[Signal]
+	public delegate void MaxChangedEventHandler(float current, float delta);
 
 	[Signal]
 	public delegate void ReachedMaxEventHandler(float value);
@@ -53,13 +58,8 @@ public partial class GrowingStatComponent : Node {
 	public void UpdateValue(float delta) {
 		float previous = Value;
 
-		float maxValue = MaxValue;
-		if (PullMaxFromStats) {
-			maxValue = Stats.GetComputedStat(StatId);
-		}
-
-		Value = Mathf.Clamp(Value + delta, MinValue, maxValue);
-		EmitSignal(SignalName.StatValueChanged, Value - previous);
+		Value = Mathf.Clamp(Value + delta, MinValue, MaxValue);
+		EmitSignal(SignalName.Changed, Value, Value - previous);
 
 		if (Value == MaxValue) {
 			EmitSignal(SignalName.ReachedMax, Value);
@@ -83,6 +83,8 @@ public partial class GrowingStatComponent : Node {
 
 		_growthTimer.WaitTime = GrowthTickDelay;
 		_growthTimer.Timeout += OnGrowth;
+		
+		MaxValue = Stats.GetComputedStat(MaxStatId);
 
 		if (PullMaxFromStats && Stats == null) {
 			throw new InvalidOperationException("stats is required when pull_max_from_stats is true");
@@ -96,5 +98,12 @@ public partial class GrowingStatComponent : Node {
 	private void OnGrowth() {
 		if (!AllowGrowth) return;
 		UpdateValue(GrowthRate + GrowthRateModifier);
+	}
+	
+	private void OnMaxChanged(StatIdent statId) {
+		if (statId != MaxStatId) return;
+		float previous = MaxValue;
+		MaxValue = Stats.GetComputedStat(MaxStatId);
+		EmitSignal(SignalName.MaxChanged, MaxValue, MaxValue - previous);
 	}
 }

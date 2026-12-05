@@ -123,6 +123,15 @@ public partial class StatsComponent : Node {
 		return Stats[statId].Value;
 	}
 
+	public float GetBaseValueByName(string name) {
+		if (!Enum.TryParse(name, out StatIdent statId)) {
+			GD.PushError($"Unknown stat name '{name}'");
+			return 0f;
+		}
+
+		return GetBaseValue(statId);
+	}
+
 	public void SetBaseStatValue(StatIdent statId, float value) {
 		Stats[statId].Value = value;
 		EmitSignal(SignalName.StatChanged, (int)statId);

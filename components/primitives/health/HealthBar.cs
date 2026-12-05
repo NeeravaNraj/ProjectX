@@ -21,7 +21,7 @@ public partial class HealthBar : Node3D {
 		HealthComponent.Changed += OnHealthChange;
 	}
 
-	public void OnHealthChange(int health) {
-		_progressBar.Value = health;
+	public void OnHealthChange(float health) {
+		_progressBar.Value = Mathf.Floor(health);
 	}
 }
