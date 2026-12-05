@@ -136,7 +136,7 @@ Stats = NodePath("../StatsComponent")
 MaxStatId = 2
 AutoGrow = true
 GrowthTickDelay = 0.25
-GrowthRate = 0.2
+GrowthRateStatId = 5
 
 [node name="Momentum" parent="Stats" unique_id=2110160468 node_paths=PackedStringArray("Stats") instance=ExtResource("34_gof3c")]
 MaxValue = 5.0
@@ -145,6 +145,7 @@ Stats = NodePath("../StatsComponent")
 MaxStatId = 3
 AutoGrow = true
 GrowthTickDelay = 0.15
+GrowthRateStatId = 6
 
 [node name="StatsComponent" type="Node" parent="Stats" unique_id=431960314]
 unique_name_in_owner = true
@@ -481,11 +482,13 @@ Player = NodePath("..")
 [connection signal="state_exited" from="States/StateChart/Root/Movement/Grounded/Idle" to="States/StateActors/MovementState/GroundedState/IdleState" method="OnIdleStateExited"]
 [connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Idle" to="States/StateActors/MovementState/GroundedState/IdleState" method="OnIdleStatePhysicsProcessing"]
 [connection signal="state_entered" from="States/StateChart/Root/Movement/Grounded/Moving" to="States/StateActors/MovementState/GroundedState/MovingState" method="OnMovingStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Movement/Grounded/Moving" to="States/StateActors/MovementState/GroundedState/MovingState" method="OnMovingStateExited"]
 [connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Moving" to="States/StateActors/MovementState/GroundedState/MovingState" method="OnMovingStatePhysicsProcessing"]
 [connection signal="state_entered" from="States/StateChart/Root/Movement/Grounded/Moving/Sprinting" to="States/StateActors/MovementState/GroundedState/MovingState/SprintingState" method="OnSprintingStateEntered"]
 [connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded/Moving/Sprinting" to="States/StateActors/MovementState/GroundedState/MovingState/SprintingState" method="OnSprintingStatePhysicsProcessing"]
 [connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Airborne" to="States/StateActors/MovementState/AirborneState" method="OnAirborneStatePhysicsProcessing"]
 [connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Falling" to="States/StateActors/MovementState/AirborneState/Falling" method="OnFallingStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Falling" to="States/StateActors/MovementState/AirborneState/Falling" method="OnFallingStateExited"]
 [connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Jumping" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpingStateEntered"]
 [connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Jumping" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpingStateExited"]
 [connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Grappling" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrapplingStateEntered"]

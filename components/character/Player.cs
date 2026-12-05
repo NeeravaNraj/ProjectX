@@ -35,6 +35,7 @@ public partial class Player : CharacterBody3D {
 	public Vector3 SpawnPoint = Vector3.Zero;
 	public PhysicsDirectSpaceState3D SpaceState;
 
+	public bool BoostEnabled = false;
 	private uint _interactableMask;
 
 	[Signal]
@@ -122,9 +123,12 @@ public partial class Player : CharacterBody3D {
 
 	public override void _PhysicsProcess(double delta) {
 		DebugTracker debugTracker = PlayerHudUi.DebugTracker;
+		var egr = Stats.GetComputedStat(StatIdent.EnergyGrowthRate);
+		var mgr = Stats.GetComputedStat(StatIdent.MomentumGrowthRate);
 		debugTracker.Track("Energy", StatEnergy.Value);
 		debugTracker.Track("Latent momentum", StatMomentum.Value);
-		debugTracker.Track("Velocity", Velocity);
+		debugTracker.Track("EnergyGrowthRate", egr);
+		debugTracker.Track("MomentumGrowthRate", mgr);
 		debugTracker.Track("Deceleration", VelocityComponent.DecelerationCoef);
 
 		VelocityComponent.SetSpeedModifier(StatEnergy.Value * 0.5f);
@@ -185,8 +189,8 @@ public partial class Player : CharacterBody3D {
 
 		if (data.VariantType == Variant.Type.Nil) {
 			data = GrappleDetector.GetClosestGrapplePoint();
-			overrideMax = Stats.GetBaseValue(StatsComponent.StatIdent.MaxGrappleSpeed);
-			overrideMin = Stats.GetBaseValue(StatsComponent.StatIdent.MinGrappleSpeed);
+			overrideMax = Stats.GetBaseValue(StatIdent.MaxGrappleSpeed);
+			overrideMin = Stats.GetBaseValue(StatIdent.MinGrappleSpeed);
 		}
 
 		if (data.VariantType == Variant.Type.Nil) {
@@ -197,7 +201,7 @@ public partial class Player : CharacterBody3D {
 		Vector3 direction = arr[0].AsVector3();
 		float distance = arr[1].AsSingle();
 		float speed = Mathf.Clamp(
-			distance / Stats.GetBaseValue(StatsComponent.StatIdent.GrappleTime),
+			distance / Stats.GetBaseValue(StatIdent.GrappleTime),
 			overrideMin,
 			overrideMax
 		);
@@ -214,29 +218,35 @@ public partial class Player : CharacterBody3D {
 	}
 
 	public void BuildMomentum(Nullable<float> duration = null) {
+		if (BoostEnabled) return;
 		var growthFactor = Stats.GetComputedStat(StatIdent.AttackMomentumGrowthFactor);
 		var growthDuration = duration ?? Stats.GetComputedStat(StatIdent.MomentumGrowthTime);
 
-		StatMomentum.GrowthRate = growthFactor;
+		StatModifier momentumGrowthRate = StatModifier.Flat("build_momentum", StatIdent.MomentumGrowthRate, growthFactor);
+		Stats.AddModifier(momentumGrowthRate);
+
 		StatMomentum.EnableGrowthForDuration(growthDuration);
+		StatMomentum._autoGrowTimer.Timeout += () => Stats.RemoveModifiersBySource("build_momentum");
 	}
 
 	public void EnterBoost() {
-		float boostEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.BoostEnergyGrowthFactor);
-		float boostMomentumGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.BoostMomentumGrowthFactor);
+		if (BoostEnabled || StatMomentum.AtMinimum() || StatEnergy.AtMaximum()) return;
+		float boostEnergyGrowthFactor = Stats.GetComputedStat(StatIdent.BoostEnergyGrowthFactor);
+		float boostMomentumGrowthFactor = Stats.GetComputedStat(StatIdent.BoostMomentumGrowthFactor);
 
-		StatEnergy.GrowthRateModifier = StatEnergy.MaxValue * boostEnergyGrowthFactor;
-		StatMomentum.GrowthRate = StatMomentum.MaxValue * boostMomentumGrowthFactor;
+		List<StatModifier> modifiers = [
+			StatModifier.Flat("boost", StatIdent.EnergyGrowthRate, StatEnergy.MaxValue * boostEnergyGrowthFactor),
+			StatModifier.Override("boost", StatIdent.MomentumGrowthRate, StatMomentum.MaxValue * boostMomentumGrowthFactor),
+		];
+		Stats.AddModifiers(modifiers);
 		StatMomentum.AllowGrowth = true;
+		BoostEnabled = true;
 	}
 
-	public void ExitBoost() {
-		StatEnergy.GrowthRateModifier = 0.0f;
+	public void OnMomentumReachedMin(float _) {
+		Stats.RemoveModifiersBySource("boost");
 		StatMomentum.AllowGrowth = false;
-	}
-
-	public void OnMomentumReachedMin(float value) {
-		ExitBoost();
+		BoostEnabled = false;
 	}
 
 	public void OnHealthDeath() {

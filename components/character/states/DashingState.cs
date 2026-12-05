@@ -1,4 +1,5 @@
 using Godot;
+using StatIdent = StatsComponent.StatIdent;
 
 public partial class DashingState : PlayerState {
 	private Timer _dashTimer;
@@ -10,13 +11,16 @@ public partial class DashingState : PlayerState {
 	}
 
 	public void OnDashingStateEntered() {
-		float movementEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor);
 		Player.VelocityComponent.DisableInterpolation = true;
 		_acceleration = Player.VelocityComponent.AccelerationCoef;
 		Player.VelocityComponent.AccelerationModifer = -_acceleration * 0.7f;
 		Player.VelocityComponent.GravityModifier = -Player.VelocityComponent.Gravity;
 		Player.VelocityComponent.AirborneAccelerationFactorModifier = 1f - Player.VelocityComponent.AirborneAccelerationFactor;
-		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * movementEnergyGrowthFactor;
+
+		float growthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor);
+		StatModifier energyGrowthRate = StatModifier.Flat(this, StatIdent.EnergyGrowthRate, growthFactor);
+		Stats.AddModifier(energyGrowthRate);
+
 		_dashTimer.Start();
 	}
 
@@ -25,6 +29,7 @@ public partial class DashingState : PlayerState {
 		Player.VelocityComponent.GravityModifier = 0f;
 		Player.VelocityComponent.AccelerationModifer = 0f;
 		Player.VelocityComponent.AirborneAccelerationFactorModifier = 0f;
+		Stats.RemoveModifiersBySource(this);
 
 		var horizontal = new Vector2(Player.Velocity.X, Player.Velocity.Z);
 		if (horizontal.LengthSquared() < 0.01f) {

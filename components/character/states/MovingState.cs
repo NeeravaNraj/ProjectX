@@ -1,7 +1,8 @@
 using Godot;
+using StatIdent = StatsComponent.StatIdent;
 
 public partial class MovingState : PlayerState {
-	public void OnMovingStatePhysicsProcessing(float delta) {
+	public void OnMovingStatePhysicsProcessing(float _) {
 		if (Player == null) {
 			return;
 		}
@@ -17,7 +18,12 @@ public partial class MovingState : PlayerState {
 	}
 
 	public void OnMovingStateEntered() {
-		float movementEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor);
-		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * movementEnergyGrowthFactor;
+		float growthFactor = Stats.GetComputedStat(StatIdent.MovementEnergyGrowthFactor);
+		StatModifier energyGrowthRate = StatModifier.Flat(this, StatIdent.EnergyGrowthRate, growthFactor);
+		Stats.AddModifier(energyGrowthRate);
+	}
+	
+	public void OnMovingStateExited() {
+		Stats.RemoveModifiersBySource(this);
 	}
 }
