@@ -1,18 +1,41 @@
 [gd_scene format=3 uid="uid://b3su8jsmr73ae"]
 
 [ext_resource type="Script" uid="uid://xoeprrg0ybes" path="res://components/character/ui/health_bar/PlayerHudHealthBar.cs" id="1_3hmnt"]
+[ext_resource type="Theme" uid="uid://bjnh2cfuqwx2s" path="res://assets/themes/font.tres" id="2_jojsu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_raigf"]
 bg_color = Color(0.12941177, 0.12941177, 0.12941177, 0.54901963)
 skew = Vector2(0.725, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.09620472, 0.096204765, 0.096204646, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ipe2n"]
 bg_color = Color(0.31408536, 0.6963653, 0.35775128, 1)
 skew = Vector2(0.725, 0)
 border_width_left = 4
-border_width_top = 3
-border_color = Color(0.19615254, 0.44977546, 0.22399083, 1)
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.14928538, 0.35553575, 0.17140839, 1)
 border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_v8ulu"]
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+shadow_color = Color(0.08235294, 0.08235294, 0.08235294, 0)
+shadow_offset = Vector2(-2, 1)
 
 [node name="HealthBar" type="ProgressBar" unique_id=2075220598]
 custom_minimum_size = Vector2(400, 28)
@@ -49,4 +72,6 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_jojsu")
 text = "50/100"
+label_settings = SubResource("LabelSettings_v8ulu")

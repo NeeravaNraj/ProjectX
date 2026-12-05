@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b22n23itpdhjg"]
+
+[ext_resource type="Script" uid="uid://k3quqllrwy3k" path="res://components/character/ui/hud/InteractPrompt.cs" id="1_22tcb"]
+[ext_resource type="Shader" uid="uid://crqiagxk4piba" path="res://components/character/ui/hud/interact_prompt.gdshader" id="1_p5u8s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gro14"]
+shader = ExtResource("1_p5u8s")
+shader_parameter/fade_start = 0.3
+shader_parameter/fade_end = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0d0jn"]
+bg_color = Color(0.08468998, 0.08468991, 0.08468992, 0.1764706)
+skew = Vector2(-0.4, 0)
+border_width_left = 3
+border_width_bottom = 2
+border_color = Color(1, 1, 0, 1)
+corner_radius_bottom_left = 4
+
+[node name="InteractPrompt" type="Panel" unique_id=1654914466]
+material = SubResource("ShaderMaterial_gro14")
+custom_minimum_size = Vector2(200, 25)
+custom_maximum_size = Vector2(300, 25)
+offset_right = 200.0
+offset_bottom = 25.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_0d0jn")
+script = ExtResource("1_22tcb")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1811240153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=164807740]
+layout_mode = 2
+bbcode_enabled = true
+text = "E to open crate"
+fit_content = true

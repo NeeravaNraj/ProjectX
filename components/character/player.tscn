@@ -36,7 +36,9 @@
 [ext_resource type="PackedScene" uid="uid://chf24tgxexqiw" path="res://components/shuriken/shuriken.tscn" id="28_t3sxj"]
 [ext_resource type="Resource" uid="uid://bftvvrar4fg4g" path="res://components/weapons/katana/katana.tres" id="34_662td"]
 [ext_resource type="PackedScene" uid="uid://dj3yekexhr2dn" path="res://components/primitives/stat/growing_stat.tscn" id="34_gof3c"]
+[ext_resource type="Shader" uid="uid://c5cdv0jvckq3o" path="res://assets/shaders/post_process/outliner.gdshader" id="37_bhcnq"]
 [ext_resource type="PackedScene" uid="uid://vbaych3k4ljs" path="res://components/character/ui/player_hud_ui.tscn" id="37_ipe2n"]
+[ext_resource type="Script" uid="uid://cse3sd12c2ay2" path="res://components/character/InteractionDetector.cs" id="38_662td"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhcnq"]
 radius = 0.3
@@ -47,6 +49,25 @@ radius = 2.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bmx6v"]
 radius = 12.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_662td"]
+render_priority = 1
+shader = ExtResource("37_bhcnq")
+shader_parameter/line_color = Color(0, 0, 0, 1)
+shader_parameter/background_color = Color(1, 1, 1, 0)
+shader_parameter/outline_thickness = 1.0
+shader_parameter/map_quad_to_viewport = true
+shader_parameter/kernel_radius = 1
+shader_parameter/normal_cutoff = 0.5
+shader_parameter/normal_cutoff_radius = 0.1950000092625
+shader_parameter/depth_cutoff = 0.5
+shader_parameter/depth_cutoff_radius = 0.1
+
+[sub_resource type="QuadMesh" id="QuadMesh_0d0jn"]
+size = Vector2(2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0d0jn"]
+size = Vector3(2, 1, 2)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_pgqh4"]
 radius = 0.3
@@ -112,7 +133,7 @@ Stats = NodePath("../StatsComponent")
 MaxValue = 2.0
 PullMaxFromStats = true
 Stats = NodePath("../StatsComponent")
-StatId = 1
+MaxStatId = 2
 AutoGrow = true
 GrowthTickDelay = 0.25
 GrowthRate = 0.2
@@ -121,7 +142,7 @@ GrowthRate = 0.2
 MaxValue = 5.0
 PullMaxFromStats = true
 Stats = NodePath("../StatsComponent")
-StatId = 2
+MaxStatId = 3
 AutoGrow = true
 GrowthTickDelay = 0.15
 
@@ -410,6 +431,23 @@ current = true
 transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 0, -0.045000017, 0.05)
 Player = NodePath("../../..")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraPivot/Camera" unique_id=366579452]
+material_override = SubResource("ShaderMaterial_662td")
+custom_aabb = AABB(-99999, -99999, -99999, 99999, 99999, 99999)
+mesh = SubResource("QuadMesh_0d0jn")
+
+[node name="InteractionDetector" type="Area3D" parent="CameraPivot" unique_id=994615880 node_paths=PackedStringArray("Player")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("38_662td")
+Player = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraPivot/InteractionDetector" unique_id=125362518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14199913, -0.29491806)
+shape = SubResource("BoxShape3D_0d0jn")
+
 [node name="Model" type="Node3D" parent="." unique_id=247778809]
 visible = false
 
@@ -458,3 +496,4 @@ Player = NodePath("..")
 [connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Jumping/JumpTimer" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpTimerTimeout"]
 [connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Grappling/GrappleTimer" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrappleTimerTimeout"]
 [connection signal="timeout" from="States/StateActors/MovementState/Skills/DashingState/DashTimer" to="States/StateActors/MovementState/Skills/DashingState" method="OnDashTimerTimeout"]
+[connection signal="body_entered" from="CameraPivot/InteractionDetector" to="CameraPivot/InteractionDetector" method="OnBodyEntered"]

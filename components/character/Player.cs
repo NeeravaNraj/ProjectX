@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 using Godot.Collections;
 using StatIdent = StatsComponent.StatIdent;
@@ -28,6 +29,7 @@ public partial class Player : CharacterBody3D {
 	public HealthComponent Health;
 	public StatsComponent Stats;
 	public VelocityComponent VelocityComponent;
+	public Area3D InteractionDetector;
 
 	public Vector3 SpawnPoint = Vector3.Zero;
 	public PhysicsDirectSpaceState3D SpaceState;
@@ -36,7 +38,7 @@ public partial class Player : CharacterBody3D {
 
 	[Signal]
 	public delegate void GrappledEventHandler();
-
+	
 	public void Sprint() {
 		float value = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
 		VelocityComponent.SetSpeed(value);
@@ -107,7 +109,7 @@ public partial class Player : CharacterBody3D {
 		WeaponCtrl = GetNode<WeaponCtrl>("WeaponCtrl");
 		PlayerHudUi = GetNode<PlayerUiHud>("PlayerHudUI");
 
-		_interactableMask = (uint)Utils.GetCollitionLayerByName("Interactable").AsInt64();
+		InteractionDetector = GetNode<Area3D>("%InteractionDetector");
 
 		SpaceState = GetWorld3D().DirectSpaceState;
 		SpawnPoint = GlobalPosition;
@@ -160,18 +162,7 @@ public partial class Player : CharacterBody3D {
 	}
 
 	private void Interact() {
-		var size = new Vector3(2.0f, 1f, 2.0f);
-		var center = new Vector3(0.0f, 0.3f, -(1.3f + size.Z * 0.5f));
-		Transform3D queryTransform = CameraPivot.GlobalTransform.TranslatedLocal(center);
-		Array<Node3D> targets = PhysicsUtils.QueryBoxCollision(
-			SpaceState,
-			queryTransform,
-			size,
-			_interactableMask,
-			[],
-			32
-		);
-
+		var targets = new List<Node3D>();
 		foreach (Node3D target in targets) {
 			if (target is LootCrate lootCrate) {
 				lootCrate.Open();

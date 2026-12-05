@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://d17ytolkphqmo"]
 
-[ext_resource type="Script" path="res://components/character/ui/hud/Hud.cs" id="1_d0tp5"]
+[ext_resource type="Script" uid="uid://bvrne8y8neu4d" path="res://components/character/ui/hud/Hud.cs" id="1_d0tp5"]
 [ext_resource type="PackedScene" uid="uid://npilamldud4h" path="res://components/character/ui/reticle.tscn" id="2_ryp1g"]
 [ext_resource type="PackedScene" uid="uid://b3su8jsmr73ae" path="res://components/character/ui/health_bar/health_bar.tscn" id="3_3nl30"]
+[ext_resource type="PackedScene" uid="uid://b22n23itpdhjg" path="res://components/character/ui/hud/interact_prompt.tscn" id="4_ryp1g"]
 
 [node name="HUD" type="Control" unique_id=1308550042]
 layout_mode = 3
@@ -45,3 +46,17 @@ mouse_filter = 2
 layout_mode = 1
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="InteractPrompt" parent="BottomHalf" unique_id=1654914466 instance=ExtResource("4_ryp1g")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -508.0
+offset_top = -113.0
+offset_right = -208.0
+offset_bottom = -88.0
+grow_horizontal = 0
+grow_vertical = 2
