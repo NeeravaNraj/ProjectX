@@ -18,8 +18,9 @@ public partial class ItemSlotUi : Panel {
 		Slot = null;
 		StackCounter = GetNode<Label>("%StackCount");
 		IconRect = GetNode<TextureRect>("%IconRect");
-		Styles = (StyleBoxFlat)GetThemeStylebox("panel");
-		
+		Styles = (StyleBoxFlat)GetThemeStylebox("panel").Duplicate();
+		AddThemeStyleboxOverride("panel", Styles);
+
 		OnSlotChange();
 	}
 	
