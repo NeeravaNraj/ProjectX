@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cxttp12b1f4k"]
+
+[ext_resource type="Script" uid="uid://carp2yf244k5s" path="res://components/character/ui/inventory/ItemSlotUi.cs" id="1_wqv8q"]
+[ext_resource type="Texture2D" uid="uid://cipwfwncnnrct" path="res://components/loot/items/assets/unknown_item_icon.png" id="2_yi430"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gro14"]
+bg_color = Color(0.14044744, 0.14044747, 0.14044738, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.59313357, 0.5931336, 0.59313333, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_0d0jn"]
+
+[node name="ItemSlot" type="Panel" unique_id=545817671]
+custom_minimum_size = Vector2(80, 80)
+theme_override_styles/panel = SubResource("StyleBoxFlat_gro14")
+script = ExtResource("1_wqv8q")
+IconImageAlt = ExtResource("2_yi430")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1717107173]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="IconRect" type="TextureRect" parent="MarginContainer" unique_id=125656315]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+expand_mode = 5
+
+[node name="StackCount" type="Label" parent="MarginContainer/IconRect" unique_id=1605734620]
+unique_name_in_owner = true
+visible = false
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -22.0
+offset_top = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "x1"
+label_settings = SubResource("LabelSettings_0d0jn")
