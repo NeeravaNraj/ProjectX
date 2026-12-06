@@ -15,7 +15,7 @@ public partial class Item : RigidBody3D {
 	public ItemDefinition ItemDef;
 	public Rid CrateId;
 
-	private static readonly Dictionary<LootRegistry.Rarity, Color> RarityColor = new() {
+	public static readonly Dictionary<LootRegistry.Rarity, Color> RarityColor = new() {
 		{ LootRegistry.Rarity.Common, Colors.WhiteSmoke },
 		{ LootRegistry.Rarity.Uncommon, Colors.Green },
 		{ LootRegistry.Rarity.Rare, Colors.Blue },

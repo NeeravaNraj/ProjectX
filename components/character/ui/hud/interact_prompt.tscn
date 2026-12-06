@@ -18,9 +18,9 @@ corner_radius_bottom_left = 4
 
 [node name="InteractPrompt" type="Panel" unique_id=1654914466]
 material = SubResource("ShaderMaterial_gro14")
-custom_minimum_size = Vector2(200, 25)
-custom_maximum_size = Vector2(300, 25)
-offset_right = 200.0
+custom_minimum_size = Vector2(200, 30)
+custom_maximum_size = Vector2(350, 30)
+offset_right = 400.0
 offset_bottom = 25.0
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_0d0jn")
@@ -38,6 +38,7 @@ theme_override_constants/margin_top = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=164807740]
 layout_mode = 2
+size_flags_vertical = 4
 bbcode_enabled = true
 text = "E to open crate"
 fit_content = true
