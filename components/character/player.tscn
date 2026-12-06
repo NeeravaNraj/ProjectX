@@ -31,9 +31,7 @@
 [ext_resource type="Script" uid="uid://dnehb247w3wt7" path="res://components/character/states/CombatState.cs" id="26_3lhvt"]
 [ext_resource type="Script" uid="uid://crn0uid5juvtd" path="res://components/character/PickupRegion.cs" id="26_qrg3i"]
 [ext_resource type="Script" uid="uid://bvyyuunaug2no" path="res://components/character/states/ParryingState.cs" id="27_vgukn"]
-[ext_resource type="Script" uid="uid://bs6guog0uw6rk" path="res://components/character/ShurikenPool.cs" id="28_ib6g5"]
 [ext_resource type="Script" uid="uid://c5xeurkk3jqul" path="res://components/character/ShurikenCtrl.cs" id="28_jr262"]
-[ext_resource type="PackedScene" uid="uid://chf24tgxexqiw" path="res://components/shuriken/shuriken.tscn" id="28_t3sxj"]
 [ext_resource type="Resource" uid="uid://bftvvrar4fg4g" path="res://components/weapons/katana/katana.tres" id="34_662td"]
 [ext_resource type="PackedScene" uid="uid://dj3yekexhr2dn" path="res://components/primitives/stat/growing_stat.tscn" id="34_gof3c"]
 [ext_resource type="Shader" uid="uid://c5cdv0jvckq3o" path="res://assets/shaders/post_process/outliner.gdshader" id="37_bhcnq"]
@@ -407,12 +405,6 @@ script = ExtResource("28_jr262")
 
 [node name="ShurikenSpawnPoint" type="Node3D" parent="ShurikenCtrl" unique_id=1008012881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.5)
-
-[node name="ShurikenPool" type="Node" parent="ShurikenCtrl" unique_id=823822369]
-script = ExtResource("28_ib6g5")
-Scene = ExtResource("28_t3sxj")
-Capacity = 1
-metadata/_custom_type_script = "uid://bs6guog0uw6rk"
 
 [node name="ShurikenTimer" type="Timer" parent="ShurikenCtrl" unique_id=877231574]
 wait_time = 5.0
