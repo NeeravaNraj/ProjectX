@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_v8ulu"]
 script = ExtResource("2_kvwqj")
-StatId = 5
+StatId = 20
 Operation = 1
 Value = 0.05
 metadata/_custom_type_script = "uid://tk26tqetg4u8"

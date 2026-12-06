@@ -20,6 +20,9 @@ public partial class ItemDefinition : Resource {
 
 	[Export]
 	public PackedScene ViewScene;
+	
+	[Export]
+	public Texture2D ItemIcon;
 
 	[Export]
 	public Script ItemScript;

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://resources/loot/ItemDefinition.cs" id="1_mlnsv"]
 [ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://resources/loot/ItemStat.cs" id="2_u174c"]
 [ext_resource type="PackedScene" uid="uid://bsrwusuypwm8a" path="res://components/loot/items/reserve_battery/reserve_battery.tscn" id="3_lj7r2"]
+[ext_resource type="Texture2D" uid="uid://cypqwudgo015d" path="res://components/loot/items/reserve_battery/assets/reserve_battery.png" id="3_u174c"]
 
 [sub_resource type="Resource" id="Resource_h8y3l"]
 script = ExtResource("2_u174c")
@@ -17,4 +18,5 @@ Id = &"reserve_battery"
 ItemName = "Reserve battery"
 Stats = Array[ExtResource("2_u174c")]([SubResource("Resource_h8y3l")])
 ViewScene = ExtResource("3_lj7r2")
+ItemIcon = ExtResource("3_u174c")
 metadata/_custom_type_script = "uid://d4hp7fiy8f043"

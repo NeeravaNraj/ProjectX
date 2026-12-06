@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://resources/loot/ItemDefinition.cs" id="1_c084r"]
 [ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://resources/loot/ItemStat.cs" id="2_2br8v"]
 [ext_resource type="PackedScene" uid="uid://gy5qparnnoat" path="res://components/loot/items/viper_venom/viper_venom.tscn" id="3_2br8v"]
+[ext_resource type="Texture2D" uid="uid://ddob8uf7vv7ij" path="res://components/loot/items/viper_venom/assets/viper_venom.png" id="3_yrb8w"]
 
 [sub_resource type="Resource" id="Resource_yrb8w"]
 script = ExtResource("2_2br8v")
-StatId = 23
+StatId = 120
 Value = 10.0
 metadata/_custom_type_script = "uid://tk26tqetg4u8"
 
@@ -16,4 +17,5 @@ Id = &"viper_venom"
 ItemName = "Viper venom"
 Stats = Array[ExtResource("2_2br8v")]([SubResource("Resource_yrb8w")])
 ViewScene = ExtResource("3_2br8v")
+ItemIcon = ExtResource("3_yrb8w")
 metadata/_custom_type_script = "uid://d4hp7fiy8f043"

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d4hp7fiy8f043" path="res://resources/loot/ItemDefinition.cs" id="1_oqhym"]
 [ext_resource type="Script" uid="uid://tk26tqetg4u8" path="res://resources/loot/ItemStat.cs" id="2_c212q"]
 [ext_resource type="PackedScene" uid="uid://dle0j2nqwlrkd" path="res://components/loot/items/vitality_capacitor/vitality_capacitor.tscn" id="3_c212q"]
+[ext_resource type="Texture2D" uid="uid://u2gy1e8pd1b0" path="res://components/loot/items/vitality_capacitor/assets/vitality_capacitor.png" id="3_eayho"]
 
 [sub_resource type="Resource" id="Resource_eayho"]
 script = ExtResource("2_c212q")
@@ -15,4 +16,5 @@ Id = &"vitality_capacitor"
 ItemName = "Vitality capacitor"
 Stats = Array[ExtResource("2_c212q")]([SubResource("Resource_eayho")])
 ViewScene = ExtResource("3_c212q")
+ItemIcon = ExtResource("3_eayho")
 metadata/_custom_type_script = "uid://d4hp7fiy8f043"
