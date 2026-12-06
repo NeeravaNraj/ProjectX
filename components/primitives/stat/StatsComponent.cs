@@ -1,61 +1,73 @@
 using Godot;
 using System;
-using Godot.Collections;
 using System.Collections.Generic;
+using ModificationKind = StatModifier.ModificationKind;
 
 [GlobalClass]
 public partial class StatsComponent : Node {
 	public enum StatIdent {
-		MaxHealth,
-		HealthRegeneration,
-		MaxEnergy,
-		MaxMomentum,
-		MomentumGrowthTime,
+		// Core
+		MaxHealth = 0,
+		HealthRegeneration = 1,
 
-		MoveSpeed,
-		DashMoveSpeed,
+		MaxEnergy = 2,
+		EnergyGrowthRate = 5,
 
-		IdleEnergyGrowthFactor,
-		MovementEnergyGrowthFactor,
-		DashEnergyGrowthFactor,
-		JumpEnergyGrowthFactor,
-		WallRunEnergyGrowthFactor,
-		GrappleEnergyGrowthFactor,
-		BoostEnergyGrowthFactor,
+		MaxMomentum = 3,
+		MomentumGrowthTime = 4,
+		MomentumGrowthRate = 6,
+		
+		// Movement
+		MoveSpeed = 20,
+		DashMoveSpeed = 21,
 
-		IdleMomentumGrowthFactor,
-		BoostMomentumGrowthFactor,
-		AttackMomentumGrowthFactor,
+		// Energy growth
+		IdleEnergyGrowthFactor = 40,
+		MovementEnergyGrowthFactor = 41,
+		DashEnergyGrowthFactor = 42,
+		JumpEnergyGrowthFactor = 43,
+		WallRunEnergyGrowthFactor = 44,
+		GrappleEnergyGrowthFactor = 45,
+		BoostEnergyGrowthFactor = 46,
 
-		AirJumpMax,
-		JumpVelocity,
-		WallRunJumpVelocity,
+		// Momentum growth
+		IdleMomentumGrowthFactor = 60,
+		BoostMomentumGrowthFactor = 61,
+		AttackMomentumGrowthFactor = 62,
 
-		GrappleTime,
-		MaxGrappleSpeed,
-		MinGrappleSpeed,
+		// Jump
+		AirJumpMax = 80,
+		JumpVelocity = 81,
+		WallRunJumpVelocity = 82,
 
-		AttackDamage,
-		AttackRange,
-		AttackSpeed,
-		CritChance,
-		CritDamage,
+		// Grapple
+		GrappleTime = 100,
+		MaxGrappleSpeed = 101,
+		MinGrappleSpeed = 102,
 
-		VisionDistance,
-		AvoidanceSpeed,
-		AimPredictionTime,
-		MinDistanceFromTarget,
-		PreferredAllyDistance,
+		// Attack
+		AttackDamage = 120,
+		AttackRange = 121,
+		AttackSpeed = 122,
+		CritChance = 123,
+		CritDamage = 124,
+
+		// AI / targeting
+		VisionDistance = 140,
+		AvoidanceSpeed = 141,
+		AimPredictionTime = 142,
+		MinDistanceFromTarget = 143,
+		PreferredAllyDistance = 144,
 	}
 
 	public class Stat {
 		public float Value;
-		public System.Collections.Generic.Dictionary<StatModifier.ModificationKind, List<StatModifier>> Modifiers;
+		public Dictionary<ModificationKind, List<StatModifier>> Modifiers;
 
 		public Stat(float value = 0f) {
 			Value = value;
-			Modifiers = new System.Collections.Generic.Dictionary<StatModifier.ModificationKind, List<StatModifier>>();
-			foreach (StatModifier.ModificationKind kind in Enum.GetValues(typeof(StatModifier.ModificationKind))) {
+			Modifiers = [];
+			foreach (ModificationKind kind in Enum.GetValues(typeof(ModificationKind))) {
 				Modifiers[kind] = [];
 			}
 		}
@@ -64,12 +76,17 @@ public partial class StatsComponent : Node {
 	[Signal]
 	public delegate void StatChangedEventHandler(StatIdent statId);
 
-	public static readonly System.Collections.Generic.Dictionary<StatIdent, float> DefaultValues = new() {
+	public static readonly Dictionary<StatIdent, float> DefaultValues = new() {
 		[StatIdent.MaxHealth] = 100.0f,
 		[StatIdent.HealthRegeneration] = 1.0f,
+
 		[StatIdent.MaxEnergy] = 2.0f,
+		[StatIdent.EnergyGrowthRate] = 0.0f,
+
 		[StatIdent.MaxMomentum] = 5.0f,
 		[StatIdent.MomentumGrowthTime] = 0.2f,
+		[StatIdent.MomentumGrowthRate] = 0.0f,
+
 		[StatIdent.MoveSpeed] = 10.0f,
 		[StatIdent.DashMoveSpeed] = 35.0f,
 
@@ -78,15 +95,15 @@ public partial class StatsComponent : Node {
 		[StatIdent.WallRunJumpVelocity] = 15f,
 
 		[StatIdent.IdleEnergyGrowthFactor] = -0.1f,
-		[StatIdent.MovementEnergyGrowthFactor] = 0.025f,
-		[StatIdent.DashEnergyGrowthFactor] = 0.05f,
-		[StatIdent.JumpEnergyGrowthFactor] = 0.05f,
-		[StatIdent.WallRunEnergyGrowthFactor] = 0.08f,
-		[StatIdent.GrappleEnergyGrowthFactor] = 0.1f,
+		[StatIdent.MovementEnergyGrowthFactor] = 0.1f,
+		[StatIdent.DashEnergyGrowthFactor] = 0.15f,
+		[StatIdent.JumpEnergyGrowthFactor] = 0.125f,
+		[StatIdent.WallRunEnergyGrowthFactor] = 0.2f,
+		[StatIdent.GrappleEnergyGrowthFactor] = 0.25f,
 		[StatIdent.BoostEnergyGrowthFactor] = 0.15f,
 
 		[StatIdent.IdleMomentumGrowthFactor] = -0.1f,
-		[StatIdent.BoostMomentumGrowthFactor] = -0.1f,
+		[StatIdent.BoostMomentumGrowthFactor] = -0.05f,
 		[StatIdent.AttackMomentumGrowthFactor] = 0.2f,
 
 		[StatIdent.GrappleTime] = 0.32f,
@@ -106,8 +123,8 @@ public partial class StatsComponent : Node {
 		[StatIdent.PreferredAllyDistance] = 2.0f,
 	};
 
-	public System.Collections.Generic.Dictionary<StatIdent, Stat> Stats = new();
-	private readonly System.Collections.Generic.Dictionary<GodotObject, List<ModifierEntry>> _modifiersBySource = new();
+	public Dictionary<StatIdent, Stat> Stats = new();
+	private readonly Dictionary<object, List<ModifierEntry>> _modifiersBySource = new();
 
 	private class ModifierEntry {
 		public StatIdent StatId;
@@ -143,17 +160,17 @@ public partial class StatsComponent : Node {
 		}
 
 		float value = stat.Value;
-		List<StatModifier> overrides = stat.Modifiers[StatModifier.ModificationKind.Override];
+		List<StatModifier> overrides = stat.Modifiers[ModificationKind.Override];
 
 		if (overrides.Count > 0) {
 			return overrides[0].Value;
 		}
 
-		List<StatModifier> add = stat.Modifiers[StatModifier.ModificationKind.Add];
-		List<StatModifier> addPercent = stat.Modifiers[StatModifier.ModificationKind.AdditivePercentage];
-		List<StatModifier> multPercent = stat.Modifiers[StatModifier.ModificationKind.MultiplicativePercentage];
-		List<StatModifier> minClamp = stat.Modifiers[StatModifier.ModificationKind.MinClamp];
-		List<StatModifier> maxClamp = stat.Modifiers[StatModifier.ModificationKind.MaxClamp];
+		List<StatModifier> add = stat.Modifiers[ModificationKind.Add];
+		List<StatModifier> addPercent = stat.Modifiers[ModificationKind.AdditivePercentage];
+		List<StatModifier> multPercent = stat.Modifiers[ModificationKind.MultiplicativePercentage];
+		List<StatModifier> minClamp = stat.Modifiers[ModificationKind.MinClamp];
+		List<StatModifier> maxClamp = stat.Modifiers[ModificationKind.MaxClamp];
 
 		float flatValue = 0f;
 		foreach (StatModifier e in add) {
@@ -175,23 +192,26 @@ public partial class StatsComponent : Node {
 
 		return Mathf.Clamp((value + flatValue) * addPercentValue * multPercentValue, minClampValue, maxClampValue);
 	}
+	
+	public void AddModifier(StatModifier modifier) {
+		Stats[modifier.Target].Modifiers[modifier.Kind].Add(modifier);
+		if (!_modifiersBySource.TryGetValue(modifier.Source, out List<ModifierEntry> entries)) {
+			entries = [];
+			_modifiersBySource[modifier.Source] = entries;
+		}
 
-	public void AddModifiers(Array<StatModifier> modifiers) {
+		entries.Add(new ModifierEntry {
+			StatId = modifier.Target,
+			Modifier = modifier,
+		});
+	}
+
+	public void AddModifiers(List<StatModifier> modifiers) {
 		var statSet = new HashSet<StatIdent>();
 
 		foreach (StatModifier mod in modifiers) {
 			statSet.Add(mod.Target);
-			Stats[mod.Target].Modifiers[mod.Kind].Add(mod);
-
-			if (!_modifiersBySource.TryGetValue(mod.Source, out List<ModifierEntry> entries)) {
-				entries = [];
-				_modifiersBySource[mod.Source] = entries;
-			}
-
-			entries.Add(new ModifierEntry {
-				StatId = mod.Target,
-				Modifier = mod,
-			});
+			AddModifier(mod);
 		}
 
 		foreach (StatIdent id in statSet) {
@@ -199,8 +219,8 @@ public partial class StatsComponent : Node {
 		}
 	}
 
-	public Array<StatModifier> GetModifiersBySource(GodotObject src) {
-		var result = new Array<StatModifier>();
+	public List<StatModifier> GetModifiersBySource(object src) {
+		var result = new List<StatModifier>();
 		if (!_modifiersBySource.TryGetValue(src, out List<ModifierEntry> entries)) {
 			return result;
 		}
@@ -212,7 +232,7 @@ public partial class StatsComponent : Node {
 		return result;
 	}
 	
-	public void UpdateStacksBySource(GodotObject src, int by = 1) {
+	public void UpdateStacksBySource(object src, int by = 1) {
 		if (!_modifiersBySource.TryGetValue(src, out List<ModifierEntry> entries)) return;
 
 		foreach (ModifierEntry entry in entries) {
@@ -221,7 +241,7 @@ public partial class StatsComponent : Node {
 		}
 	}
 
-	public void RemoveModifiersBySource(GodotObject src) {
+	public void RemoveModifiersBySource(object src) {
 		if (!_modifiersBySource.TryGetValue(src, out List<ModifierEntry> entries)) {
 			return;
 		}

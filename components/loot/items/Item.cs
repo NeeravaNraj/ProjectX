@@ -50,9 +50,7 @@ public partial class Item : RigidBody3D {
 	}
 
 	public override void _Process(double delta) {
-		if (!_floating) {
-			return;
-		}
+		if (!_floating) return;
 
 		_time += (float)delta;
 		GlobalPosition = new Vector3(
@@ -74,5 +72,9 @@ public partial class Item : RigidBody3D {
 			Freeze = true;
 			_baseY = point.Y + 0.75f;
 		}
+	}
+	
+	public void Despawn() {
+		
 	}
 }

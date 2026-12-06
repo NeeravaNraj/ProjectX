@@ -32,10 +32,7 @@ public partial class GrowingStatComponent : Node {
 	public float GrowthTickDelay = 0.1f;
 
 	[Export]
-	public float GrowthRate = 1.0f;
-
-	[Export]
-	public float GrowthRateModifier = 0.0f;
+	public StatIdent GrowthRateStatId;
 
 	[Export]
 	public bool AllowGrowth = true;
@@ -52,8 +49,8 @@ public partial class GrowingStatComponent : Node {
 	[Signal]
 	public delegate void ReachedMinEventHandler(float value);
 
-	private Timer _growthTimer;
-	private SceneTreeTimer _autoGrowTimer;
+	public Timer _growthTimer;
+	public SceneTreeTimer _autoGrowTimer;
 
 	public void UpdateValue(float delta) {
 		float previous = Value;
@@ -77,6 +74,14 @@ public partial class GrowingStatComponent : Node {
 		_autoGrowTimer.Timeout += () => AllowGrowth = false;
 	}
 
+	public bool AtMaximum() {
+		return Value == MaxValue;
+	}
+	
+	public bool AtMinimum() {
+		return Value == MinValue;
+	}
+
 	public override void _Ready() {
 		_growthTimer = GetNode<Timer>("GrowthDelay");
 		ProcessMode = AutoGrow ? ProcessModeEnum.Inherit : ProcessModeEnum.Disabled;
@@ -85,6 +90,7 @@ public partial class GrowingStatComponent : Node {
 		_growthTimer.Timeout += OnGrowth;
 		
 		MaxValue = Stats.GetComputedStat(MaxStatId);
+		Stats.StatChanged += OnMaxChanged;
 
 		if (PullMaxFromStats && Stats == null) {
 			throw new InvalidOperationException("stats is required when pull_max_from_stats is true");
@@ -97,7 +103,8 @@ public partial class GrowingStatComponent : Node {
 
 	private void OnGrowth() {
 		if (!AllowGrowth) return;
-		UpdateValue(GrowthRate + GrowthRateModifier);
+		var growthRate = Stats.GetComputedStat(GrowthRateStatId);
+		UpdateValue(growthRate);
 	}
 	
 	private void OnMaxChanged(StatIdent statId) {

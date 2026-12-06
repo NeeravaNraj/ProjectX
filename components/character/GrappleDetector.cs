@@ -19,12 +19,13 @@ public partial class GrappleDetector : Area3D {
 
 	public void OnAreaExited(Area3D area) {
 		_interactiblesInRange.Remove(area);
+		area.GetParent().Call("Illuminate", 90.0f);
 	}
 
 	public override void _Process(double delta) {
 		foreach (Node3D d in _interactiblesInRange) {
 			float value = GetLookatValue(d);
-			d.GetParent().Call("illuminate", value);
+			d.GetParent().Call("Illuminate", value);
 		}
 	}
 
@@ -46,7 +47,7 @@ public partial class GrappleDetector : Area3D {
 			if (angle < 25 && angle < closest) {
 				Vector3 grappleDirection = direction;
 
-				Variant landOnTop = gp.Get("land_on_top");
+				Variant landOnTop = gp.Get("LandOnTop");
 				if (landOnTop.VariantType != Variant.Type.Nil && landOnTop.AsBool()) {
 					grappleDirection = GetHeightAdjustedDirection(d);
 				}

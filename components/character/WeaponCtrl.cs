@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using Godot.Collections;
 using StatIdent = StatsComponent.StatIdent;
@@ -71,11 +72,11 @@ public partial class WeaponCtrl : Node3D {
 			return;
 		}
 
-		var mods = new Array<StatModifier> {
+		List<StatModifier> mods = [
 			_energyDamageMultiplier,
 			StatModifier.Flat(this, StatIdent.AttackDamage, Weapon.AttackDamage),
 			StatModifier.Flat(this, StatIdent.AttackSpeed, Weapon.AttackSpeed),
-		};
+		];
 		_stats.AddModifiers(mods);
 
 		var weaponView = Weapon.ViewScene.Instantiate<Node3D>();

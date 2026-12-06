@@ -10,7 +10,7 @@ public partial class PickupRegion : Area3D {
 
 	public void OnBodyEntered(Node3D body) {
 		if (body.IsInGroup("pickup")) {
-			_player.Call("add_item", body.GetParent());
+			_player.Call("AddItem", body.GetParent());
 		}
 	}
 }

@@ -11,7 +11,7 @@ public partial class StatModifier : RefCounted {
 		Override,
 	}
 
-	public GodotObject Source;
+	public object Source;
 	public StatsComponent.StatIdent Target;
 	public ModificationKind Kind;
 	public float Value;
@@ -21,7 +21,7 @@ public partial class StatModifier : RefCounted {
 	}
 
 	public StatModifier(
-		GodotObject src,
+		object src,
 		StatsComponent.StatIdent target,
 		ModificationKind kind,
 		float value
@@ -33,7 +33,7 @@ public partial class StatModifier : RefCounted {
 	}
 
 	public static StatModifier Flat(
-		GodotObject src,
+		object src,
 		StatsComponent.StatIdent target,
 		float value
 	) {
@@ -41,7 +41,7 @@ public partial class StatModifier : RefCounted {
 	}
 
 	public static StatModifier FlatPercent(
-		GodotObject src,
+		object src,
 		StatsComponent.StatIdent target,
 		float value
 	) {
@@ -49,7 +49,7 @@ public partial class StatModifier : RefCounted {
 	}
 
 	public static StatModifier MultPercent(
-		GodotObject src,
+		object src,
 		StatsComponent.StatIdent target,
 		float value
 	) {
@@ -57,7 +57,7 @@ public partial class StatModifier : RefCounted {
 	}
 
 	public static StatModifier MinClamp(
-		GodotObject src,
+		object src,
 		StatsComponent.StatIdent target,
 		float value
 	) {
@@ -65,7 +65,7 @@ public partial class StatModifier : RefCounted {
 	}
 
 	public static StatModifier MaxClamp(
-		GodotObject src,
+		object src,
 		StatsComponent.StatIdent target,
 		float value
 	) {
@@ -73,7 +73,7 @@ public partial class StatModifier : RefCounted {
 	}
 
 	public static StatModifier Override(
-		GodotObject src,
+		object src,
 		StatsComponent.StatIdent target,
 		float value
 	) {

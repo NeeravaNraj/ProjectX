@@ -11,7 +11,7 @@ public partial class ParryingState : PlayerState {
 			StatModifier.ModificationKind.Add,
 			ParrySpeed
 		);
-		Player.Stats.AddModifiers(new Array<StatModifier> { modifier });
+		Player.Stats.AddModifier(modifier);
 		Player.FpRig.Parry(true);
 	}
 

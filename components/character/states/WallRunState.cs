@@ -1,4 +1,5 @@
 using Godot;
+using StatIdent = StatsComponent.StatIdent;
 
 public partial class WallRunState : PlayerState {
 	private const float TiltAngle = 5.0f;
@@ -11,13 +12,16 @@ public partial class WallRunState : PlayerState {
 		ResetVelocity();
 		Player.CameraPivot.BlockMovementTilt = true;
 		Player.FpRig.TransitionMovement(PlayerFirstPersonRig.MovementStates.Running);
-		float wallRunEnergyGrowthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.WallRunEnergyGrowthFactor);
-		Player.StatEnergy.GrowthRate = Player.StatEnergy.MaxValue * wallRunEnergyGrowthFactor;
+
+		float growthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.WallRunEnergyGrowthFactor);
+		StatModifier energyGrowthRate = StatModifier.Flat(this, StatIdent.EnergyGrowthRate, growthFactor);
+		Stats.AddModifier(energyGrowthRate);
 	}
 
 	public void OnWallRunningStateExited() {
 		Player.VelocityComponent.SetGravityModifier(0.0f);
 		Player.CameraPivot.BlockMovementTilt = false;
+		Stats.RemoveModifiersBySource(this);
 	}
 
 	public void OnWallRunningStatePhysicsProcessing(float delta) {
