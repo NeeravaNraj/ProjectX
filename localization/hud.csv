@@ -1,0 +1,3 @@
+keys,en,_notes
+HUD_INTERACT_OPEN_CHEST,"[color=yellow][b]{0}[/b][/color] to open chest","Interact prompt; {0} = bound key"
+HUD_INTERACT_PICKUP_ITEM,"[color=yellow][b]{0}[/b][/color] to pickup item","Interact prompt; {0} = bound key"
