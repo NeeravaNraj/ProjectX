@@ -13,7 +13,6 @@ metadata/_custom_type_script = "uid://tk26tqetg4u8"
 [resource]
 script = ExtResource("1_oqhym")
 Id = &"vitality_capacitor"
-ItemName = "Vitality capacitor"
 Stats = Array[ExtResource("2_c212q")]([SubResource("Resource_eayho")])
 ViewScene = ExtResource("3_c212q")
 ItemIcon = ExtResource("3_eayho")

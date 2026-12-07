@@ -13,7 +13,6 @@ metadata/_custom_type_script = "uid://tk26tqetg4u8"
 [resource]
 script = ExtResource("1_51hjh")
 Id = &"precision_optics"
-ItemName = "Precision optics"
 Stats = Array[ExtResource("2_dcgtv")]([SubResource("Resource_hjfr2")])
 ViewScene = ExtResource("3_dcgtv")
 metadata/_custom_type_script = "uid://d4hp7fiy8f043"

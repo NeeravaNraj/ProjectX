@@ -14,7 +14,6 @@ metadata/_custom_type_script = "uid://tk26tqetg4u8"
 [resource]
 script = ExtResource("1_7kub5")
 Id = &"motor_greaves"
-ItemName = "Motor greaves"
 Stats = Array[ExtResource("2_kvwqj")]([SubResource("Resource_v8ulu")])
 ViewScene = ExtResource("3_kvwqj")
 metadata/_custom_type_script = "uid://d4hp7fiy8f043"

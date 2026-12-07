@@ -15,7 +15,6 @@ metadata/_custom_type_script = "uid://tk26tqetg4u8"
 [resource]
 script = ExtResource("1_mlnsv")
 Id = &"reserve_battery"
-ItemName = "Reserve battery"
 Stats = Array[ExtResource("2_u174c")]([SubResource("Resource_h8y3l")])
 ViewScene = ExtResource("3_lj7r2")
 ItemIcon = ExtResource("3_u174c")

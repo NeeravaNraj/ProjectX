@@ -14,7 +14,6 @@ metadata/_custom_type_script = "uid://tk26tqetg4u8"
 [resource]
 script = ExtResource("1_c084r")
 Id = &"viper_venom"
-ItemName = "Viper venom"
 Stats = Array[ExtResource("2_2br8v")]([SubResource("Resource_yrb8w")])
 ViewScene = ExtResource("3_2br8v")
 ItemIcon = ExtResource("3_yrb8w")
