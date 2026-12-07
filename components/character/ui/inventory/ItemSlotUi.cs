@@ -14,11 +14,15 @@ public partial class ItemSlotUi : Panel {
 
 	public StyleBoxFlat Styles;
 	
+	private PackedScene TooltipScene;
+	
 	public override void _Ready() {
 		Slot = null;
 		StackCounter = GetNode<Label>("%StackCount");
 		IconRect = GetNode<TextureRect>("%IconRect");
 		Styles = (StyleBoxFlat)GetThemeStylebox("panel").Duplicate();
+		TooltipScene = GD.Load<PackedScene>("res://components/character/ui/inventory/item_tooltip.tscn");
+		
 		AddThemeStyleboxOverride("panel", Styles);
 
 		OnSlotChange();
@@ -26,9 +30,18 @@ public partial class ItemSlotUi : Panel {
 	
 	public void AssignItem(ItemSlot slot) {
 		Slot = slot;
+		TooltipText = slot.Item.GetItemNameTrText();
 		Slot.Quantity.Changed += OnStackUpdate;
 
 		OnSlotChange();
+	}
+
+	public override Control _MakeCustomTooltip(string forText) {
+		if (Slot == null) return null;
+		var tooltipScene = TooltipScene.Instantiate<ItemTooltip>();
+		tooltipScene.Item = Slot.Item;
+
+		return tooltipScene;
 	}
 	
 	private void OnStackUpdate(Reactive r) {
@@ -61,6 +74,6 @@ public partial class ItemSlotUi : Panel {
 			Styles.BorderColor = Styles.BgColor;
 			return;
 		}
-		Styles.BorderColor = Item.RarityColor[Slot.Item.Rarity];
+		Styles.BorderColor = RarityUtils.GetRarityColor(Slot.Item.Rarity);
 	}
 }
