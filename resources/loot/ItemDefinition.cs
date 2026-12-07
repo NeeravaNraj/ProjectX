@@ -7,13 +7,7 @@ public partial class ItemDefinition : Resource {
 	public StringName Id;
 
 	[Export]
-	public string ItemName;
-
-	[Export]
-	public string Description;
-
-	[Export]
-	public LootRegistry.Rarity Rarity;
+	public Rarity Rarity;
 
 	[Export]
 	public Array<ItemStat> Stats = [];
@@ -26,4 +20,12 @@ public partial class ItemDefinition : Resource {
 
 	[Export]
 	public Script ItemScript;
+
+	public string GetItemNameTrText() {
+		return TranslationServer.Translate($"ITEM_{Id.ToString().ToUpper()}_NAME");
+	}
+
+	public string GetDescriptionTrText() {
+		return TranslationServer.Translate($"ITEM_{Id.ToString().ToUpper()}_DESCRIPTION");
+	}
 }
