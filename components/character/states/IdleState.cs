@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Godot;
-using StatIdent = StatsComponent.StatIdent;
 
 public partial class IdleState : PlayerState {
 	public void OnIdleStatePhysicsProcessing(float delta) {

@@ -1,5 +1,4 @@
 using Godot;
-using StatIdent = StatsComponent.StatIdent;
 
 public partial class MovingState : PlayerState {
 	public void OnMovingStatePhysicsProcessing(float _) {

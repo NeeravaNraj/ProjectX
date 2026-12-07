@@ -3,8 +3,6 @@ using System;
 using Godot.Collections;
 using System.Collections.Generic;
 
-using StatIdent = StatsComponent.StatIdent;
-
 public partial class BaseEnemy : CharacterBody3D {
 	[Export]
 	public EnemyStatOverrides StatOverrides { get; set; }

@@ -1,8 +1,6 @@
 using Godot;
 using System;
 
-using StatIdent = StatsComponent.StatIdent;
-
 [GlobalClass]
 public partial class GrowingStatComponent : Node {
 	[ExportCategory("Config")]

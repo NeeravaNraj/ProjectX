@@ -1,5 +1,4 @@
 using Godot;
-using StatIdent = StatsComponent.StatIdent;
 
 public partial class WallRunState : PlayerState {
 	private const float TiltAngle = 5.0f;
@@ -13,7 +12,7 @@ public partial class WallRunState : PlayerState {
 		Player.CameraPivot.BlockMovementTilt = true;
 		Player.FpRig.TransitionMovement(PlayerFirstPersonRig.MovementStates.Running);
 
-		float growthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.WallRunEnergyGrowthFactor);
+		float growthFactor = Stats.GetComputedStat(StatIdent.WallRunEnergyGrowthFactor);
 		StatModifier energyGrowthRate = StatModifier.Flat(this, StatIdent.EnergyGrowthRate, growthFactor);
 		Stats.AddModifier(energyGrowthRate);
 	}
@@ -41,7 +40,7 @@ public partial class WallRunState : PlayerState {
 		Vector3 direction = -Player.GetForward();
 		direction += Player.GetWallNormal();
 		direction.Y = Mathf.Clamp(Player.CameraPivot.GetPitch() * 0.2f, 0.25f, 0.8f);
-		float wallRunJumpVelocity = Stats.GetComputedStat(StatsComponent.StatIdent.WallRunJumpVelocity);
+		float wallRunJumpVelocity = Stats.GetComputedStat(StatIdent.WallRunJumpVelocity);
 		direction *= wallRunJumpVelocity;
 
 		float originalDecel = Player.VelocityComponent.DecelerationCoef;
@@ -90,7 +89,7 @@ public partial class WallRunState : PlayerState {
 	}
 
 	private void ResetVelocity() {
-		float moveSpeed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
+		float moveSpeed = Stats.GetComputedStat(StatIdent.MoveSpeed);
 		_wallNormal = Player.GetWallNormal();
 		Player.Velocity = new Vector3(Player.Velocity.X, 0.0f, Player.Velocity.Z);
 		Player.Velocity = Player.Transform.Basis.Z * -moveSpeed * 2f;

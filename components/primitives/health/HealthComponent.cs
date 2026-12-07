@@ -1,5 +1,4 @@
 using Godot;
-using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class HealthComponent : Node {

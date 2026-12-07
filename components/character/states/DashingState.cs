@@ -1,5 +1,4 @@
 using Godot;
-using StatIdent = StatsComponent.StatIdent;
 
 public partial class DashingState : PlayerState {
 	private Timer _dashTimer;
@@ -17,7 +16,7 @@ public partial class DashingState : PlayerState {
 		Player.VelocityComponent.GravityModifier = -Player.VelocityComponent.Gravity;
 		Player.VelocityComponent.AirborneAccelerationFactorModifier = 1f - Player.VelocityComponent.AirborneAccelerationFactor;
 
-		float growthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.MovementEnergyGrowthFactor);
+		float growthFactor = Stats.GetComputedStat(StatIdent.MovementEnergyGrowthFactor);
 		StatModifier energyGrowthRate = StatModifier.Flat(this, StatIdent.EnergyGrowthRate, growthFactor);
 		Stats.AddModifier(energyGrowthRate);
 
@@ -36,7 +35,7 @@ public partial class DashingState : PlayerState {
 			return;
 		}
 
-		float moveSpeed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
+		float moveSpeed = Stats.GetComputedStat(StatIdent.MoveSpeed);
 		var brakeTarget = new Vector3(
 			horizontal.Normalized().X * moveSpeed,
 			Player.Velocity.Y,
