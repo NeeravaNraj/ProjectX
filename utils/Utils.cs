@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Godot;
 using Godot.Collections;
 
@@ -141,5 +142,9 @@ public partial class Utils : Node {
 
 	public static bool Around(float x, float y, float tolerance) {
 		return InRange(x, y - tolerance, y + tolerance);
+	}
+	
+	public static string GetActionAsText(string action) {
+		return InputMap.ActionGetEvents(action).First()?.AsText();
 	}
 }
