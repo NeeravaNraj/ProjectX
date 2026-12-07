@@ -60,7 +60,7 @@ theme_override_constants/separation = 24
 [node name="Label" type="Label" parent="ItemContainer/MarginContainer/VBoxContainer" unique_id=1882951935]
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
-text = "Inventory"
+text = "INVENTORY_TITLE"
 
 [node name="GridContainer" type="GridContainer" parent="ItemContainer/MarginContainer/VBoxContainer" unique_id=25997314]
 unique_name_in_owner = true
