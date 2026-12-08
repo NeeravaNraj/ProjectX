@@ -66,11 +66,11 @@ public partial class HealthComponent : Node {
 		Health = MaxHealth;
 	}
 	
-	public void StartTicking() {
+	public void StartRegeneration() {
 		_timer.Start();
 	}
 	
-	public void StopTicking() {
+	public void StopRegeneration() {
 		_timer.Stop();
 	}
 	
