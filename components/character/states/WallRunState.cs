@@ -80,11 +80,11 @@ public partial class WallRunState : PlayerState {
 		_wallRunPerpendicular = forward.Dot(_wallNormal);
 
 		if (!(_wallRunPerpendicular >= -0.7f && _wallRunPerpendicular <= 0.6f)) {
-			Player.StateChart.SendEvent("onNormal");
+			Player.StateChart.SendEvent("onSkillsNormal");
 		}
 
 		if (!Player.IsOnWall()) {
-			Player.StateChart.SendEvent("onNormal");
+			Player.StateChart.SendEvent("onSkillsNormal");
 		}
 	}
 

@@ -6,9 +6,7 @@ public partial class GroundedState : PlayerState {
 	}
 
 	public void OnGroundedStatePhysicsProcessing(float delta) {
-		if (Player == null) {
-			return;
-		}
+		if (Player == null) return;
 
 		if (!Player.IsOnFloor()) {
 			Player.StateChart.SendEvent("onAirborne");

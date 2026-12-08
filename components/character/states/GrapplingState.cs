@@ -27,7 +27,7 @@ public partial class GrapplingState : PlayerState {
 			return;
 		}
 
-		Player.StateChart.SendEvent("onFalling");
+		Player.StateChart.SendEvent("onSkillsNormal");
 	}
 
 	public void OnGrapplingStateExited() {

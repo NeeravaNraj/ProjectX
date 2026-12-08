@@ -32,11 +32,16 @@ public partial class Player : CharacterBody3D {
 	public Vector3 SpawnPoint = Vector3.Zero;
 	public PhysicsDirectSpaceState3D SpaceState;
 
-	public bool BoostEnabled = false;
 	private uint _interactableMask;
+
+	public bool BoostEnabled = false;
+	private bool _RightClickHeld = false;
 
 	[Signal]
 	public delegate void GrappledEventHandler();
+
+	[Signal]
+	public delegate void AttackEventHandler();
 	
 	public void Sprint() {
 		float value = Stats.GetComputedStat(StatIdent.MoveSpeed);
@@ -160,6 +165,16 @@ public partial class Player : CharacterBody3D {
 		if (@event.IsActionPressed("dash")) {
 			Dash();
 			StateChart.SendEvent("onDashing");
+		}
+
+		if (Input.IsActionPressed("right_click")) {
+			_RightClickHeld = true;
+			StateChart.SendEvent("onParry");
+		}
+
+		if (_RightClickHeld && Input.IsActionJustReleased("right_click")) {
+			_RightClickHeld = false;
+			StateChart.SendEvent("onCombatNormal");
 		}
 	}
 

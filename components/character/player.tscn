@@ -34,11 +34,15 @@
 [ext_resource type="Script" uid="uid://bs6guog0uw6rk" path="res://components/character/ShurikenPool.cs" id="28_ib6g5"]
 [ext_resource type="Script" uid="uid://c5xeurkk3jqul" path="res://components/character/ShurikenCtrl.cs" id="28_jr262"]
 [ext_resource type="PackedScene" uid="uid://chf24tgxexqiw" path="res://components/shuriken/shuriken.tscn" id="28_t3sxj"]
+[ext_resource type="Script" uid="uid://c1mti76101yvb" path="res://components/character/states/NormalState.cs" id="29_7uiuc"]
+[ext_resource type="Script" uid="uid://wq3ecctkkp5m" path="res://components/character/states/OutOfCombateState.cs" id="31_b7uwe"]
+[ext_resource type="Script" uid="uid://440gw6dg5vch" path="res://components/character/states/InCombatState.cs" id="32_tc28j"]
 [ext_resource type="Resource" uid="uid://bftvvrar4fg4g" path="res://components/weapons/katana/katana.tres" id="34_662td"]
 [ext_resource type="PackedScene" uid="uid://dj3yekexhr2dn" path="res://components/primitives/stat/growing_stat.tscn" id="34_gof3c"]
 [ext_resource type="Shader" uid="uid://c5cdv0jvckq3o" path="res://assets/shaders/post_process/outliner.gdshader" id="37_bhcnq"]
 [ext_resource type="PackedScene" uid="uid://vbaych3k4ljs" path="res://components/character/ui/player_hud_ui.tscn" id="37_ipe2n"]
 [ext_resource type="Script" uid="uid://cse3sd12c2ay2" path="res://components/character/InteractionDetector.cs" id="38_662td"]
+[ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="42_7uiuc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhcnq"]
 radius = 0.3
@@ -76,9 +80,6 @@ height = 1.9
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_knl4b"]
 radius = 0.3
 height = 1.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_gro14"]
-size = Vector3(2, 1, 2)
 
 [node name="Player" type="CharacterBody3D" unique_id=1186516781 groups=["player"]]
 collision_layer = 20
@@ -186,10 +187,14 @@ metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 script = ExtResource("9_mfj52")
 metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 
+[node name="Grappling" type="Node" parent="States/StateChart/Root/Skills" unique_id=841053595]
+script = ExtResource("9_mfj52")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
 [node name="OnNormal" type="Node" parent="States/StateChart/Root/Skills" unique_id=1669389897]
 script = ExtResource("10_2ve8e")
 to = NodePath("../Normal")
-event = &"onNormal"
+event = &"onSkillsNormal"
 delay_in_seconds = "0.0"
 metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 
@@ -226,7 +231,7 @@ metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 
 [node name="OnGrappling" type="Node" parent="States/StateChart/Root/Movement/Grounded" unique_id=701450172]
 script = ExtResource("10_2ve8e")
-to = NodePath("../../Airborne/Grappling")
+to = NodePath("../../../Skills/Grappling")
 event = &"onGrapple"
 delay_in_seconds = "0.0"
 metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
@@ -278,10 +283,6 @@ metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 script = ExtResource("9_mfj52")
 metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 
-[node name="Grappling" type="Node" parent="States/StateChart/Root/Movement/Airborne" unique_id=841053595]
-script = ExtResource("9_mfj52")
-metadata/_custom_type_script = "uid://cytafq8i1y8qm"
-
 [node name="OnGround" type="Node" parent="States/StateChart/Root/Movement/Airborne" unique_id=1851205606]
 script = ExtResource("10_2ve8e")
 to = NodePath("../../Grounded")
@@ -305,41 +306,93 @@ metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 
 [node name="OnGrappling" type="Node" parent="States/StateChart/Root/Movement/Airborne" unique_id=258435677]
 script = ExtResource("10_2ve8e")
-to = NodePath("../Grappling")
+to = NodePath("../../../Skills/Grappling")
 event = &"onGrapple"
 delay_in_seconds = "0.0"
 metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 
-[node name="Combat" type="Node" parent="States/StateChart/Root" unique_id=1941216319]
-script = ExtResource("8_mk48o")
-initial_state = NodePath("Normal")
-metadata/_custom_type_script = "uid://jk2jm1g6q853"
+[node name="Combat" type="Node" parent="States/StateChart/Root" unique_id=1435387063]
+script = ExtResource("7_qb6gd")
+metadata/_custom_type_script = "uid://c1vp0ojjvaby1"
 
 [node name="OnParry" type="Node" parent="States/StateChart/Root/Combat" unique_id=1057947346]
 script = ExtResource("10_2ve8e")
-to = NodePath("../Parrying")
+to = NodePath("../Action/Parrying")
 event = &"onParry"
 delay_in_seconds = "0.0"
 metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 
 [node name="OnNormal" type="Node" parent="States/StateChart/Root/Combat" unique_id=1228515553]
 script = ExtResource("10_2ve8e")
-to = NodePath("../Normal")
-event = &"onNormal"
+to = NodePath("../Action/Normal")
+event = &"onCombatNormal"
 delay_in_seconds = "0.0"
 metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 
-[node name="Normal" type="Node" parent="States/StateChart/Root/Combat" unique_id=1964651928]
+[node name="OnCombatExit" type="Node" parent="States/StateChart/Root/Combat" unique_id=267473990]
+script = ExtResource("10_2ve8e")
+to = NodePath("../Engagement/OutOfCombat")
+event = &"onCombatExit"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="OnCombatEnter" type="Node" parent="States/StateChart/Root/Combat" unique_id=837354743]
+script = ExtResource("10_2ve8e")
+to = NodePath("../Engagement/InCombat")
+event = &"onCombatEnter"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Action" type="Node" parent="States/StateChart/Root/Combat" unique_id=1343346064]
+script = ExtResource("8_mk48o")
+initial_state = NodePath("Normal")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Normal" type="Node" parent="States/StateChart/Root/Combat/Action" unique_id=1964651928]
 script = ExtResource("9_mfj52")
 metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 
-[node name="Parrying" type="Node" parent="States/StateChart/Root/Combat" unique_id=1880557988]
+[node name="Parrying" type="Node" parent="States/StateChart/Root/Combat/Action" unique_id=1880557988]
 script = ExtResource("9_mfj52")
 metadata/_custom_type_script = "uid://cytafq8i1y8qm"
 
-[node name="Damaged" type="Node" parent="States/StateChart/Root/Combat" unique_id=637947101]
+[node name="Attacking" type="Node" parent="States/StateChart/Root/Combat/Action" unique_id=1834646650]
 script = ExtResource("9_mfj52")
 metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="OnNormal" type="Node" parent="States/StateChart/Root/Combat/Action" unique_id=879244171]
+script = ExtResource("10_2ve8e")
+to = NodePath("../Normal")
+event = &"onCombatNormal"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Engagement" type="Node" parent="States/StateChart/Root/Combat" unique_id=1657190426]
+script = ExtResource("8_mk48o")
+initial_state = NodePath("OutOfCombat")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="OutOfCombat" type="Node" parent="States/StateChart/Root/Combat/Engagement" unique_id=312415900]
+script = ExtResource("9_mfj52")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="OnCombatEnter" type="Node" parent="States/StateChart/Root/Combat/Engagement/OutOfCombat" unique_id=2020599964]
+script = ExtResource("10_2ve8e")
+to = NodePath("../../InCombat")
+event = &"onCombatEnter"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="InCombat" type="Node" parent="States/StateChart/Root/Combat/Engagement" unique_id=1375468605]
+script = ExtResource("9_mfj52")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="OnCombatExit" type="Node" parent="States/StateChart/Root/Combat/Engagement/InCombat" unique_id=1905394248]
+script = ExtResource("10_2ve8e")
+to = NodePath("../../OutOfCombat")
+event = &"onCombatExit"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
 
 [node name="StateActors" type="Node" parent="States" unique_id=1782869980 node_paths=PackedStringArray("Player", "Stats")]
 unique_name_in_owner = true
@@ -370,11 +423,6 @@ script = ExtResource("20_mq1ei")
 [node name="JumpTimer" type="Timer" parent="States/StateActors/MovementState/AirborneState/Jumping" unique_id=1660687209]
 one_shot = true
 
-[node name="Grappling" type="Node" parent="States/StateActors/MovementState/AirborneState" unique_id=1038352952]
-script = ExtResource("23_lbmrp")
-
-[node name="GrappleTimer" type="Timer" parent="States/StateActors/MovementState/AirborneState/Grappling" unique_id=1437606915]
-
 [node name="Falling" type="Node" parent="States/StateActors/MovementState/AirborneState" unique_id=1094579960]
 script = ExtResource("21_ukpso")
 
@@ -387,14 +435,38 @@ script = ExtResource("19_raigf")
 wait_time = 0.25
 one_shot = true
 
+[node name="Grappling" type="Node" parent="States/StateActors/MovementState/Skills" unique_id=1038352952]
+script = ExtResource("23_lbmrp")
+
+[node name="GrappleTimer" type="Timer" parent="States/StateActors/MovementState/Skills/Grappling" unique_id=1437606915]
+
 [node name="WallRun" type="Node" parent="States/StateActors/MovementState/Skills" unique_id=1708548886]
 script = ExtResource("25_gof3c")
 
 [node name="Combat" type="Node" parent="States/StateActors" unique_id=417591260]
 script = ExtResource("26_3lhvt")
 
-[node name="Parrying" type="Node" parent="States/StateActors/Combat" unique_id=1694245225]
+[node name="Action" type="Node" parent="States/StateActors/Combat" unique_id=535367503]
+
+[node name="Normal" type="Node" parent="States/StateActors/Combat/Action" unique_id=806377184]
+script = ExtResource("29_7uiuc")
+
+[node name="Parrying" type="Node" parent="States/StateActors/Combat/Action" unique_id=1694245225]
 script = ExtResource("27_vgukn")
+
+[node name="Attacking" type="Node" parent="States/StateActors/Combat/Action" unique_id=1293732782]
+
+[node name="Engagement" type="Node" parent="States/StateActors/Combat" unique_id=990738502]
+
+[node name="OutOfCombat" type="Node" parent="States/StateActors/Combat/Engagement" unique_id=1837429093]
+script = ExtResource("31_b7uwe")
+
+[node name="InCombat" type="Node" parent="States/StateActors/Combat/Engagement" unique_id=853404704]
+script = ExtResource("32_tc28j")
+
+[node name="CombatTimer" type="Timer" parent="States/StateActors/Combat/Engagement/InCombat" unique_id=1137135851]
+wait_time = 20.0
+one_shot = true
 
 [node name="CameraControlAnchor" type="Marker3D" parent="." unique_id=1135788692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60824907, 0.07481673)
@@ -458,13 +530,22 @@ mesh = SubResource("CapsuleMesh_pgqh4")
 [node name="Shape" type="CollisionShape3D" parent="." unique_id=1348553797]
 shape = SubResource("CapsuleShape3D_knl4b")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1763230323]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, -1.5593712)
-visible = false
-mesh = SubResource("BoxMesh_gro14")
-
 [node name="PlayerHudUI" parent="." unique_id=83291293 node_paths=PackedStringArray("Player") instance=ExtResource("37_ipe2n")]
 Player = NodePath("..")
+
+[node name="StateChartDebugger2" parent="PlayerHudUI" unique_id=1526035558 instance=ExtResource("42_7uiuc")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 375.0
+offset_bottom = 330.0
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 0
+size_flags_vertical = 0
+enabled = false
+initial_node_to_watch = NodePath("../../States/StateChart")
 
 [connection signal="body_entered" from="Areas/PickupRegion" to="Areas/PickupRegion" method="OnBodyEntered"]
 [connection signal="area_entered" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="OnAreaEntered"]
@@ -475,6 +556,8 @@ Player = NodePath("..")
 [connection signal="state_exited" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="OnWallRunningStateExited"]
 [connection signal="state_physics_processing" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="OnWallRunningStatePhysicsProcessing"]
 [connection signal="state_unhandled_input" from="States/StateChart/Root/Skills/WallRunning" to="States/StateActors/MovementState/Skills/WallRun" method="OnWallRunningStateUnhandledInput"]
+[connection signal="state_entered" from="States/StateChart/Root/Skills/Grappling" to="States/StateActors/MovementState/Skills/Grappling" method="OnGrapplingStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Skills/Grappling" to="States/StateActors/MovementState/Skills/Grappling" method="OnGrapplingStateExited"]
 [connection signal="child_state_entered" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="OnGroundedChildStateEntered"]
 [connection signal="state_physics_processing" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="OnGroundedStatePhysicsProcessing"]
 [connection signal="state_unhandled_input" from="States/StateChart/Root/Movement/Grounded" to="States/StateActors/MovementState/GroundedState" method="OnGroundedStateUnhandledInput"]
@@ -491,13 +574,16 @@ Player = NodePath("..")
 [connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Falling" to="States/StateActors/MovementState/AirborneState/Falling" method="OnFallingStateExited"]
 [connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Jumping" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpingStateEntered"]
 [connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Jumping" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpingStateExited"]
-[connection signal="state_entered" from="States/StateChart/Root/Movement/Airborne/Grappling" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrapplingStateEntered"]
-[connection signal="state_exited" from="States/StateChart/Root/Movement/Airborne/Grappling" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrapplingStateExited"]
-[connection signal="state_unhandled_input" from="States/StateChart/Root/Combat" to="States/StateActors/Combat" method="OnCombatStateUnhandledInput"]
-[connection signal="state_entered" from="States/StateChart/Root/Combat/Parrying" to="States/StateActors/Combat/Parrying" method="OnParryingStateEntered"]
-[connection signal="state_exited" from="States/StateChart/Root/Combat/Parrying" to="States/StateActors/Combat/Parrying" method="OnParryingStateExited"]
+[connection signal="state_entered" from="States/StateChart/Root/Combat/Action/Normal" to="States/StateActors/Combat/Action/Normal" method="OnStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Combat/Action/Normal" to="States/StateActors/Combat/Action/Normal" method="OnStateExited"]
+[connection signal="state_entered" from="States/StateChart/Root/Combat/Action/Parrying" to="States/StateActors/Combat/Action/Parrying" method="OnParryingStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Combat/Action/Parrying" to="States/StateActors/Combat/Action/Parrying" method="OnParryingStateExited"]
+[connection signal="state_entered" from="States/StateChart/Root/Combat/Engagement/OutOfCombat" to="States/StateActors/Combat/Engagement/OutOfCombat" method="OnStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Combat/Engagement/OutOfCombat" to="States/StateActors/Combat/Engagement/OutOfCombat" method="OnStateExited"]
+[connection signal="state_entered" from="States/StateChart/Root/Combat/Engagement/InCombat" to="States/StateActors/Combat/Engagement/InCombat" method="OnStateEntered"]
+[connection signal="state_exited" from="States/StateChart/Root/Combat/Engagement/InCombat" to="States/StateActors/Combat/Engagement/InCombat" method="OnStateExited"]
 [connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Jumping/JumpTimer" to="States/StateActors/MovementState/AirborneState/Jumping" method="OnJumpTimerTimeout"]
-[connection signal="timeout" from="States/StateActors/MovementState/AirborneState/Grappling/GrappleTimer" to="States/StateActors/MovementState/AirborneState/Grappling" method="OnGrappleTimerTimeout"]
 [connection signal="timeout" from="States/StateActors/MovementState/Skills/DashingState/DashTimer" to="States/StateActors/MovementState/Skills/DashingState" method="OnDashTimerTimeout"]
+[connection signal="timeout" from="States/StateActors/MovementState/Skills/Grappling/GrappleTimer" to="States/StateActors/MovementState/Skills/Grappling" method="OnGrappleTimerTimeout"]
 [connection signal="body_entered" from="CameraPivot/InteractionDetector" to="CameraPivot/InteractionDetector" method="OnBodyEntered"]
 [connection signal="body_exited" from="CameraPivot/InteractionDetector" to="CameraPivot/InteractionDetector" method="OnBodyLeave"]

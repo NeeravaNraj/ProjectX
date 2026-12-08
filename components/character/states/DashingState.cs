@@ -54,6 +54,6 @@ public partial class DashingState : PlayerState {
 	}
 
 	public void OnDashTimerTimeout() {
-		Player.StateChart.SendEvent("onNormal");
+		Player.StateChart.SendEvent("onSkillsNormal");
 	}
 }

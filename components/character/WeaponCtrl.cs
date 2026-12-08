@@ -85,6 +85,7 @@ public partial class WeaponCtrl : Node3D {
 	private void OnHit(HurtBox _hurtbox, DamagePacket _packet) {
 		_player.StatEnergy.UpdateValue(-AttackCost);
 		_player.BuildMomentum();
+		_player.EmitSignal(Player.SignalName.Attack);
 	}
 
 	private async void StartTimer() {
