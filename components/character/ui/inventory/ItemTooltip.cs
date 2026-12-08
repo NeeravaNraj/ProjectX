@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class ItemTooltip : Control {
+public partial class ItemTooltip : Container {
 	[Export]
 	public Texture2D ItemIconAlt;
 
@@ -32,6 +32,12 @@ public partial class ItemTooltip : Control {
 		ItemName.Text = Item.GetItemNameTrText();
 		Description.Text = Item.GetDescriptionTrText();
 		Rarity.Text = RarityUtils.GetRarityTrText(Item.Rarity);
+		StyleBoxFlat BackgroundStyles = (StyleBoxFlat)GetThemeStylebox("panel");
+		StyleBoxFlat IconPanelStyles = (StyleBoxFlat)ItemIconPanel.GetThemeStylebox("panel");
+		Color RarityColor = RarityUtils.GetRarityColor(Item.Rarity);
+		IconPanelStyles.BorderColor = RarityColor;
+		RarityColor.A = 0.65f;
+		BackgroundStyles.BorderColor = RarityColor;
 		
 		foreach (ItemStat stat in Item.Stats) {
 			Label label = new() {

@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://cxttp12b1f4k"]
 
+[ext_resource type="FontFile" uid="uid://ha0gtlagt00a" path="res://assets/fonts/Xolonium-Regular.ttf" id="1_vmc6n"]
 [ext_resource type="Script" uid="uid://carp2yf244k5s" path="res://components/character/ui/inventory/ItemSlotUi.cs" id="1_wqv8q"]
 [ext_resource type="Texture2D" uid="uid://cipwfwncnnrct" path="res://components/loot/items/assets/unknown_item_icon.png" id="2_yi430"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v8ulu"]
+
+[sub_resource type="Theme" id="Theme_v8ulu"]
+default_font = ExtResource("1_vmc6n")
+TooltipPanel/styles/panel = SubResource("StyleBoxEmpty_v8ulu")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gro14"]
 bg_color = Color(0.14044744, 0.14044747, 0.14044738, 1)
@@ -19,6 +26,7 @@ corner_radius_bottom_left = 4
 
 [node name="ItemSlot" type="Panel" unique_id=545817671]
 custom_minimum_size = Vector2(80, 80)
+theme = SubResource("Theme_v8ulu")
 theme_override_styles/panel = SubResource("StyleBoxFlat_gro14")
 script = ExtResource("1_wqv8q")
 IconImageAlt = ExtResource("2_yi430")
@@ -38,6 +46,7 @@ theme_override_constants/margin_bottom = 5
 
 [node name="IconRect" type="TextureRect" parent="MarginContainer" unique_id=125656315]
 unique_name_in_owner = true
+texture_filter = 2
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
