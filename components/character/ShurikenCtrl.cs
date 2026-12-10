@@ -20,17 +20,13 @@ public partial class ShurikenCtrl : Node3D {
 	}
 
 	public Variant GetGrappleLocation() {
-		if (_grappleLocation == null) {
-			return default;
-		}
+		if (_grappleLocation == null) return default;
 
 		Vector3 grapplePosition = GetHeightAdjustedLocation();
 		Vector3 direction = (grapplePosition - _player.GlobalPosition).Normalized();
 		float distance = (_grappleLocation.Value - _player.GlobalPosition).Length();
 
-		if (distance > MaxDistance) {
-			return default;
-		}
+		if (distance > MaxDistance) return default;
 
 		return new Godot.Collections.Array { direction, distance };
 	}
@@ -94,6 +90,7 @@ public partial class ShurikenCtrl : Node3D {
 
 	private void OnShurikenHit(Vector3 location) {
 		_grappleLocation = location;
+		_player.EmitSignal(Player.SignalName.Attack);
 	}
 
 	private void OnShurikenDespawn() {

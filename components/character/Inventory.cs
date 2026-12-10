@@ -1,20 +1,16 @@
 using Godot;
 using System;
-using Godot.Collections;
 using System.Collections.Generic;
 
 [GlobalClass]
 public partial class Inventory : Node {
-	public partial class ItemSlot : RefCounted {
-		public Variant Item;
-		public int Quantity = 1;
+	public partial class ItemSlot : Reactive {
+		public ItemDefinition Item;
+		public ReactiveValue<int> Quantity;
 
-		public ItemSlot() {
-		}
-
-		public ItemSlot(Variant item, int quantity = 1) {
+		public ItemSlot(ItemDefinition item, Reactive owner, int quantity = 1): base(owner) {
 			Item = item;
-			Quantity = quantity;
+			Quantity = new(quantity, this);
 		}
 	}
 
@@ -33,7 +29,9 @@ public partial class Inventory : Node {
 	[Signal]
 	public delegate void ItemRemovedEventHandler(ItemSlot item);
 
-	private readonly System.Collections.Generic.Dictionary<StringName, ItemSlot> _inventory = new();
+	public readonly ReactiveDictionary<StringName, ItemSlot> Store = new();
+	
+	private Dictionary<StringName, ItemSlot> _inventory { get => Store.Value; }
 
 	public override void _Ready() {
 		if (Player == null) {
@@ -46,40 +44,40 @@ public partial class Inventory : Node {
 	}
 
 	public bool Pickup(Resource item) {
-		if (item is not ItemDefinition itemDef) {
-			return false;
-		}
+		if (item is not ItemDefinition itemDef) return false;
 
 		bool added = true;
 		StringName id = itemDef.Id;
 
 		if (_inventory.TryGetValue(id, out ItemSlot existing)) {
-			if (existing.Quantity < short.MaxValue) {
-				existing.Quantity += 1;
-				Stats.UpdateStacksBySource(existing.Item.AsGodotObject() as ItemDefinition);
+			if (existing.Quantity.Value < short.MaxValue) {
+				existing.Quantity.Value += 1;
+				Stats.UpdateStacksBySource(existing.Item);
+				EmitSignal(SignalName.ItemUpdated, existing);
 			} else {
 				added = false;
 			}
 		} else {
-			_inventory[id] = new ItemSlot(itemDef);
+			_inventory[id] = new ItemSlot(itemDef, Store);
 			AddModifiers(itemDef);
-			GD.Print("PICKED UP ITEM ", itemDef);
+			EmitSignal(SignalName.ItemAdded, _inventory[id]);
+			GD.Print("Picked up item: ", itemDef);
 		}
 
 		return added;
 	}
 
 	public void Drop(StringName itemId, int quantity = 1) {
-		if (!_inventory.TryGetValue(itemId, out ItemSlot slot)) {
-			return;
-		}
+		if (!_inventory.TryGetValue(itemId, out ItemSlot slot)) return;
 
-		if (slot.Quantity - quantity <= 0) {
+		if (slot.Quantity.Value - quantity <= 0) {
 			_inventory.Remove(itemId);
-			Stats.RemoveModifiersBySource(slot.Item.AsGodotObject());
+			Stats.RemoveModifiersBySource(slot.Item);
+			EmitSignal(SignalName.ItemRemoved, slot);
 		} else {
-			slot.Quantity -= quantity;
-			Stats.UpdateStacksBySource(slot.Item.AsGodotObject() as ItemDefinition, -1);
+			slot.Quantity.Value -= quantity;
+			Stats.UpdateStacksBySource(slot.Item, -1);
+			EmitSignal(SignalName.ItemUpdated, slot);
 		}
 	}
 

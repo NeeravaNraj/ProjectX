@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dvuvp6tin5bbi"]
+
+[ext_resource type="Script" uid="uid://brhix42fkqn42" path="res://components/character/ui/inventory/InventoryUi.cs" id="1_jh3kt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0d0jn"]
+bg_color = Color(0.15170373, 0.15170373, 0.15170373, 0.4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8ulu"]
+bg_color = Color(0.17283267, 0.17283267, 0.17283258, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7204674, 0.72046757, 0.7204671, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Inventory" type="Panel" unique_id=389830016]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0d0jn")
+script = ExtResource("1_jh3kt")
+
+[node name="ItemContainer" type="Panel" parent="." unique_id=331095106]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v8ulu")
+
+[node name="MarginContainer" type="MarginContainer" parent="ItemContainer" unique_id=827674079]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ItemContainer/MarginContainer" unique_id=543694477]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="ItemContainer/MarginContainer/VBoxContainer" unique_id=1882951935]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "INVENTORY_TITLE"
+
+[node name="GridContainer" type="GridContainer" parent="ItemContainer/MarginContainer/VBoxContainer" unique_id=25997314]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 6

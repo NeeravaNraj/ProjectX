@@ -1,9 +1,6 @@
+using Godot;
 using System;
 using System.Collections.Generic;
-using Godot;
-using Godot.Collections;
-using Microsoft.VisualBasic;
-using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class Player : CharacterBody3D {
@@ -35,14 +32,19 @@ public partial class Player : CharacterBody3D {
 	public Vector3 SpawnPoint = Vector3.Zero;
 	public PhysicsDirectSpaceState3D SpaceState;
 
-	public bool BoostEnabled = false;
 	private uint _interactableMask;
+
+	public bool BoostEnabled = false;
+	private bool _RightClickHeld = false;
 
 	[Signal]
 	public delegate void GrappledEventHandler();
+
+	[Signal]
+	public delegate void AttackEventHandler();
 	
 	public void Sprint() {
-		float value = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
+		float value = Stats.GetComputedStat(StatIdent.MoveSpeed);
 		VelocityComponent.SetSpeed(value);
 	}
 
@@ -57,12 +59,12 @@ public partial class Player : CharacterBody3D {
 			direction = direction.Slide(floorNormal).Normalized();
 		}
 
-		float value = Stats.GetComputedStat(StatsComponent.StatIdent.DashMoveSpeed);
+		float value = Stats.GetComputedStat(StatIdent.DashMoveSpeed);
 		VelocityComponent.SetVelocity(direction * value);
 	}
 
 	public void Jump() {
-		float value = Stats.GetComputedStat(StatsComponent.StatIdent.JumpVelocity);
+		float value = Stats.GetComputedStat(StatIdent.JumpVelocity);
 		VelocityComponent.AddImpulse(Vector3.Up, value);
 	}
 
@@ -115,7 +117,7 @@ public partial class Player : CharacterBody3D {
 
 		SpaceState = GetWorld3D().DirectSpaceState;
 		SpawnPoint = GlobalPosition;
-		VelocityComponent.Speed = Stats.GetComputedStat(StatsComponent.StatIdent.MoveSpeed);
+		VelocityComponent.Speed = Stats.GetComputedStat(StatIdent.MoveSpeed);
 
 		Health.Death += OnHealthDeath;
 		StatMomentum.ReachedMin += OnMomentumReachedMin;
@@ -163,6 +165,16 @@ public partial class Player : CharacterBody3D {
 		if (@event.IsActionPressed("dash")) {
 			Dash();
 			StateChart.SendEvent("onDashing");
+		}
+
+		if (Input.IsActionPressed("right_click")) {
+			_RightClickHeld = true;
+			StateChart.SendEvent("onParry");
+		}
+
+		if (_RightClickHeld && Input.IsActionJustReleased("right_click")) {
+			_RightClickHeld = false;
+			StateChart.SendEvent("onCombatNormal");
 		}
 	}
 

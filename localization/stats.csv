@@ -1,0 +1,42 @@
+keys,en,_notes
+STAT_MAX_HEALTH,max health,Player-facing stat name
+STAT_HEALTH_REGENERATION,health regeneration,Player-facing stat name
+STAT_MAX_ENERGY,max energy,Player-facing stat name
+STAT_ENERGY_GROWTH_RATE,energy growth rate,Player-facing stat name
+STAT_MAX_MOMENTUM,max momentum,Player-facing stat name
+STAT_MOMENTUM_GROWTH_TIME,momentum growth time,Player-facing stat name
+STAT_MOMENTUM_GROWTH_RATE,momentum growth rate,Player-facing stat name
+STAT_MOVE_SPEED,move speed,Player-facing stat name
+STAT_DASH_MOVE_SPEED,dash move speed,Player-facing stat name
+STAT_IDLE_ENERGY_GROWTH_FACTOR,idle energy growth,Player-facing stat name
+STAT_MOVEMENT_ENERGY_GROWTH_FACTOR,movement energy growth,Player-facing stat name
+STAT_DASH_ENERGY_GROWTH_FACTOR,dash energy growth,Player-facing stat name
+STAT_JUMP_ENERGY_GROWTH_FACTOR,jump energy growth,Player-facing stat name
+STAT_WALL_RUN_ENERGY_GROWTH_FACTOR,wall run energy growth,Player-facing stat name
+STAT_GRAPPLE_ENERGY_GROWTH_FACTOR,grapple energy growth,Player-facing stat name
+STAT_BOOST_ENERGY_GROWTH_FACTOR,boost energy growth,Player-facing stat name
+STAT_IDLE_MOMENTUM_GROWTH_FACTOR,idle momentum growth,Player-facing stat name
+STAT_BOOST_MOMENTUM_GROWTH_FACTOR,boost momentum growth,Player-facing stat name
+STAT_ATTACK_MOMENTUM_GROWTH_FACTOR,attack momentum growth,Player-facing stat name
+STAT_AIR_JUMP_MAX,air jumps,Player-facing stat name
+STAT_JUMP_VELOCITY,jump velocity,Player-facing stat name
+STAT_WALL_RUN_JUMP_VELOCITY,wall run jump velocity,Player-facing stat name
+STAT_GRAPPLE_TIME,grapple time,Player-facing stat name
+STAT_MAX_GRAPPLE_SPEED,max grapple speed,Player-facing stat name
+STAT_MIN_GRAPPLE_SPEED,min grapple speed,Player-facing stat name
+STAT_ATTACK_DAMAGE,attack damage,Player-facing stat name
+STAT_ATTACK_RANGE,attack range,Player-facing stat name
+STAT_ATTACK_SPEED,attack speed,Player-facing stat name
+STAT_CRIT_CHANCE,crit chance,Player-facing stat name
+STAT_CRIT_DAMAGE,crit damage,Player-facing stat name
+STAT_VISION_DISTANCE,vision distance,AI / internal; rarely shown to player
+STAT_AVOIDANCE_SPEED,avoidance speed,AI / internal; rarely shown to player
+STAT_AIM_PREDICTION_TIME,aim prediction time,AI / internal; rarely shown to player
+STAT_MIN_DISTANCE_FROM_TARGET,min distance from target,AI / internal; rarely shown to player
+STAT_PREFERRED_ALLY_DISTANCE,preferred ally distance,AI / internal; rarely shown to player
+STAT_FORMAT_ADD,+{0} {1},"Tooltip line; {0} = value, {1} = stat name"
+STAT_FORMAT_ADDITIVE_PERCENTAGE,+{0}% {1},"Tooltip line; {0} = percent value, {1} = stat name"
+STAT_FORMAT_MULTIPLICATIVE_PERCENTAGE,x{0}% {1},"Tooltip line; {0} = percent value, {1} = stat name"
+STAT_FORMAT_MIN_CLAMP,min {0} {1},"Tooltip line; {0} = value, {1} = stat name"
+STAT_FORMAT_MAX_CLAMP,max {0} {1},"Tooltip line; {0} = value, {1} = stat name"
+STAT_FORMAT_OVERRIDE,={0} {1},"Tooltip line; {0} = value, {1} = stat name"

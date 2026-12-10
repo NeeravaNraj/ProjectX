@@ -1,0 +1,11 @@
+keys,en,_notes
+ITEM_VIPER_VENOM_NAME,Viper venom,Loot item display name
+ITEM_VIPER_VENOM_DESCRIPTION,"A concentrated toxin amp that sharpens every cut.",Loot item flavor text
+ITEM_MOTOR_GREAVES_NAME,Motor greaves,Loot item display name
+ITEM_MOTOR_GREAVES_DESCRIPTION,"Servo-assisted greaves that push your stride harder.",Loot item flavor text
+ITEM_PRECISION_OPTICS_NAME,Precision optics,Loot item display name
+ITEM_PRECISION_OPTICS_DESCRIPTION,"Calibrated lenses that lock onto weak points.",Loot item flavor text
+ITEM_VITALITY_CAPACITOR_NAME,Vitality capacitor,Loot item display name
+ITEM_VITALITY_CAPACITOR_DESCRIPTION,"A bio-cell that expands your vital reserves.",Loot item flavor text
+ITEM_RESERVE_BATTERY_NAME,Reserve battery,Loot item display name
+ITEM_RESERVE_BATTERY_DESCRIPTION,"An auxiliary cell that deepens your energy well.",Loot item flavor text

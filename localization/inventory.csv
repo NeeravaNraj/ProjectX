@@ -1,0 +1,3 @@
+keys,en,_notes
+INVENTORY_TITLE,Inventory,Inventory panel title
+INVENTORY_STACK,x{0},"Stack count prefix; {0} = quantity"

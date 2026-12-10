@@ -1,5 +1,4 @@
 using Godot;
-using StatIdent = StatsComponent.StatIdent;
 
 public partial class JumpingState : PlayerState {
 	private Timer _jumpTimer;
@@ -18,7 +17,7 @@ public partial class JumpingState : PlayerState {
 		_jumpTimer.Start();
 		Player.VelocityComponent.GravityModifier = 0.0f;
 
-		float growthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.JumpEnergyGrowthFactor);
+		float growthFactor = Stats.GetComputedStat(StatIdent.JumpEnergyGrowthFactor);
 		StatModifier energyGrowthRate = StatModifier.Flat(this, StatIdent.EnergyGrowthRate, growthFactor);
 		Stats.AddModifier(energyGrowthRate);
 	}

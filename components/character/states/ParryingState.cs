@@ -7,8 +7,8 @@ public partial class ParryingState : PlayerState {
 	public void OnParryingStateEntered() {
 		var modifier = new StatModifier(
 			this,
-			StatsComponent.StatIdent.MoveSpeed,
-			StatModifier.ModificationKind.Add,
+			StatIdent.MoveSpeed,
+			ModificationKind.Add,
 			ParrySpeed
 		);
 		Player.Stats.AddModifier(modifier);

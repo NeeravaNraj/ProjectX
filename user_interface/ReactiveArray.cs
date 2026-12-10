@@ -1,113 +1,87 @@
 using Godot;
-using Godot.Collections;
+using System.Collections.Generic;
 
-[GlobalClass]
-public partial class ReactiveArray : Reactive {
-	private Array _value = [];
+public partial class ReactiveArray<T> : Reactive {
+	private List<T> _value;
 
-	public Array Value {
+	public List<T> Value {
 		get => _value;
 		set {
 			_value = value;
-			EmitSignal(SignalName.Changed, this);
+			NotifyChanged();
 		}
 	}
 
-	public ReactiveArray() {
+	public ReactiveArray(): base() {
+		_value = [];
+	}
+	
+	public ReactiveArray(Reactive owner): base(owner) {
 		_value = [];
 	}
 
-	public ReactiveArray(Array initialValue) {
+	public ReactiveArray(List<T> initialValue, Reactive owner = null): base(owner) {
 		Value = initialValue ?? [];
 	}
 
-	public Variant GetAt(int i) {
+	public T GetAt(int i) {
 		return Value[i];
 	}
 
-	public void SetAt(int i, Variant v) {
+	public void SetAt(int i, T v) {
 		Value[i] = v;
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 	}
 
-	public void Append(Variant v) {
+	public void Append(T v) {
 		Value.Add(v);
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 	}
 
-	public void AppendArray(Array array) {
+	public void AppendArray(List<T> array) {
 		Value.AddRange(array);
-		EmitSignal(SignalName.Changed, this);
-	}
-
-	public void Assign(Array array) {
-		Value.Clear();
-		Value.AddRange(array);
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 	}
 
 	public void Clear() {
 		Value.Clear();
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 	}
 
-	public void Erase(Variant v) {
+	public void Remove(T v) {
 		Value.Remove(v);
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 	}
 
-	public void Insert(int position, Variant v) {
+	public void Insert(int position, T v) {
 		Value.Insert(position, v);
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 	}
 
-	public Variant PopAt(int index) {
-		Variant tmp = Value[index];
+	public T PopAt(int index) {
+		T tmp = Value[index];
 		Value.RemoveAt(index);
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 		return tmp;
 	}
 
-	public Variant PopBack() {
-		int index = Value.Count - 1;
-		Variant tmp = Value[index];
-		Value.RemoveAt(index);
-		EmitSignal(SignalName.Changed, this);
-		return tmp;
-	}
-
-	public Variant PopFront() {
-		Variant tmp = Value[0];
+	public T PopFront() {
+		T tmp = Value[0];
 		Value.RemoveAt(0);
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 		return tmp;
 	}
 
-	public void PushBack(Variant v) {
-		Append(v);
+	public T PopBack() {
+		int index = Value.Count - 1;
+		T tmp = Value[index];
+		Value.RemoveAt(index);
+		NotifyChanged();
+		return tmp;
 	}
 
 	public void RemoveAt(int index) {
 		Value.RemoveAt(index);
-		EmitSignal(SignalName.Changed, this);
-	}
-
-	public void Shuffle() {
-		Value.Shuffle();
-		EmitSignal(SignalName.Changed, this);
-	}
-
-	public void Sort() {
-		Value.Sort();
-		EmitSignal(SignalName.Changed, this);
-	}
-
-	public void SortCustom(Callable callable) {
-		var items = new Variant[Value.Count];
-		Value.CopyTo(items, 0);
-		System.Array.Sort(items, (a, b) => callable.Call(a, b).AsBool() ? -1 : 1);
-		Value.Clear();
-		Value.AddRange(items);
-		EmitSignal(SignalName.Changed, this);
+		NotifyChanged();
 	}
 }

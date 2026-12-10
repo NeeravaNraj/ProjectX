@@ -1,7 +1,6 @@
-using System.Collections.Generic;
 using Godot;
 using Godot.Collections;
-using StatIdent = StatsComponent.StatIdent;
+using System.Collections.Generic;
 
 [GlobalClass]
 public partial class WeaponCtrl : Node3D {
@@ -28,7 +27,7 @@ public partial class WeaponCtrl : Node3D {
 
 		_energyDamageMultiplier = StatModifier.MultPercent(
 			this,
-			StatsComponent.StatIdent.AttackDamage,
+			StatIdent.AttackDamage,
 			-1f
 		);
 		EquipWeapon();
@@ -42,7 +41,7 @@ public partial class WeaponCtrl : Node3D {
 	public void Attack() {
 		if (!_canAttack) return;
 
-		float damage = _stats.GetComputedStat(StatsComponent.StatIdent.AttackDamage);
+		float damage = _stats.GetComputedStat(StatIdent.AttackDamage);
 		var packet = new DamagePacket(damage, 0.0f, -_player.GetForward());
 
 		var center = new Vector3(
@@ -86,6 +85,7 @@ public partial class WeaponCtrl : Node3D {
 	private void OnHit(HurtBox _hurtbox, DamagePacket _packet) {
 		_player.StatEnergy.UpdateValue(-AttackCost);
 		_player.BuildMomentum();
+		_player.EmitSignal(Player.SignalName.Attack);
 	}
 
 	private async void StartTimer() {

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vbaych3k4ljs"]
 
-[ext_resource type="Script" path="res://components/character/ui/PlayerUiHud.cs" id="1_0ecj8"]
+[ext_resource type="Script" uid="uid://d0cdyngprx28c" path="res://components/character/ui/PlayerUiHud.cs" id="1_0ecj8"]
 [ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="1_p74n7"]
 [ext_resource type="PackedScene" uid="uid://dkwyqrjpinwqg" path="res://components/character/ui/debug/debug_tracker.tscn" id="3_3gq5w"]
 [ext_resource type="PackedScene" uid="uid://d17ytolkphqmo" path="res://components/character/ui/hud/hud.tscn" id="3_p74n7"]
@@ -11,18 +11,16 @@ script = ExtResource("1_0ecj8")
 
 [node name="DebugTracker" parent="." unique_id=2146518262 instance=ExtResource("3_3gq5w")]
 
-[node name="StateChartDebugger" parent="." unique_id=1086446902 instance=ExtResource("1_p74n7")]
-visible = false
-anchors_preset = 0
-anchor_right = 0.0
+[node name="StateChartDebugger" parent="." unique_id=834479398 instance=ExtResource("1_p74n7")]
+anchors_preset = 1
+anchor_left = 1.0
 anchor_bottom = 0.0
-offset_right = 375.0
+offset_left = -375.0
 offset_bottom = 330.0
-grow_horizontal = 1
+grow_horizontal = 0
 grow_vertical = 1
 size_flags_horizontal = 0
 size_flags_vertical = 0
-enabled = false
 initial_node_to_watch = NodePath("../../States/StateChart")
 
 [node name="HUD" parent="." unique_id=1308550042 instance=ExtResource("3_p74n7")]

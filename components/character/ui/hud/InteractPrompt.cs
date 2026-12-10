@@ -1,5 +1,4 @@
 using Godot;
-using System;
 using System.Collections.Generic;
 
 [GlobalClass]
@@ -9,13 +8,9 @@ public partial class InteractPrompt : Panel {
 		InteractChest,
 	};
 	
-	Dictionary<Message, string> messages = new() {
-		[Message.InteractChest] = """
-		[color=yellow][b]F[/b][/color] to open chest
-		""",
-		[Message.InteractItem] = """
-		[color=yellow][b]F[/b][/color] to pickup item
-		""",
+	Dictionary<Message, string> Messages = new() {
+		[Message.InteractChest] = "HUD_INTERACT_OPEN_CHEST",
+		[Message.InteractItem] = "HUD_INTERACT_PICKUP_ITEM",
 	};
 	
 	public HudState State;
@@ -52,7 +47,8 @@ public partial class InteractPrompt : Panel {
 	}
 	
 	public void RenderWithMessage(Message message) {
-		var msg = messages[message];
+		var actionKey = Utils.GetActionAsText("interact");
+		var msg = string.Format(Tr(Messages[message]), actionKey);
 		Label.Text = msg;
 		Visible = true;
 	}

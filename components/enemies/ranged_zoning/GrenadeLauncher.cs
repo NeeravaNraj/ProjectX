@@ -20,7 +20,7 @@ public partial class GrenadeLauncher : Node3D {
 		grenade.TopLevel = true;
 		grenade.BulletHitbox.Exclude.Add(_parent);
 		grenade.AddCollisionExceptionWith(_parent);
-		grenade.Packet = new DamagePacket(_parent.Stats.GetBaseValue(StatsComponent.StatIdent.AttackDamage));
+		grenade.Packet = new DamagePacket(_parent.Stats.GetBaseValue(StatIdent.AttackDamage));
 		grenade.GlobalPosition = _bulletSpawner.GlobalPosition;
 		grenade.LinearVelocity = GetLaunchVelocity(target);
 	}

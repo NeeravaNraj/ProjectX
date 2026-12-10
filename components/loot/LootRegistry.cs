@@ -3,24 +3,8 @@ using Godot.Collections;
 
 [GlobalClass]
 public partial class LootRegistry : Node {
-	public enum Rarity {
-		Common,
-		Uncommon,
-		Rare,
-		Epic,
-		Legendary,
-	}
-
 	[Export]
 	public LootPool Pool;
-
-	public static readonly System.Collections.Generic.Dictionary<Rarity, float> RarityWeights = new() {
-		{ Rarity.Common, 50.0f },
-		{ Rarity.Uncommon, 30.0f },
-		{ Rarity.Rare, 15.0f },
-		{ Rarity.Epic, 4.0f },
-		{ Rarity.Legendary, 1.0f },
-	};
 
 	private readonly System.Collections.Generic.Dictionary<Rarity, Array<ItemDefinition>> _pool = new();
 	private readonly RandomNumberGenerator _rng = new();

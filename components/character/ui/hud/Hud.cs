@@ -5,6 +5,8 @@ using Godot;
 public partial class Hud : Control {
 	public HudState State;
 	public Player Player;
+	
+	private InventoryUi Inventory;
 
 	public override void _EnterTree() {
 		State = new HudState();
@@ -15,6 +17,19 @@ public partial class Hud : Control {
 			throw new InvalidOperationException("Player is required for HUD.");
 		}
 		InitHudState();
+		
+		Inventory = GetNode<InventoryUi>("Inventory");
+	}
+
+	public override void _UnhandledInput(InputEvent @event) {
+		if (@event.IsActionPressed("inventory")) {
+			Inventory.Visible = !Inventory.Visible;
+			
+			if (Inventory.Visible) 
+				Input.MouseMode = Input.MouseModeEnum.Visible;
+			else
+				Input.MouseMode = Input.MouseModeEnum.Captured;
+		}
 	}
 	
 	private void InitHudState() {

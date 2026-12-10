@@ -1,27 +1,24 @@
 using Godot;
 
-[GlobalClass]
 public partial class ReactiveObject : Reactive {
-	private GodotObject _value;
+	private object _value;
 
-	public GodotObject Value {
+	public object Value {
 		get => _value;
 		set {
-			if (_value is Reactive oldReactive) {
-				oldReactive.Changed -= Propagate;
-			}
+			if (_value is Reactive oldReactive) oldReactive.Changed -= Propagate;
 			_value = value;
-			if (_value is Reactive newReactive) {
-				newReactive.Changed += Propagate;
-			}
-			EmitSignal(SignalName.Changed, this);
+			if (_value is Reactive newReactive) newReactive.Changed += Propagate;
+
+			NotifyChanged();
 		}
 	}
 
-	public ReactiveObject() {
-	}
+	public ReactiveObject(): base() {}
+	
+	public ReactiveObject(Reactive owner): base(owner) {}
 
-	public ReactiveObject(GodotObject initialValue, Reactive initialOwner = null) : base(initialOwner) {
+	public ReactiveObject(object initialValue, Reactive initialOwner = null) : base(initialOwner) {
 		Value = initialValue;
 	}
 }

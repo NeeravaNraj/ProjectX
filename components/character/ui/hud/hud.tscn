@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://npilamldud4h" path="res://components/character/ui/reticle.tscn" id="2_ryp1g"]
 [ext_resource type="PackedScene" uid="uid://b3su8jsmr73ae" path="res://components/character/ui/health_bar/health_bar.tscn" id="3_3nl30"]
 [ext_resource type="PackedScene" uid="uid://b22n23itpdhjg" path="res://components/character/ui/hud/interact_prompt.tscn" id="4_ryp1g"]
+[ext_resource type="PackedScene" uid="uid://dvuvp6tin5bbi" path="res://components/character/ui/inventory/inventory.tscn" id="5_3nl30"]
+[ext_resource type="PackedScene" uid="uid://cxttp12b1f4k" path="res://components/character/ui/inventory/item_slot.tscn" id="6_aedge"]
 
 [node name="HUD" type="Control" unique_id=1308550042]
 layout_mode = 3
@@ -29,6 +31,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 450.0
 grow_horizontal = 2
+mouse_filter = 2
 
 [node name="BottomHalf" type="Control" parent="." unique_id=1880440302]
 layout_mode = 1
@@ -54,9 +57,14 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -508.0
-offset_top = -113.0
-offset_right = -208.0
-offset_bottom = -88.0
+offset_left = -583.0
+offset_top = -121.5
+offset_right = -233.0
+offset_bottom = -91.5
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="Inventory" parent="." unique_id=389830016 instance=ExtResource("5_3nl30")]
+visible = false
+layout_mode = 1
+ItemSlotScene = ExtResource("6_aedge")

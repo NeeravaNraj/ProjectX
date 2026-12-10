@@ -15,14 +15,6 @@ public partial class Item : RigidBody3D {
 	public ItemDefinition ItemDef;
 	public Rid CrateId;
 
-	private static readonly Dictionary<LootRegistry.Rarity, Color> RarityColor = new() {
-		{ LootRegistry.Rarity.Common, Colors.WhiteSmoke },
-		{ LootRegistry.Rarity.Uncommon, Colors.Green },
-		{ LootRegistry.Rarity.Rare, Colors.Blue },
-		{ LootRegistry.Rarity.Epic, Colors.Purple },
-		{ LootRegistry.Rarity.Legendary, Colors.Orange },
-	};
-
 	private MeshInstance3D _halo;
 	private RayCast3D _groundDetector;
 	private float _baseY;
@@ -39,7 +31,7 @@ public partial class Item : RigidBody3D {
 		_groundDetector.AddExceptionRid(CrateId);
 		var material = (ShaderMaterial)_halo.MaterialOverride.Duplicate();
 		_halo.MaterialOverride = material;
-		var color = RarityColor[ItemDef.Rarity];
+		var color = RarityUtils.GetRarityColor(ItemDef.Rarity);
 		color.A = 0.5f;
 
 		material.SetShaderParameter("intensity", 1.0f);

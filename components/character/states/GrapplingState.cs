@@ -1,5 +1,4 @@
 using Godot;
-using StatIdent = StatsComponent.StatIdent;
 
 public partial class GrapplingState : PlayerState {
 	private Timer _grappleTimer;
@@ -18,7 +17,7 @@ public partial class GrapplingState : PlayerState {
 		_grappleTimer.Start();
 		Player.FpRig.TransitionMovement(PlayerFirstPersonRig.MovementStates.Falling);
 		Player.VelocityComponent.GravityModifier = 0.0f;
-		float growthFactor = Stats.GetComputedStat(StatsComponent.StatIdent.GrappleEnergyGrowthFactor);
+		float growthFactor = Stats.GetComputedStat(StatIdent.GrappleEnergyGrowthFactor);
 		StatModifier energyGrowthRate = StatModifier.Flat(this, StatIdent.EnergyGrowthRate, growthFactor);
 		Stats.AddModifier(energyGrowthRate);
 	}
@@ -28,7 +27,7 @@ public partial class GrapplingState : PlayerState {
 			return;
 		}
 
-		Player.StateChart.SendEvent("onFalling");
+		Player.StateChart.SendEvent("onSkillsNormal");
 	}
 
 	public void OnGrapplingStateExited() {

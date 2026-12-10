@@ -1,6 +1,5 @@
 using Godot;
 using Godot.Collections;
-using StatIdent = StatsComponent.StatIdent;
 
 [GlobalClass]
 public partial class EnemyAvoidance : Resource {
