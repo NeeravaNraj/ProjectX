@@ -3,7 +3,7 @@ using Godot;
 public partial class GroundedState : PlayerState {
 	public void OnGroundedChildStateEntered() {
 		Player.FpRig.AbortJump();
-		Player.dashCtrl.OnLanded();
+		Player.DashCtrl.OnLanded();
 	}
 
 	public void OnGroundedStatePhysicsProcessing(float delta) {

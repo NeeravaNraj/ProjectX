@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://yi57a784o3nx"]
+
+[ext_resource type="Script" uid="uid://dhdbt5bgnu12t" path="res://components/character/ui/DashCharges.cs" id="1_gail8"]
+[ext_resource type="StyleBox" uid="uid://osrry10k6fyd" path="res://components/character/ui/dash_charge_style.tres" id="2_mkky7"]
+
+[node name="DashCharges" type="HBoxContainer" unique_id=453503004]
+custom_minimum_size = Vector2(300, 20)
+anchors_preset = -1
+anchor_right = 0.187
+anchor_bottom = 0.022000002
+offset_right = 0.7999878
+offset_bottom = 0.19999886
+script = ExtResource("1_gail8")
+ChargeStyle = ExtResource("2_mkky7")

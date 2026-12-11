@@ -5,7 +5,30 @@
 [ext_resource type="PackedScene" uid="uid://b3su8jsmr73ae" path="res://components/character/ui/health_bar/health_bar.tscn" id="3_3nl30"]
 [ext_resource type="PackedScene" uid="uid://b22n23itpdhjg" path="res://components/character/ui/hud/interact_prompt.tscn" id="4_ryp1g"]
 [ext_resource type="PackedScene" uid="uid://dvuvp6tin5bbi" path="res://components/character/ui/inventory/inventory.tscn" id="5_3nl30"]
+[ext_resource type="PackedScene" uid="uid://dq4rchnhqask1" path="res://components/character/ui/growing_stat_bar_ui.tscn" id="5_wujd1"]
 [ext_resource type="PackedScene" uid="uid://cxttp12b1f4k" path="res://components/character/ui/inventory/item_slot.tscn" id="6_aedge"]
+[ext_resource type="PackedScene" uid="uid://yi57a784o3nx" path="res://components/character/ui/dash_charges.tscn" id="6_y6c0e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y6c0e"]
+bg_color = Color(0, 0.60718703, 0.9676589, 0.91800004)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_183e1"]
+bg_color = Color(0.15170373, 0.15170373, 0.15170373, 0.74700004)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wujd1"]
+bg_color = Color(0.7585879, 0.60718703, 0.9676589, 0.91800004)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="HUD" type="Control" unique_id=1308550042]
 layout_mode = 3
@@ -49,6 +72,52 @@ mouse_filter = 2
 layout_mode = 1
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="DashCharges" parent="BottomHalf/HealthBar" unique_id=453503004 instance=ExtResource("6_y6c0e")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 24.736
+offset_top = -23.0
+offset_right = 515.736
+offset_bottom = -3.0
+
+[node name="EnergyBar" parent="BottomHalf" unique_id=991433247 instance=ExtResource("5_wujd1")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -200.0
+offset_right = 150.0
+offset_bottom = -195.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 50.0
+Fill = SubResource("StyleBoxFlat_y6c0e")
+Background = SubResource("StyleBoxFlat_183e1")
+AutoHide = true
+
+[node name="MomentumBar" parent="BottomHalf" unique_id=1752622646 instance=ExtResource("5_wujd1")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -185.0
+offset_right = 100.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 50.0
+Fill = SubResource("StyleBoxFlat_wujd1")
+Background = SubResource("StyleBoxFlat_183e1")
+AutoHide = true
 
 [node name="InteractPrompt" parent="BottomHalf" unique_id=1654914466 instance=ExtResource("4_ryp1g")]
 layout_mode = 1

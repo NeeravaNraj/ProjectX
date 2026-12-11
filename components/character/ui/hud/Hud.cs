@@ -10,14 +10,13 @@ public partial class Hud : Control {
 
 	public override void _EnterTree() {
 		State = new HudState();
+		InitHudState();
 	}
 
 	public override void _Ready() {
 		if (Player == null) {
 			throw new InvalidOperationException("Player is required for HUD.");
 		}
-		InitHudState();
-		
 		Inventory = GetNode<InventoryUi>("Inventory");
 	}
 
@@ -33,6 +32,8 @@ public partial class Hud : Control {
 	}
 	
 	private void InitHudState() {
+		var dashCtrl = Player.GetNode<DashCtrl>("DashCtrl");
+		var stats = Player.GetNode<StatsComponent>("Stats/StatsComponent");
 		var health = Player.GetNode<HealthComponent>("Stats/Health");
 		var energy = Player.GetNode<GrowingStatComponent>("Stats/Energy");
 		var momentum = Player.GetNode<GrowingStatComponent>("Stats/Momentum");
@@ -47,6 +48,9 @@ public partial class Hud : Control {
 		State.Momentum.Value = momentum.Value;
 		State.MaxMomentum.Value = momentum.MaxValue;
 		
+		State.DashCharges.Value = dashCtrl.CurrentDash;
+		State.MaxDashCharges.Value = (int)stats.GetBaseValue(StatIdent.MaxDashCharges);
+		
 		State.Interactable.Value = null;
 		
 		health.Changed += (v) => State.Health.Value = v;
@@ -57,6 +61,13 @@ public partial class Hud : Control {
 
 		momentum.Changed += (v, _) => State.Momentum.Value = v;
 		momentum.MaxChanged += (v, _) => State.MaxMomentum.Value = v;
+		
+		Player.DashCountChanged += (v, _) => State.DashCharges.Value = v;
+		stats.StatChanged += (statId) => {
+			if (statId == StatIdent.MaxDashCharges)
+				State.MaxDashCharges.Value = (int)Player.Stats.GetBaseValue(statId);
+		};
+
 		interactionDetector.CanInteract += (v) => State.Interactable.Value = v;
 	}
 }
