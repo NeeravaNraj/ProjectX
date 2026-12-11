@@ -152,9 +152,6 @@ transform = Transform3D(0.8679687, 0.496619, 0, -0.496619, 0.8679687, 0, 0, 0, 1
 [node name="TargetDummy" parent="." unique_id=108011109 instance=ExtResource("6_1fhyh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 8.547823)
 
-[node name="TargetDummy2" parent="." unique_id=1422987843 instance=ExtResource("6_1fhyh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9677558, 1.499999, 9.4194565)
-
 [node name="LootCrate" parent="." unique_id=2090178946 instance=ExtResource("7_w4tve")]
 transform = Transform3D(-0.8729583, 0, 0.48779488, 0, 1, 0, -0.48779488, 0, -0.8729583, 4.5828733, 0.99999976, -10.553348)
 
