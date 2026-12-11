@@ -13,7 +13,7 @@ public partial class DashCharges : HBoxContainer {
 	private int _currentAvailable = 0;
 	
 	public override void _Ready() {
-		State = GetNode<Hud>("../..").State;
+		State = GetNode<Hud>("../../..").State;
 		_maxCharges = State.MaxDashCharges.Value;
 		_currentAvailable = State.MaxDashCharges.Value;
 
