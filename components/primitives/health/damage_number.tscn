@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://slknc82b7spp"]
+
+[ext_resource type="Script" uid="uid://bg5rwb7gspwcf" path="res://components/primitives/health/DamageNumber.cs" id="1_ruw6p"]
+
+[node name="DamageNumber" type="Label3D" unique_id=1191292229]
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+alpha_antialiasing_mode = 1
+texture_filter = 1
+outline_modulate = Color(0.44905895, 0, 0.00012966424, 1)
+text = "1234"
+uppercase = true
+script = ExtResource("1_ruw6p")
