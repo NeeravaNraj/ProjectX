@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dq4rchnhqask1"]
+
+[ext_resource type="Script" uid="uid://j7xs1rrjyb51" path="res://components/character/ui/GrowingStatBarUi.cs" id="1_7csdp"]
+
+[node name="GrowingStatBarUi" type="ProgressBar" unique_id=991433247]
+custom_minimum_size = Vector2(200, 5)
+offset_right = 200.0
+offset_bottom = 5.0
+value = 47.45
+show_percentage = false
+script = ExtResource("1_7csdp")
+
+[node name="Timer" type="Timer" parent="." unique_id=719571542]
+wait_time = 0.25
+one_shot = true
