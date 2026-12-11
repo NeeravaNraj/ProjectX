@@ -32,7 +32,7 @@ public partial class StatsComponent : Node {
 		[StatIdent.MomentumGrowthRate] = 0.0f,
 
 		[StatIdent.MoveSpeed] = 10.0f,
-		[StatIdent.MaxDashCharges] = 2.0f,
+		[StatIdent.MaxDashCharges] = 1.0f,
 		[StatIdent.DashCooldown] = 1.0f,
 		[StatIdent.DashMoveSpeed] = 35.0f,
 
