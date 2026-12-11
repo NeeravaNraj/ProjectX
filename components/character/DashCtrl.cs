@@ -71,8 +71,7 @@ public partial class DashCtrl : Node {
 		if (_pendingAirDashes <= 0) return;
 		
 		_pendingAirDashes = 0;
-		CurrentDash = MaxDashes;
-		Player.EmitSignal(Player.SignalName.DashCountChanged, CurrentDash, MaxDashes);
+		StartDashRecharge();
 	}
 
 	private async void StartDashRecharge() {
