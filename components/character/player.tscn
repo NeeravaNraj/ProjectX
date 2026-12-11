@@ -42,7 +42,6 @@
 [ext_resource type="Shader" uid="uid://c5cdv0jvckq3o" path="res://assets/shaders/post_process/outliner.gdshader" id="37_bhcnq"]
 [ext_resource type="PackedScene" uid="uid://vbaych3k4ljs" path="res://components/character/ui/player_hud_ui.tscn" id="37_ipe2n"]
 [ext_resource type="Script" uid="uid://cse3sd12c2ay2" path="res://components/character/InteractionDetector.cs" id="38_662td"]
-[ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="42_7uiuc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhcnq"]
 radius = 0.3
@@ -53,6 +52,9 @@ radius = 2.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bmx6v"]
 radius = 12.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fcirr"]
+size = Vector3(0.2, 1.8, 0.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_662td"]
 render_priority = 1
@@ -117,6 +119,20 @@ script = ExtResource("9_jqkmc")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Areas/GrappleDetector" unique_id=242064432]
 shape = SubResource("SphereShape3D_bmx6v")
 debug_fill = false
+
+[node name="Rays" type="Node3D" parent="." unique_id=126614030]
+
+[node name="WallCheckF" type="ShapeCast3D" parent="Rays" unique_id=2082433843]
+shape = SubResource("BoxShape3D_fcirr")
+target_position = Vector3(0, 0, -0.5)
+
+[node name="WallCheckL" type="RayCast3D" parent="Rays" unique_id=968966028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+target_position = Vector3(-0.5, 0, 0)
+
+[node name="WallCheckR" type="RayCast3D" parent="Rays" unique_id=905751687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+target_position = Vector3(0.5, 0, 0)
 
 [node name="Velocity" parent="." unique_id=1034921754 instance=ExtResource("2_b1s2y")]
 unique_name_in_owner = true
@@ -533,19 +549,11 @@ shape = SubResource("CapsuleShape3D_knl4b")
 [node name="PlayerHudUI" parent="." unique_id=83291293 node_paths=PackedStringArray("Player") instance=ExtResource("37_ipe2n")]
 Player = NodePath("..")
 
-[node name="StateChartDebugger2" parent="PlayerHudUI" unique_id=1526035558 instance=ExtResource("42_7uiuc")]
-visible = false
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 375.0
-offset_bottom = 330.0
-grow_horizontal = 1
-grow_vertical = 1
-size_flags_horizontal = 0
-size_flags_vertical = 0
-enabled = false
-initial_node_to_watch = NodePath("../../States/StateChart")
+[node name="EnergyBar" parent="PlayerHudUI/HUD/BottomHalf" parent_id_path=PackedInt32Array(83291293, 1308550042, 1880440302) index="1" unique_id=991433247]
+Path = NodePath("../../../../Stats/Energy")
+
+[node name="MomentumBar" parent="PlayerHudUI/HUD/BottomHalf" parent_id_path=PackedInt32Array(83291293, 1308550042, 1880440302) index="2" unique_id=1752622646]
+Path = NodePath("../../../../Stats/Momentum")
 
 [connection signal="body_entered" from="Areas/PickupRegion" to="Areas/PickupRegion" method="OnBodyEntered"]
 [connection signal="area_entered" from="Areas/GrappleDetector" to="Areas/GrappleDetector" method="OnAreaEntered"]
@@ -587,3 +595,6 @@ initial_node_to_watch = NodePath("../../States/StateChart")
 [connection signal="timeout" from="States/StateActors/MovementState/Skills/Grappling/GrappleTimer" to="States/StateActors/MovementState/Skills/Grappling" method="OnGrappleTimerTimeout"]
 [connection signal="body_entered" from="CameraPivot/InteractionDetector" to="CameraPivot/InteractionDetector" method="OnBodyEntered"]
 [connection signal="body_exited" from="CameraPivot/InteractionDetector" to="CameraPivot/InteractionDetector" method="OnBodyLeave"]
+
+[editable path="PlayerHudUI"]
+[editable path="PlayerHudUI/HUD"]

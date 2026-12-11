@@ -7,8 +7,7 @@ public partial class Player : CharacterBody3D {
 	[Export]
 	public PlayerStats PlayerStats;
 
-	[ExportGroup("Camera")]
-	[Export(PropertyHint.Range, "0.0,1.0")]
+	[ExportGroup("Camera")] [Export(PropertyHint.Range, "0.0,1.0")]
 	public float MouseSens = 0.0025f;
 
 	public Camera3D Camera;
@@ -28,6 +27,11 @@ public partial class Player : CharacterBody3D {
 	public StatsComponent Stats;
 	public VelocityComponent VelocityComponent;
 	public InteractionDetector InteractionDetector;
+	public DashCtrl dashCtrl;
+	
+	public ShapeCast3D WallCheckF;
+	public RayCast3D WallCheckR;
+	public RayCast3D WallCheckL;
 
 	public Vector3 SpawnPoint = Vector3.Zero;
 	public PhysicsDirectSpaceState3D SpaceState;
@@ -42,25 +46,16 @@ public partial class Player : CharacterBody3D {
 
 	[Signal]
 	public delegate void AttackEventHandler();
+
+	[Signal]
+	public delegate void DashedEventHandler();
+
+	[Signal]
+	public delegate void DashCountChangedEventHandler(int current, int delta);
 	
 	public void Sprint() {
 		float value = Stats.GetComputedStat(StatIdent.MoveSpeed);
 		VelocityComponent.SetSpeed(value);
-	}
-
-	public void Dash() {
-		Vector2 rawDirection = VelocityComponent.RawDirection;
-		float pitch = CameraPivot.CurrentRotation.X / 1.6f;
-		pitch = Mathf.Clamp(pitch, -0.2f, 0.2f);
-		Vector3 direction = Transform.Basis * new Vector3(rawDirection.X, pitch, rawDirection.Y);
-
-		if (IsOnFloor()) {
-			Vector3 floorNormal = GetFloorNormal();
-			direction = direction.Slide(floorNormal).Normalized();
-		}
-
-		float value = Stats.GetComputedStat(StatIdent.DashMoveSpeed);
-		VelocityComponent.SetVelocity(direction * value);
 	}
 
 	public void Jump() {
@@ -71,6 +66,16 @@ public partial class Player : CharacterBody3D {
 	public void Grapple(Vector3 direction, float speed) {
 		Velocity = Vector3.Zero;
 		VelocityComponent.AddImpulse(direction, speed);
+	}
+
+	public void Dash() {
+		var canDash = dashCtrl.ReloadMaxDashes();
+		if (!canDash) return;
+
+		dashCtrl.Dash();
+		
+		EmitSignal(SignalName.Dashed);
+		StateChart.SendEvent("onDashing");
 	}
 
 	public Vector3 GetForward() {
@@ -114,7 +119,11 @@ public partial class Player : CharacterBody3D {
 		PlayerHudUi = GetNode<PlayerUiHud>("PlayerHudUI");
 
 		InteractionDetector = GetNode<InteractionDetector>("%InteractionDetector");
+		WallCheckF = GetNode<ShapeCast3D>("Rays/WallCheckF");
+		WallCheckR = GetNode<RayCast3D>("Rays/WallCheckR");
+		WallCheckL = GetNode<RayCast3D>("Rays/WallCheckL");
 
+		dashCtrl = new DashCtrl(this);
 		SpaceState = GetWorld3D().DirectSpaceState;
 		SpawnPoint = GlobalPosition;
 		VelocityComponent.Speed = Stats.GetComputedStat(StatIdent.MoveSpeed);
@@ -164,7 +173,6 @@ public partial class Player : CharacterBody3D {
 
 		if (@event.IsActionPressed("dash")) {
 			Dash();
-			StateChart.SendEvent("onDashing");
 		}
 
 		if (Input.IsActionPressed("right_click")) {
@@ -265,5 +273,13 @@ public partial class Player : CharacterBody3D {
 		GlobalPosition = SpawnPoint;
 		Health.Reset();
 		GD.Print("YOU DIED!");
+	}
+
+	public bool HasSolidWallContact() {
+		return (
+			(WallCheckL.IsColliding() || WallCheckR.IsColliding()) &&
+			!WallCheckF.IsColliding() && 
+			IsOnWall()
+		);
 	}
 }

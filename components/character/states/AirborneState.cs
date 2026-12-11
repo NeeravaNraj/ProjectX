@@ -16,11 +16,7 @@ public partial class AirborneState : PlayerState {
 	}
 
 	private void TrySwitchToWallRun() {
-		Vector3 wallNormal = Player.GetWallNormal();
-		Vector3 forward = Player.GetForward();
-		float perpendicular = forward.Dot(wallNormal);
-
-		if (perpendicular >= -0.7f && perpendicular <= 0.6f) {
+		if (Player.HasSolidWallContact()) {
 			Player.StateChart.SendEvent("onWallrun");
 		}
 	}

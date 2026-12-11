@@ -1,3 +1,4 @@
+using System.Reflection.Metadata.Ecma335;
 using Godot;
 
 public partial class WallRunState : PlayerState {
@@ -76,14 +77,15 @@ public partial class WallRunState : PlayerState {
 	}
 
 	private void CheckCanWallRun() {
-		Vector3 forward = Player.GetForward();
-		_wallRunPerpendicular = forward.Dot(_wallNormal);
+		var forward = -Player.GlobalBasis.Z;
+		var perpendicular = forward.Dot(_wallNormal);
+		var displacement = Player.GetPositionDelta().LengthSquared();
 
-		if (!(_wallRunPerpendicular >= -0.7f && _wallRunPerpendicular <= 0.6f)) {
-			Player.StateChart.SendEvent("onSkillsNormal");
-		}
-
-		if (!Player.IsOnWall()) {
+		if (
+			!Player.HasSolidWallContact() ||
+			perpendicular > 0.5f ||
+			displacement < 0.025f
+		) {
 			Player.StateChart.SendEvent("onSkillsNormal");
 		}
 	}
