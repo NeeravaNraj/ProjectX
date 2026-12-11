@@ -54,15 +54,15 @@ public partial class GrowingStatComponent : Node {
 		float previous = Value;
 
 		Value = Mathf.Clamp(Value + delta, MinValue, MaxValue);
-		EmitSignal(SignalName.Changed, Value, Value - previous);
+		
+		if (Value - previous != 0)
+			EmitSignal(SignalName.Changed, Value, Value - previous);
 
-		if (Value == MaxValue) {
+		if (Value == MaxValue)
 			EmitSignal(SignalName.ReachedMax, Value);
-		}
 
-		if (Value == MinValue) {
+		if (Value == MinValue)
 			EmitSignal(SignalName.ReachedMin, Value);
-		}
 	}
 	
 	public void EnableGrowthForDuration(float duration) {
