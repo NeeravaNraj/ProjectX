@@ -37,6 +37,7 @@
 [ext_resource type="Script" uid="uid://c1mti76101yvb" path="res://components/character/states/NormalState.cs" id="29_7uiuc"]
 [ext_resource type="Script" uid="uid://wq3ecctkkp5m" path="res://components/character/states/OutOfCombateState.cs" id="31_b7uwe"]
 [ext_resource type="Script" uid="uid://440gw6dg5vch" path="res://components/character/states/InCombatState.cs" id="32_tc28j"]
+[ext_resource type="Script" uid="uid://dgcuqs7ane0it" path="res://components/character/DashCtrl.cs" id="33_b7uwe"]
 [ext_resource type="Resource" uid="uid://bftvvrar4fg4g" path="res://components/weapons/katana/katana.tres" id="34_662td"]
 [ext_resource type="PackedScene" uid="uid://dj3yekexhr2dn" path="res://components/primitives/stat/growing_stat.tscn" id="34_gof3c"]
 [ext_resource type="Shader" uid="uid://c5cdv0jvckq3o" path="res://assets/shaders/post_process/outliner.gdshader" id="37_bhcnq"]
@@ -483,6 +484,10 @@ script = ExtResource("32_tc28j")
 [node name="CombatTimer" type="Timer" parent="States/StateActors/Combat/Engagement/InCombat" unique_id=1137135851]
 wait_time = 20.0
 one_shot = true
+
+[node name="DashCtrl" type="Node" parent="." unique_id=398973701]
+script = ExtResource("33_b7uwe")
+metadata/_custom_type_script = "uid://dgcuqs7ane0it"
 
 [node name="CameraControlAnchor" type="Marker3D" parent="." unique_id=1135788692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60824907, 0.07481673)

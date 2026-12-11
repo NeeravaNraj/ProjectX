@@ -27,7 +27,7 @@ public partial class Player : CharacterBody3D {
 	public StatsComponent Stats;
 	public VelocityComponent VelocityComponent;
 	public InteractionDetector InteractionDetector;
-	public DashCtrl dashCtrl;
+	public DashCtrl DashCtrl;
 	
 	public ShapeCast3D WallCheckF;
 	public RayCast3D WallCheckR;
@@ -69,10 +69,10 @@ public partial class Player : CharacterBody3D {
 	}
 
 	public void Dash() {
-		var canDash = dashCtrl.ReloadMaxDashes();
+		var canDash = DashCtrl.ReloadMaxDashes();
 		if (!canDash) return;
 
-		dashCtrl.Dash();
+		DashCtrl.Dash();
 		
 		EmitSignal(SignalName.Dashed);
 		StateChart.SendEvent("onDashing");
@@ -123,7 +123,7 @@ public partial class Player : CharacterBody3D {
 		WallCheckR = GetNode<RayCast3D>("Rays/WallCheckR");
 		WallCheckL = GetNode<RayCast3D>("Rays/WallCheckL");
 
-		dashCtrl = new DashCtrl(this);
+		DashCtrl = GetNode<DashCtrl>("DashCtrl");
 		SpaceState = GetWorld3D().DirectSpaceState;
 		SpawnPoint = GlobalPosition;
 		VelocityComponent.Speed = Stats.GetComputedStat(StatIdent.MoveSpeed);

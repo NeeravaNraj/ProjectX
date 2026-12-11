@@ -1,7 +1,8 @@
 using Godot;
 using System;
 
-public class DashCtrl {
+[GlobalClass]
+public partial class DashCtrl : Node {
 	public Player Player;	
 	public StatsComponent Stats;
 	public VelocityComponent Velocity;
@@ -12,14 +13,16 @@ public class DashCtrl {
 	private int _pendingAirDashes;
 	private bool _isRechargingDash = false;
 	
-	public DashCtrl(Player player) {
-		Player = player;
-		Stats = Player.Stats;
-		Velocity = Player.VelocityComponent;
+	public override void _Ready() {
+		Player = GetParent<Player>();
+		Velocity = Player.GetNode<VelocityComponent>("Velocity");
+		Stats = Player.GetNode<StatsComponent>("Stats/StatsComponent");
 
 		MaxDashes = (int)Stats.GetBaseValue(StatIdent.MaxDashCharges);
 		CurrentDash = MaxDashes;
 		_pendingAirDashes = 0;
+		
+		
 	}
 	
 	public void Dash() {
@@ -58,6 +61,7 @@ public class DashCtrl {
 		if (maxDashDelta > 0) {
 			MaxDashes += maxDashDelta;
 			CurrentDash += maxDashDelta;
+			Player.EmitSignal(Player.SignalName.DashCountChanged, CurrentDash, maxDashDelta);
 		}
 		
 		return CurrentDash > 0;
@@ -68,6 +72,7 @@ public class DashCtrl {
 		
 		_pendingAirDashes = 0;
 		CurrentDash = MaxDashes;
+		Player.EmitSignal(Player.SignalName.DashCountChanged, CurrentDash, MaxDashes);
 	}
 
 	private async void StartDashRecharge() {
