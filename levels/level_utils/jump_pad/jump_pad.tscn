@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://byhfikvved7cc"]
 
-[ext_resource type="Script" path="res://levels/level_utils/jump_pad/JumpPad.cs" id="1_2g7e4"]
+[ext_resource type="Script" uid="uid://dyhmcxfa4mjqh" path="res://levels/level_utils/jump_pad/JumpPad.cs" id="1_2g7e4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fcirr"]
 albedo_color = Color(0.9647059, 0.8862745, 0.10980392, 1)
-metallic = 0.3
+metallic = 0.1
+metallic_specular = 0.05
 roughness = 0.25
 emission_enabled = true
 emission = Color(0.6653662, 0.54496735, 0.076694824, 1)

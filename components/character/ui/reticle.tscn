@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://npilamldud4h"]
 
-[ext_resource type="Script" path="res://components/character/ui/ReticleDraw.cs" id="1_8onyc"]
+[ext_resource type="Script" uid="uid://bcloos0ldsco2" path="res://components/character/ui/ReticleDraw.cs" id="1_8onyc"]
 
 [node name="Reticle" type="CenterContainer" unique_id=323522998]
 anchors_preset = 15
@@ -13,5 +13,5 @@ metadata/_edit_use_anchors_ = true
 [node name="ReticleDraw" type="Control" parent="." unique_id=2103936289]
 layout_mode = 2
 script = ExtResource("1_8onyc")
-radius = 0.5
-thickness = 2.0
+Radius = 3.0
+Thickness = 2.0
