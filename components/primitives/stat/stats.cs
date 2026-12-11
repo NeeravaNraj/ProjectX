@@ -15,6 +15,8 @@ public enum StatIdent {
 	// Movement
 	MoveSpeed = 20,
 	DashMoveSpeed = 21,
+	MaxDashCharges = 22,
+	DashCooldown = 23,
 
 	// Energy growth
 	IdleEnergyGrowthFactor = 40,
